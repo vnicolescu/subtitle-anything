@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# a work folder holds a video's audio and words: keep it out unless the video is yours to share
+work/
+*.m4a
+*.mp4

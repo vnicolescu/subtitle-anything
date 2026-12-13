@@ -1,0 +1,180 @@
+"""Run with: python3 -m unittest discover -s tests"""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import subflow  # noqa: E402
+
+FAKE = f"{sys.executable} {ROOT / 'tests' / 'fake_model.py'}"
+
+AUTO_VTT = """WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.000 --> 00:00:03.000 align:start position:0%
+ 
+we<00:00:01.300><c> bake</c><00:00:01.600><c> moon</c><00:00:01.900><c> bread</c>
+
+00:00:03.000 --> 00:00:03.010 align:start position:0%
+we bake moon bread
+ 
+
+00:00:03.010 --> 00:00:05.000 align:start position:0%
+we bake moon bread
+every<00:00:03.400><c> night</c>
+"""
+
+TYPED_VTT = """WEBVTT
+
+00:00:01.000 --> 00:00:03.000
+We bake moon bread
+
+00:00:03.000 --> 00:00:05.000
+every night.
+"""
+
+
+def words(text, start=0.0, step=0.4):
+    return [{"word": w, "start": round(start + i * step, 2), "end": round(start + (i + 1) * step - 0.05, 2)}
+            for i, w in enumerate(text.split())]
+
+
+class Transcripts(unittest.TestCase):
+    def test_auto_captions_give_each_word_once_with_its_time(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "c.vtt").write_text(AUTO_VTT, encoding="utf-8")
+            got = subflow.vtt_words(Path(d) / "c.vtt")
+        self.assertEqual([w["word"] for w in got], ["we", "bake", "moon", "bread", "every", "night"])
+        self.assertEqual(got[2]["start"], 1.6)
+
+    def test_typed_captions_spread_words_over_the_cue(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "c.vtt").write_text(TYPED_VTT, encoding="utf-8")
+            got = subflow.vtt_words(Path(d) / "c.vtt")
+        self.assertEqual(len(got), 6)
+        self.assertAlmostEqual(got[1]["start"], 1.5)
+
+    def test_passages_end_at_a_sentence_or_a_pause(self):
+        ws = words("We bake at night. The oven is old") + words("and warm.", start=20)
+        got = subflow.cut_passages(ws)
+        self.assertEqual([p["source"] for p in got], ["We bake at night.", "The oven is old", "and warm."])
+
+
+class Compare(unittest.TestCase):
+    def setUp(self):
+        self.main = words("We bake moon bred every night. Thank you for watching. The oven is old.")
+        self.other = words("we bake moon bread every night") + words("the oven is old", start=4.0)
+        self.passages = subflow.cut_passages(self.main)
+        self.partner, self.diffs = subflow.align(self.main, self.other)
+
+    def test_an_invented_line_is_flagged(self):
+        first, last = self.passages[1]["words"]
+        share, heard = subflow.agreement(first, last, self.main, self.other, self.partner)
+        self.assertEqual(share, 0.0)
+
+    def test_one_misheard_word_is_listed_not_flagged(self):
+        first, last = self.passages[0]["words"]
+        share, _ = subflow.agreement(first, last, self.main, self.other, self.partner)
+        self.assertGreaterEqual(share, subflow.AGREE)
+        self.assertIn("'bred' / 'bread'", subflow.small_differences(first, last, self.main, self.other, self.diffs))
+
+    def test_a_repeated_line_cannot_borrow_its_neighbours_words(self):
+        main = words("What could science become? And what could science become if we tried?")
+        other = words("and what could science become if we tried")
+        partner, _ = subflow.align(main, other)
+        ps = subflow.cut_passages(main)
+        shares = [subflow.agreement(*p["words"], main, other, partner)[0] for p in ps]
+        self.assertLess(min(shares), subflow.AGREE)
+
+
+class Layout(unittest.TestCase):
+    def test_every_piece_fits_two_lines(self):
+        text = ("Suppose a conclusion rests on ten steps in a row, and each step is ninety-five percent sure, "
+                "then the conclusion as a whole is only about sixty percent sure, which is not much.")
+        for piece in subflow.chunks(text):
+            lines = subflow.two_lines(piece).split("\n")
+            self.assertLessEqual(len(lines), 2)
+            self.assertTrue(all(len(l) <= subflow.MAX_LINE for l in lines))
+
+    def test_two_speakers_are_never_split(self):
+        text = "– Is the oven still warm from last night, do you think?\n– Always."
+        self.assertEqual(subflow.chunks(text), [text])
+
+    def test_subtitles_do_not_overlap(self):
+        ps = [{"start": 0.0, "end": 1.0, "target": "A long enough line to need more time than it has."},
+              {"start": 1.1, "end": 3.0, "target": "Next."}]
+        subs = subflow.lay_out(ps, [], "target")
+        self.assertLessEqual(subs[0][1], subs[1][0])
+
+
+class Glossary(unittest.TestCase):
+    G = [{"source_pattern": r"\bclaims?\b", "target": "afirmație", "target_pattern": r"afirma[țt]i\w*"}]
+
+    def check(self, target):
+        lines = []
+        bad = subflow.glossary_check([{"start": 1, "source": "Two claims.", "target": target}], [], self.G, lines)
+        return bad
+
+    def test_an_inflected_form_passes(self):
+        self.assertEqual(self.check("Două afirmații."), 0)
+
+    def test_another_word_for_the_term_fails(self):
+        self.assertEqual(self.check("Două susțineri."), 1)
+
+
+class ModelStep(unittest.TestCase):
+    def test_without_a_command_the_prompt_waits_for_an_answer_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(subflow.ask(d, "x", "prompt one", None))
+            (Path(d) / "prompts" / "x.answer.txt").write_text("[1]", encoding="utf-8")
+            self.assertEqual(subflow.ask(d, "x", "prompt one", None), "[1]")
+            # a changed prompt must not reuse the old answer
+            self.assertIsNone(subflow.ask(d, "x", "prompt two", None))
+
+    def test_json_is_found_inside_a_wrapped_answer(self):
+        self.assertEqual(subflow.json_in('Sure:\n```json\n[{"id": 1}]\n```\n'), [{"id": 1}])
+
+
+class EndToEnd(unittest.TestCase):
+    """The whole flow on the invented bakery sample, with the stand-in model."""
+
+    def flow(self, work, model):
+        run = lambda *a: subprocess.run([sys.executable, str(ROOT / "subflow.py"), *a],
+                                        capture_output=True, text=True)
+        notes = str(ROOT / "examples" / "bakery" / "bakery-notes.md")
+        self.assertEqual(run("passages", work).returncode, 0)
+        self.assertEqual(run("glossary", work, "--to", "fr", "--context", notes, "--model-cmd", FAKE).returncode, 0)
+        self.assertEqual(run("translate", work, "--to", "fr", "--context", notes, "--model-cmd", model).returncode, 0)
+        return run("build", work, "--to", "fr", "--name", "bakery")
+
+    def copy(self, d):
+        for name in ("captions.vtt", "whisper.json"):
+            (Path(d) / name).write_text((ROOT / "examples" / "bakery" / name).read_text(encoding="utf-8"),
+                                        encoding="utf-8")
+
+    def test_the_sample_builds_and_passes(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.copy(d)
+            done = self.flow(d, FAKE)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+            self.assertIn("result: PASS", done.stdout)
+            self.assertIn("0 mismatches", done.stdout)
+            sheet = (Path(d) / "CHECK-BY-EAR.md").read_text(encoding="utf-8")
+            self.assertIn("1 of", sheet)  # the line Whisper invented over the music
+            self.assertTrue((Path(d) / "bakery.fr.srt").read_text(encoding="utf-8").startswith("1\n00:00:"))
+
+    def test_a_translation_that_ignores_the_glossary_fails_the_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.copy(d)
+            done = self.flow(d, FAKE + " --break-glossary")
+            self.assertEqual(done.returncode, 1)
+            self.assertIn("expected 'PAIN DE LUNE'", done.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

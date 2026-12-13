@@ -1,0 +1,289 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:03.050 --> 00:00:04.860
+At the Claude Impact Lab in Berlin,
+
+00:00:04.880 --> 00:00:07.340
+thirty AI agents each got the raw data behind
+
+00:00:07.360 --> 00:00:09.940
+one published finding, a different finding for each.
+
+00:00:10.640 --> 00:00:11.840
+The published result was hidden.
+
+00:00:13.470 --> 00:00:15.900
+All thirty gave the answer that is on record.
+
+00:00:16.580 --> 00:00:18.540
+Twenty-eight wrote that they recognised the
+
+00:00:18.560 --> 00:00:20.780
+study from its design, although the names had
+
+00:00:20.800 --> 00:00:21.700
+been removed.
+
+00:00:22.140 --> 00:00:24.760
+It was as if they had read the answers before the exam.
+
+00:00:26.250 --> 00:00:28.510
+So can we trust machines to check our results?
+
+00:00:31.470 --> 00:00:33.520
+Close to three million scientific papers were
+
+00:00:33.540 --> 00:00:35.510
+published in 2022 alone.
+
+00:00:36.220 --> 00:00:39.970
+No person can read that, let alone make sense of it.
+
+00:00:39.970 --> 00:00:41.360
+Software can now do both.
+
+00:00:42.800 --> 00:00:45.220
+It has already drawn a map of the medical literature.
+
+00:00:45.930 --> 00:00:48.140
+That map holds nearly half a million pairs
+
+00:00:48.160 --> 00:00:50.000
+of statements that contradict each other.
+
+00:00:50.580 --> 00:00:52.670
+Some are mistakes the software made in reading.
+
+00:00:53.410 --> 00:00:54.310
+Some are real.
+
+00:00:55.670 --> 00:00:58.160
+Why is it so hard to tell which statement holds?
+
+00:01:01.120 --> 00:01:02.050
+Open one paper.
+
+00:01:02.780 --> 00:01:05.870
+Inside are many smaller claims that lean on each other.
+
+00:01:07.370 --> 00:01:09.980
+Suppose a conclusion rests on ten steps in
+
+00:01:10.000 --> 00:01:13.000
+a row, and each step is ninety-five percent sure.
+
+00:01:14.580 --> 00:01:16.600
+Then the conclusion is sixty percent sure.
+
+00:01:19.580 --> 00:01:21.620
+What if we published something smaller than a paper?
+
+00:01:22.880 --> 00:01:23.780
+One claim.
+
+00:01:24.110 --> 00:01:27.230
+Beside it, the data, the method and the source.
+
+00:01:28.680 --> 00:01:31.130
+A claim this small can be checked by someone else.
+
+00:01:32.590 --> 00:01:35.440
+Picture what one group of researchers knows as a tree.
+
+00:01:36.150 --> 00:01:37.480
+Every leaf is one claim.
+
+00:01:40.460 --> 00:01:41.970
+Such a tree used to grow slowly.
+
+00:01:42.710 --> 00:01:45.100
+Now an AI agent can draw a reasonable claim
+
+00:01:45.120 --> 00:01:46.570
+from existing data in seconds.
+
+00:01:47.250 --> 00:01:49.490
+New leaves arrive faster than anyone can check them.
+
+00:01:50.980 --> 00:01:52.340
+The check is still peer review.
+
+00:01:53.090 --> 00:01:53.990
+That takes months.
+
+00:01:54.640 --> 00:01:55.890
+And it is not infallible.
+
+00:01:59.030 --> 00:02:01.820
+What if machines did the checks that need no judgement?
+
+00:02:02.510 --> 00:02:04.940
+That does not mean asking one AI model whether
+
+00:02:04.960 --> 00:02:06.090
+a published claim is true.
+
+00:02:06.800 --> 00:02:08.850
+The model may know the answer from its training,
+
+00:02:08.870 --> 00:02:10.760
+as the test in Berlin suggests.
+
+00:02:11.520 --> 00:02:13.420
+Automating the checks means building the right
+
+00:02:13.440 --> 00:02:15.790
+kind of loop, mostly for new claims.
+
+00:02:17.250 --> 00:02:19.660
+A loop is a small program that runs by itself.
+
+00:02:20.390 --> 00:02:21.370
+Here is one example.
+
+00:02:22.430 --> 00:02:24.930
+It watches for a new claim and asks three things.
+
+00:02:26.360 --> 00:02:27.600
+Does the reference exist?
+
+00:02:28.320 --> 00:02:29.800
+Does the number match the source?
+
+00:02:30.500 --> 00:02:32.300
+Does the analysis give that number when it
+
+00:02:32.320 --> 00:02:33.220
+is run again?
+
+00:02:34.440 --> 00:02:36.620
+A claim that fails is refused.
+
+00:02:40.000 --> 00:02:41.170
+That is one kind of loop.
+
+00:02:41.970 --> 00:02:44.140
+Imagine thousands, of many kinds,
+
+00:02:44.160 --> 00:02:46.780
+at work over the tree, the way insects work
+
+00:02:46.800 --> 00:02:47.700
+in a garden.
+
+00:02:48.530 --> 00:02:49.840
+Each has one narrow job.
+
+00:02:51.280 --> 00:02:53.120
+So can science be fully automated?
+
+00:02:56.110 --> 00:02:57.050
+No, not fully.
+
+00:02:57.910 --> 00:02:59.600
+A claim that only machines have checked is
+
+00:02:59.620 --> 00:03:00.720
+still under suspicion.
+
+00:03:01.580 --> 00:03:03.420
+Only when people have weighed it does it join
+
+00:03:03.440 --> 00:03:04.960
+what we know.
+
+00:03:05.290 --> 00:03:06.190
+Which people?
+
+00:03:07.300 --> 00:03:09.900
+Experts in the field, and also anyone with
+
+00:03:09.920 --> 00:03:11.700
+the training and a knack for truth.
+
+00:03:13.230 --> 00:03:15.990
+Today, reputation takes the place of credibility.
+
+00:03:19.660 --> 00:03:22.060
+Here, each person builds a track record of
+
+00:03:22.080 --> 00:03:23.440
+the judgements they got right.
+
+00:03:24.690 --> 00:03:25.720
+The name can stay hidden.
+
+00:03:26.600 --> 00:03:28.800
+With enough people, the numbers start to count.
+
+00:03:31.650 --> 00:03:34.220
+The final word goes to the experts in the field.
+
+00:03:35.080 --> 00:03:36.220
+They decide what to keep.
+
+00:03:39.320 --> 00:03:41.560
+What people decide to keep crystallizes.
+
+00:03:42.420 --> 00:03:45.520
+It becomes the settled knowledge that new claims grow from.
+
+00:03:48.550 --> 00:03:50.740
+And what about a claim that nobody can settle yet?
+
+00:03:54.970 --> 00:03:57.360
+Such a claim needs evidence that does not exist yet.
+
+00:03:58.170 --> 00:04:00.240
+It becomes a signal that other groups can see.
+
+00:04:00.890 --> 00:04:02.090
+It asks for an experiment.
+
+00:04:03.560 --> 00:04:06.410
+Somewhere a lab has exactly the right equipment.
+
+00:04:07.120 --> 00:04:09.420
+What if running someone else's experiment counted
+
+00:04:09.440 --> 00:04:11.680
+toward a career, the way publishing does?
+
+00:04:14.580 --> 00:04:16.010
+Every group grows its own tree.
+
+00:04:16.740 --> 00:04:19.100
+Under the ground, the trees are connected through mycelium.
+
+00:04:20.720 --> 00:04:22.860
+In the end, it is a forest.
+
+00:04:25.790 --> 00:04:27.350
+Most parts already exist.
+
+00:04:28.060 --> 00:04:29.810
+There is a journal for single findings,
+
+00:04:30.330 --> 00:04:31.780
+a platform called Octopus,
+
+00:04:32.500 --> 00:04:34.020
+preprint servers like arXiv,
+
+00:04:34.680 --> 00:04:37.180
+blockchains, which keep records that nobody
+
+00:04:37.200 --> 00:04:40.070
+owns, and Wikipedia, with all it has taught us.
+
+00:04:42.430 --> 00:04:44.160
+What would it take to connect them?
+
+00:04:47.220 --> 00:04:48.640
+And what could science become,
+
+00:04:49.520 --> 00:04:50.730
+if we resocialized it?
+

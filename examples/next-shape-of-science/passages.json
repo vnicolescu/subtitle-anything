@@ -1,0 +1,668 @@
+[
+ {
+  "start": 2.66,
+  "end": 9.84,
+  "source": "At the Claude Impact Lab in Berlin, 30 AI agents each got the raw data behind one published finding, a different finding for each.",
+  "id": 1,
+  "target": "La Claude Impact Lab din Berlin, 30 de agenți AI au primit fiecare datele brute din spatele unui rezultat publicat, câte un rezultat diferit pentru fiecare.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 10.32,
+  "end": 11.84,
+  "source": "The published result was hidden.",
+  "id": 2,
+  "target": "Rezultatul publicat era ascuns.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 13.16,
+  "end": 15.82,
+  "source": "All 30 gave the answer that is on record.",
+  "id": 3,
+  "target": "Toți cei 30 au dat răspunsul consemnat.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 16.46,
+  "end": 21.32,
+  "source": "28 wrote that they recognized the study from its design, although the names had been removed.",
+  "id": 4,
+  "target": "28 au scris că au recunoscut studiul după design, deși numele fuseseră eliminate.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 21.76,
+  "end": 24.68,
+  "source": "It was as if they had read the answers before the exam.",
+  "id": 5,
+  "target": "Era ca și cum ar fi citit răspunsurile înainte de examen.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 25.92,
+  "end": 28.4,
+  "source": "So can we trust machines to check our results?",
+  "id": 6,
+  "target": "Deci putem avea încredere în mașini să ne verifice rezultatele?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 31.16,
+  "end": 35.44,
+  "source": "Close to 3 million scientific papers were published in 2022 alone.",
+  "id": 7,
+  "target": "Aproape 3 milioane de lucrări științifice au fost publicate numai în 2022.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 35.84,
+  "end": 38.84,
+  "source": "No person can read that, let alone make sense of it.",
+  "id": 8,
+  "target": "Nimeni nu poate citi atât, cu atât mai puțin să le înțeleagă.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 39.88,
+  "end": 41.26,
+  "source": "Software can now do both.",
+  "id": 9,
+  "target": "Software-ul le poate face acum pe amândouă.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 42.34,
+  "end": 45.12,
+  "source": "It has already drawn a map of the medical literature.",
+  "id": 10,
+  "target": "A desenat deja o hartă a literaturii medicale.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 45.66,
+  "end": 49.84,
+  "source": "That map holds nearly half a million pairs of statements that contradict each other.",
+  "id": 11,
+  "target": "Harta conține aproape o jumătate de milion de perechi de enunțuri care se contrazic.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 50.28,
+  "end": 52.64,
+  "source": "Some are mistakes the software made in reading.",
+  "id": 12,
+  "target": "Unele sunt greșeli de citire ale software-ului.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 53.14,
+  "end": 54.18,
+  "source": "Some are real.",
+  "id": 13,
+  "target": "Unele sunt reale.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 55.28,
+  "end": 58.04,
+  "source": "Why is it so hard to tell which statement holds?",
+  "id": 14,
+  "target": "De ce e atât de greu de spus care enunț e valabil?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 60.88,
+  "end": 62.02,
+  "source": "Open one paper.",
+  "id": 15,
+  "target": "Deschide o lucrare.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 62.64,
+  "end": 65.86,
+  "source": "Inside are many smaller claims that lean on each other.",
+  "id": 16,
+  "target": "Înăuntru sunt multe afirmații mai mici, care se sprijină una pe alta.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 67.28,
+  "end": 72.94,
+  "source": "Suppose a conclusion rests on 10 steps in a row, and each step is 95 % sure.",
+  "id": 17,
+  "target": "Să zicem că o concluzie se sprijină pe 10 pași la rând, iar fiecare pas e sigur în proporție de 95 %.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 74.18,
+  "end": 76.52,
+  "source": "Then the conclusion is 60 % sure.",
+  "id": 18,
+  "target": "Atunci concluzia e sigură în proporție de 60 %.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 79.14,
+  "end": 81.58,
+  "source": "What if we published something smaller than a paper?",
+  "id": 19,
+  "target": "Ce-ar fi dacă am publica ceva mai mic decât o lucrare?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 82.48,
+  "end": 83.36,
+  "source": "One claim.",
+  "id": 20,
+  "target": "O singură afirmație.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 83.92,
+  "end": 87.06,
+  "source": "Beside it, the data, the method, and the source.",
+  "id": 21,
+  "target": "Lângă ea, datele, metoda și sursa.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 88.24,
+  "end": 91.04,
+  "source": "A claim this small can be checked by someone else.",
+  "id": 22,
+  "target": "O afirmație atât de mică poate fi verificată de altcineva.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 92.32,
+  "end": 95.38,
+  "source": "Picture what one group of researchers knows as a tree.",
+  "id": 23,
+  "target": "Imaginează-ți ce știe un grup de cercetători ca pe un copac.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 95.92,
+  "end": 97.48,
+  "source": "Every leaf is one claim.",
+  "id": 24,
+  "target": "Fiecare frunză e o afirmație.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 100.1,
+  "end": 101.96,
+  "source": "Such a tree used to grow slowly.",
+  "id": 25,
+  "target": "Un astfel de copac creștea încet.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 102.42,
+  "end": 106.48,
+  "source": "Now an AI agent can draw a reasonable claim from existing data in seconds.",
+  "id": 26,
+  "target": "Acum un agent AI poate scoate o afirmație rezonabilă din date existente în câteva secunde.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 106.96,
+  "end": 109.5,
+  "source": "New leaves arrive faster than anyone can check them.",
+  "id": 27,
+  "target": "Frunzele noi apar mai repede decât le poate verifica cineva.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 110.52,
+  "end": 112.32,
+  "source": "The check is still peer review.",
+  "id": 28,
+  "target": "Verificarea e tot evaluarea colegială.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 112.66,
+  "end": 113.86,
+  "source": "That takes months.",
+  "id": 29,
+  "target": "Asta durează luni.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 114.2,
+  "end": 115.88,
+  "source": "And it is not infallible.",
+  "id": 30,
+  "target": "Și nu e infailibilă.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 118.58,
+  "end": 121.62,
+  "source": "What if machines did the checks that need no judgment?",
+  "id": 31,
+  "target": "Ce-ar fi dacă mașinile ar face verificările care nu cer judecată?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 122.12,
+  "end": 126.04,
+  "source": "That does not mean asking one AI model whether a published claim is true.",
+  "id": 32,
+  "target": "Asta nu înseamnă să întrebi un model AI dacă o afirmație publicată e adevărată.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 126.4,
+  "end": 130.58,
+  "source": "The model may know the answer from its training, as the test in Berlin suggests.",
+  "id": 33,
+  "target": "Modelul poate ști răspunsul din antrenament, cum sugerează testul de la Berlin.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 131.48,
+  "end": 135.64,
+  "source": "Automating the checks means building the right kind of loop, mostly for new claims.",
+  "id": 34,
+  "target": "A automatiza verificările înseamnă a construi tipul potrivit de buclă, mai ales pentru afirmații noi.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 136.84,
+  "end": 139.54,
+  "source": "A loop is a small program that runs by itself.",
+  "id": 35,
+  "target": "O buclă e un program mic, care rulează singur.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 140.06,
+  "end": 141.28,
+  "source": "Here is one example.",
+  "id": 36,
+  "target": "Iată un exemplu.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 142.06,
+  "end": 144.82,
+  "source": "It watches for a new claim and asks three things.",
+  "id": 37,
+  "target": "Urmărește apariția unei afirmații noi și întreabă trei lucruri.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 146.0,
+  "end": 147.46,
+  "source": "Does the reference exist?",
+  "id": 38,
+  "target": "Există referința?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 147.96,
+  "end": 149.62,
+  "source": "Does the number match the source?",
+  "id": 39,
+  "target": "Se potrivește numărul cu sursa?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 150.14,
+  "end": 152.94,
+  "source": "Does the analysis give that number when it is run again?",
+  "id": 40,
+  "target": "Dă analiza același număr când e rulată din nou?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 153.94,
+  "end": 156.48,
+  "source": "A claim that fails is refused.",
+  "id": 41,
+  "target": "O afirmație care pică e respinsă.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 159.54,
+  "end": 161.1,
+  "source": "That is one kind of loop.",
+  "id": 42,
+  "target": "Acesta e un tip de buclă.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 161.76,
+  "end": 167.28,
+  "source": "Imagine thousands of many kinds at work over the tree, the way insects work in a garden.",
+  "id": 43,
+  "target": "Imaginează-ți mii, de multe tipuri, la lucru în copac, așa cum lucrează insectele într-o grădină.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 168.14,
+  "end": 169.8,
+  "source": "Each has one narrow job.",
+  "id": 44,
+  "target": "Fiecare are o singură sarcină îngustă.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 170.9,
+  "end": 173.06,
+  "source": "So can science be fully automated?",
+  "id": 45,
+  "target": "Deci poate fi știința complet automatizată?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 175.76,
+  "end": 177.04,
+  "source": "No, not fully.",
+  "id": 46,
+  "target": "Nu, nu complet.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 177.48,
+  "end": 180.6,
+  "source": "A claim that only machines have checked is still under suspicion.",
+  "id": 47,
+  "target": "O afirmație verificată doar de mașini rămâne sub suspiciune.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 181.28,
+  "end": 183.82,
+  "source": "Only when people have weighed it does it join what we know.",
+  "id": 48,
+  "target": "Abia când au cântărit-o oamenii intră în ceea ce știm.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 184.94,
+  "end": 185.88,
+  "source": "Which people?",
+  "id": 49,
+  "target": "Care oameni?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 187.24,
+  "end": 191.72,
+  "source": "Experts in the field, and also anyone with the training and a knack for truth.",
+  "id": 50,
+  "target": "Experții din domeniu, dar și oricine are pregătirea și un simț al adevărului.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 193.02,
+  "end": 195.84,
+  "source": "Today, reputation takes the place of credibility.",
+  "id": 51,
+  "target": "Astăzi, reputația ține locul credibilității.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 199.32,
+  "end": 203.22,
+  "source": "Here, each person builds a track record of the judgments they got right.",
+  "id": 52,
+  "target": "Aici, fiecare își construiește un istoric al judecăților corecte.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 204.2,
+  "end": 205.68,
+  "source": "The name can stay hidden.",
+  "id": 53,
+  "target": "Numele poate rămâne ascuns.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 206.2,
+  "end": 208.7,
+  "source": "With enough people, the numbers start to count.",
+  "id": 54,
+  "target": "Cu destui oameni, cifrele încep să conteze.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 211.16,
+  "end": 214.18,
+  "source": "The final word goes to the experts in the field.",
+  "id": 55,
+  "target": "Ultimul cuvânt îl au experții din domeniu.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 214.58,
+  "end": 216.14,
+  "source": "They decide what to keep.",
+  "id": 56,
+  "target": "Ei decid ce se păstrează.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 218.9,
+  "end": 221.42,
+  "source": "What people decide to keep crystallizes.",
+  "id": 57,
+  "target": "Ce decid oamenii să păstreze se cristalizează.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 221.98,
+  "end": 225.28,
+  "source": "It becomes the settled knowledge that new claims grow from.",
+  "id": 58,
+  "target": "Devine cunoașterea așezată din care cresc afirmații noi.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 228.08,
+  "end": 230.68,
+  "source": "And what about a claim that nobody can settle yet?",
+  "id": 59,
+  "target": "Și o afirmație pe care încă nu o poate lămuri nimeni?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 234.68,
+  "end": 237.38,
+  "source": "Such a claim needs evidence that does not exist yet.",
+  "id": 60,
+  "target": "O astfel de afirmație are nevoie de dovezi care încă nu există.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 237.84,
+  "end": 240.16,
+  "source": "It becomes a signal that other groups can see.",
+  "id": 61,
+  "target": "Devine un semnal pe care îl pot vedea alte grupuri.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 240.72,
+  "end": 242.02,
+  "source": "It asks for an experiment.",
+  "id": 62,
+  "target": "Cere un experiment.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 243.5,
+  "end": 246.22,
+  "source": "Somewhere, a lab has exactly the right equipment.",
+  "id": 63,
+  "target": "Undeva, un laborator are exact echipamentul potrivit.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 246.72,
+  "end": 251.5,
+  "source": "What if running someone else's experiment counted toward a career, the way publishing does?",
+  "id": 64,
+  "target": "Ce-ar fi dacă a rula experimentul altcuiva ar conta în carieră, așa cum contează publicarea?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 254.3,
+  "end": 255.98,
+  "source": "Every group grows its own tree.",
+  "id": 65,
+  "target": "Fiecare grup își crește propriul copac.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 256.5,
+  "end": 259.1,
+  "source": "Under the ground, the trees are connected through mycelium.",
+  "id": 66,
+  "target": "Sub pământ, copacii sunt legați prin miceliu.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 260.3,
+  "end": 262.68,
+  "source": "In the end, it is a forest.",
+  "id": 67,
+  "target": "În cele din urmă, e o pădure.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 265.38,
+  "end": 267.26,
+  "source": "Most parts already exist.",
+  "id": 68,
+  "target": "Cele mai multe părți există deja.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 267.58,
+  "end": 269.64,
+  "source": "There is a journal for single findings.",
+  "id": 69,
+  "target": "Există o revistă pentru rezultate individuale.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 270.02,
+  "end": 271.7,
+  "source": "A platform called Octopus.",
+  "id": 70,
+  "target": "O platformă numită Octopus.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 272.4,
+  "end": 277.44,
+  "source": "Preprint servers like arXiv, blockchains, which keep records that nobody owns.",
+  "id": 71,
+  "target": "Servere de preprinturi ca arXiv, blockchainuri, care țin registre ce nu aparțin nimănui.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 277.8,
+  "end": 280.1,
+  "source": "And Wikipedia, with all it has taught us.",
+  "id": 72,
+  "target": "Și Wikipedia, cu tot ce ne-a învățat.",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 281.94,
+  "end": 284.16,
+  "source": "What would it take to connect them?",
+  "id": 73,
+  "target": "De ce ar fi nevoie ca să le legăm?",
+  "flag": "",
+  "note": ""
+ },
+ {
+  "start": 287.34,
+  "end": 290.8,
+  "source": "And what could science become if we resocialized it?",
+  "id": 75,
+  "target": "Și ce ar putea deveni știința dacă am resocializa-o?",
+  "flag": "",
+  "note": ""
+ }
+]

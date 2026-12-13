@@ -1,0 +1,104 @@
+[
+ {
+  "source_pattern": "Claude Impact Lab",
+  "target": "Claude Impact Lab",
+  "origin": "README.md",
+  "target_pattern": "Claude\\ Impact\\ Lab"
+ },
+ {
+  "source_pattern": "\\bBerlin\\b",
+  "target": "Berlin",
+  "origin": "README.md",
+  "target_pattern": "Berlin"
+ },
+ {
+  "source_pattern": "\\bfindings?\\b",
+  "target": "rezultat",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "rezultat\\w*"
+ },
+ {
+  "source_pattern": "\\bclaims?\\b",
+  "target": "afirmație",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "afirma[țt]i\\w*"
+ },
+ {
+  "source_pattern": "\\bAI agents?\\b",
+  "target": "agent AI",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "agen[țt]\\w* AI"
+ },
+ {
+  "source_pattern": "\\bpeer review\\b",
+  "target": "evaluare colegială",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "evalu[ăa]r\\w+ colegial\\w+"
+ },
+ {
+  "source_pattern": "\\bloops?\\b",
+  "target": "buclă",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "bucl\\w+"
+ },
+ {
+  "source_pattern": "\\btrack record\\b",
+  "target": "istoric",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "istoric\\w*"
+ },
+ {
+  "source_pattern": "\\btrees?\\b",
+  "target": "copac",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "copac\\w*"
+ },
+ {
+  "source_pattern": "\\blea(f|ves)\\b",
+  "target": "frunză",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "frunz\\w+"
+ },
+ {
+  "source_pattern": "\\bmyceli(um|a)\\b",
+  "target": "miceliu",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "miceli\\w+"
+ },
+ {
+  "source_pattern": "\\bOctopus\\b",
+  "target": "Octopus",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "Octopus"
+ },
+ {
+  "source_pattern": "\\barXiv\\b|\\bArchive\\b",
+  "target": "arXiv",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "arXiv"
+ },
+ {
+  "source_pattern": "\\bWikipedia\\b",
+  "target": "Wikipedia",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "Wikipedia"
+ },
+ {
+  "source_pattern": "\\bpreprint servers?\\b",
+  "target": "server de preprinturi",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "server\\w* de preprint\\w*"
+ },
+ {
+  "source_pattern": "\\bblockchains?\\b",
+  "target": "blockchain",
+  "origin": "model's choice, to confirm",
+  "target_pattern": "blockchain\\w*"
+ },
+ {
+  "source_pattern": "\\bre ?-?sociali[sz]\\w+",
+  "target": "a resocializa",
+  "origin": "README.md (the project's name); the Romanian form is the model's choice, to confirm",
+  "target_pattern": "resocializ\\w+"
+ }
+]
