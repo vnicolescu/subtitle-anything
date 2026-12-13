@@ -8,5 +8,16 @@
  "context_chars": 20000,
  "src": "en",
  "captions": "typed by a person",
+ "material": [
+  [
+   "PLAN.md",
+   10345
+  ],
+  [
+   "README.md",
+   563
+  ]
+ ],
+ "no_questions": true,
  "supervised": true
 }

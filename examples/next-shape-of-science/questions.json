@@ -1,0 +1,61 @@
+[
+ {
+  "type": "question",
+  "ask": "For \"claim\" (first at 1:16, \"one claim\", and in the subtitle \"One Claim at a Time\"), should the Romanian word be \"afirmație\" throughout, with \"statements\" and \"findings\" kept as different words (\"enunțuri\", \"rezultate\")?",
+  "why": "It fixes the film's central word in every line that uses it, and whether the nearby words stay distinct.",
+  "entry": "E04",
+  "passages": [
+   1,
+   7,
+   8,
+   10,
+   16,
+   58
+  ],
+  "code": "Q01"
+ },
+ {
+  "type": "question",
+  "ask": "For the closing words \"Science, resocialized\" (the last line, about 4:50), which Romanian form do you want, given that \"resocializare\" usually means rehabilitating offenders: is \"Știința, din nou socială\" right, or do you have your own form?",
+  "why": "It sets the project's name in the last line and keeps it the same as the title.",
+  "entry": "E03",
+  "passages": [],
+  "code": "Q02"
+ },
+ {
+  "type": "question",
+  "ask": "For \"loop\" (the small checking programs, from about 2:00 onward), do you want the Romanian \"buclă\" or the English word \"loop\" kept?",
+  "why": "It fixes the film's own term in every line of the loops chapter and the garden image.",
+  "entry": "E05",
+  "passages": [],
+  "code": "Q03"
+ },
+ {
+  "type": "question",
+  "ask": "At 3:12, is \"Today, reputation takes the place of credibility\" meant as a criticism, that a famous name stands in for real, earned credibility?",
+  "why": "It decides the Romanian verb: \"ține loc de\" (criticism) or a neutral wording.",
+  "entry": "E14",
+  "passages": [
+   40
+  ],
+  "code": "Q04"
+ },
+ {
+  "type": "question",
+  "ask": "At 3:26, does \"With enough people, the numbers start to count\" mean that with many people judging, the tallies of right judgments begin to carry real weight?",
+  "why": "It settles the meaning of a line whose wording alone can be read more than one way.",
+  "entry": "E15",
+  "passages": [
+   43
+  ],
+  "code": "Q05"
+ },
+ {
+  "type": "question",
+  "ask": "For \"track record\" (about 3:15, each person's record of judgments they got right), is \"istoric\" the word you want, or would you prefer \"palmares\"?",
+  "why": "It fixes the term in the lines about how a person's word gains weight.",
+  "entry": "E13",
+  "passages": [],
+  "code": "Q06"
+ }
+]

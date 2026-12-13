@@ -1,0 +1,90 @@
+{
+ "searched": 9,
+ "why": "",
+ "findings": [
+  {
+   "entry": "E01",
+   "finding": "The video's public page returned only the English title to a plain fetch, with no description, captions list or Romanian title. Nothing public settles whether or how the title is translated.",
+   "form": "The Next Shape of Science: People, Machines, and One Claim at a Time",
+   "settles": false,
+   "source": "https://www.youtube.com/watch?v=IQMZWq-zUzs"
+  },
+  {
+   "entry": "E09",
+   "finding": "The paper is a review of drug-repurposing inference over knowledge graphs. The \"map\" is SemMedDB, a PubMed-scale knowledge graph of subject–predicate–object \"predications\" extracted from the literature by the rule-based SemRep system. What was counted is a predication together with its negation, such as (X, causes, Y) and (X, NOT_causes, Y): \"nearly 500 000 such inconsistencies\", a figure the paper cites from earlier work. It names NLP extraction errors, unresolved context and genuinely contradictory, evolving science as the general sources of such inconsistencies.",
+   "form": "SemMedDB",
+   "settles": true,
+   "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9294417/fullTextXML"
+  },
+  {
+   "entry": "E08",
+   "finding": "The paper gives about 2.82 million articles for 2022 against about 1.92 million for 2016, counting articles in journals indexed in both Scopus and Web of Science. This backs \"close to 3 million\" and means the figure is indexed journal articles, not everything published.",
+   "form": "",
+   "settles": false,
+   "source": "https://arxiv.org/pdf/2309.15884v2"
+  },
+  {
+   "entry": "E24",
+   "finding": "Huber et al. (\"Nobel and novice: Author prominence affects peer review\") sent one manuscript to reviewers under the name of Nobel laureate Vernon Smith, under the name of early-career researcher Sabiou Inoua, or anonymised. Rejection was recommended by 22.6%, 65.4% and 48.2% of reviewers respectively. The authors call this status bias in peer review, so the reference is about reputation swaying judgement, but the paper cannot say which film line it sits under.",
+   "form": "",
+   "settles": false,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9564227"
+  },
+  {
+   "entry": "E14",
+   "finding": "The film's own reference (Huber et al.) reports that reviewers judged the same paper far more favourably under a famous name than under an unknown one, and treats this as a bias to be removed by double-anonymised review. That fits a critical reading of the line (reputation standing in for merit), though the paper does not speak about the film's line itself.",
+   "form": "",
+   "settles": false,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9564227"
+  },
+  {
+   "entry": "E19",
+   "finding": "The journal says it publishes brief, peer-reviewed reports on research findings based on data in a single multi-panel figure, including negative results and replications, and is published by Caltech Library. This matches \"a journal for single findings\", but the page cannot confirm it is the one the narration means.",
+   "form": "microPublication Biology",
+   "settles": false,
+   "source": "https://micropublication.org/about"
+  },
+  {
+   "entry": "E20",
+   "finding": "Octopus describes itself as a platform meant to be \"the primary research record\", sitting alongside journals. Work is published in small linked units instead of whole papers: Research Problem, Rationale/Hypothesis, Methods, Results/Sources, Analysis, Interpretation, Applications/Implications and open post-publication Peer Review.",
+   "form": "Octopus",
+   "settles": false,
+   "source": "https://www.octopus.ac/about"
+  },
+  {
+   "entry": "E07",
+   "finding": "The organiser's newsletter of 16 October 2026 announces the event as \"Claude Impact Lab x Foresight Institute\", under the heading \"AI Research Loops for Open Science Problems\". It gives Saturday 7 November, 10:00–20:00, at CIC Berlin, Lohmühlenstraße 65, co-hosted with the Foresight Institute Berlin AI Node. This confirms the name, date and venue on the sheet.",
+   "form": "Claude Impact Lab x Foresight Institute",
+   "settles": false,
+   "source": "https://buttondown.com/xemantic/archive/three-claude-events-in-berlin-a-build-day/"
+  },
+  {
+   "entry": "E07",
+   "finding": "An event listing, marked as a past event, gives the same name, date (Sat, Nov 7, 2026) and venue (CIC Berlin). It names the hosts as Kazik Pogoda, Bradley C Royes (Foresight Institute) and Keith Patarroyo.",
+   "form": "Claude Impact Lab x Foresight Institute — AI Research Loops for Open Science Problems",
+   "settles": false,
+   "source": "https://vibecoding.app/ai-events/berlin-claude-impact-lab-x-foresight-institute-ai-research-l-2026-11"
+  },
+  {
+   "entry": "E05",
+   "finding": "\"Loop\" was already the event's own English term: the announcement asks teams to build a \"research loop\", an agent that reads the literature, writes and runs code, checks its own results and keeps working. That is broader than the film's narrow one-job checking loop, and the page gives no Romanian form.",
+   "form": "research loop",
+   "settles": false,
+   "source": "https://buttondown.com/xemantic/archive/three-claude-events-in-berlin-a-build-day/"
+  },
+  {
+   "entry": "E17",
+   "finding": "Romanian Wikipedia's article on peer review is titled \"Evaluare colegială\" and uses that term throughout. It lists \"recenzie colegială\" and \"evaluare „inter pares”\" as alternatives and gives the English \"peer review\" only in parentheses.",
+   "form": "evaluare colegială",
+   "settles": true,
+   "source": "https://ro.wikipedia.org/wiki/Peer_review"
+  },
+  {
+   "entry": "E17",
+   "finding": "A Romanian academic journal (Analele Universității din Oradea, Fascicula Limba și Literatura Română) heads its reviewer form \"FORMULAR DE EVALUARE COLEGIALĂ (PEER REVIEW FORM)\". So the Romanian form is in real editorial use, with the English term added as a gloss.",
+   "form": "evaluare colegială",
+   "settles": false,
+   "source": "https://www.analeromana.uoradea.ro/model_bun_pr.pdf"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "subtitle-anything",
+  "displayName": "Subtitle Anything",
+  "version": "0.3.0",
+  "description": "Captions and subtitles for any video, in any language, made the way a translator works: the flow reads your documents and the public web, asks a few questions, and gives you a short review.",
+  "author": {
+    "name": "Vlad Nicolescu",
+    "url": "https://github.com/vnicolescu"
+  },
+  "homepage": "https://github.com/vnicolescu/subtitle-anything",
+  "repository": "https://github.com/vnicolescu/subtitle-anything",
+  "license": "MIT",
+  "keywords": [
+    "subtitles",
+    "captions",
+    "translation",
+    "video",
+    "srt",
+    "whisper"
+  ]
+}

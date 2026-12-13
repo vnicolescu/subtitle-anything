@@ -1,0 +1,401 @@
+[
+ {
+  "code": "E01",
+  "kind": "subject",
+  "name": "The Next Shape of Science: People, Machines, and One Claim at a Time",
+  "heard_as": "",
+  "known": "A five-minute essay film, written and directed by Vlad Nicolescu and narrated by a clone of his own voice, on what science could become if single claims were published with their data, method and source, checked by small automatic programs, weighed by people, and connected across groups. The narration speaks as \"we\" (\"our results\", \"what we know\"). Public: The video's public page returned only the English title to a plain fetch, with no description, captions list or Romanian title. Nothing public settles whether or how the title is translated.",
+  "source": "the video's page; https://www.youtube.com/watch?v=IQMZWq-zUzs",
+  "passages": [
+   6,
+   10,
+   34,
+   57,
+   60,
+   61
+  ],
+  "open": "Whether the title is to be translated into ro, and in what form.",
+  "look_up": false,
+  "form": "The Next Shape of Science: People, Machines, and One Claim at a Time"
+ },
+ {
+  "code": "E02",
+  "kind": "line of the piece",
+  "name": "Order of the argument (the twelve chapters)",
+  "heard_as": "",
+  "known": "The film opens on the Berlin test (machines may only remember the answer), then moves through too many papers to read, a paper as many claims, publishing one claim, claims arriving faster than checks, and loops for the checks that need no judgement. It goes on to people weighing what the machines checked, what is kept, an unsettled claim as a signal to other labs, the forest of connected groups, and a close on the parts that already exist and what it would take to connect them.",
+  "source": "the video's page",
+  "passages": [
+   1,
+   6,
+   9,
+   10,
+   17,
+   20,
+   23,
+   32,
+   36,
+   46,
+   50,
+   56,
+   57,
+   60,
+   61
+  ],
+  "open": "",
+  "look_up": false
+ },
+ {
+  "code": "E03",
+  "kind": "coined term",
+  "name": "resocialized (\"Science, resocialized\" / \"Science Resocialized\")",
+  "heard_as": "re -socialized",
+  "known": "It is the project's name and the film's closing word; the description glosses it as checking becoming \"something all of us could take part in\". It means making science social again, not social rehabilitation.",
+  "source": "the video's page",
+  "passages": [
+   61
+  ],
+  "open": "The one form it takes in ro. The usual sense of \"resocializare\" is the rehabilitation of offenders, so the makers must choose a form that keeps the title and the last line the same.",
+  "look_up": false
+ },
+ {
+  "code": "E04",
+  "kind": "coined term",
+  "name": "claim (one claim)",
+  "heard_as": "",
+  "known": "The unit of the whole film: a single statement smaller than a paper, published with its data, method and source, small enough for someone else to check. It is a leaf on the tree, and it is the same word in the film's subtitle (\"One Claim at a Time\").",
+  "source": "the video's page",
+  "passages": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   16,
+   17,
+   21,
+   23,
+   26,
+   30,
+   36,
+   48,
+   49
+  ],
+  "open": "The one ro word to hold throughout (for example \"afirmație\" or \"aserțiune\"), and whether \"statements\" in 7 and 8 and \"findings\" in 1 and 58 get different words.",
+  "look_up": false
+ },
+ {
+  "code": "E05",
+  "kind": "coined term",
+  "name": "loop",
+  "heard_as": "",
+  "known": "The film defines it: a small program that runs by itself, with one narrow job, doing a check that needs no judgement. The example watches for a new claim and asks whether the reference exists, whether the number matches the source, and whether the analysis gives that number when run again. The description puts \"loops\" in quotation marks as the film's own term. Public: \"Loop\" was already the event's own English term: the announcement asks teams to build a \"research loop\", an agent that reads the literature, writes and runs code, checks its own results and keeps working. That is broader than the film's narrow one-job checking loop, and the page gives no Romanian form.",
+  "source": "the video's page; https://buttondown.com/xemantic/archive/three-claude-events-in-berlin-a-build-day/",
+  "passages": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  "open": "The one form in ro (\"buclă\" or the English word kept).",
+  "look_up": false,
+  "form": "research loop"
+ },
+ {
+  "code": "E06",
+  "kind": "event",
+  "name": "The test in Berlin",
+  "heard_as": "",
+  "known": "In the project's experiment, each AI researcher agent got the raw data of one replication of a published psychology finding, from the Reproducibility Project: Psychology, with the result masked. It also got a card stripped of title, authors, journal, year and institution, and the \"answer on record\" is the published replication outcome. The plan foresaw the recall problem (the findings are famous and a model may recognise a study from its procedure) and a recall probe.",
+  "source": "PLAN.md",
+  "passages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   22
+  ],
+  "open": "The counts (30 agents, all 30 matching the record, 28 recognising the study) are in the transcript only. The plan says \"at most thirty\" and holds no results.",
+  "look_up": false
+ },
+ {
+  "code": "E07",
+  "kind": "organisation",
+  "name": "Claude Impact Lab",
+  "heard_as": "",
+  "known": "The event where the experiment was built and an earlier cut of the film was first shown: Berlin, 7 November 2026, with the Foresight Institute at CIC Berlin. It is a proper name. Public: The organiser's newsletter of 16 October 2026 announces the event as \"Claude Impact Lab x Foresight Institute\", under the heading \"AI Research Loops for Open Science Problems\". It gives Saturday 7 November, 10:00–20:00, at CIC Berlin, Lohmühlenstraße 65, co-hosted with the Foresight Institute Berlin AI Node. This confirms the name, date and venue on the sheet. Public: An event listing, marked as a past event, gives the same name, date (Sat, Nov 7, 2026) and venue (CIC Berlin). It names the hosts as Kazik Pogoda, Bradley C Royes (Foresight Institute) and Keith Patarroyo.",
+  "source": "PLAN.md; https://buttondown.com/xemantic/archive/three-claude-events-in-berlin-a-build-day/; https://vibecoding.app/ai-events/berlin-claude-impact-lab-x-foresight-institute-ai-research-l-2026-11",
+  "passages": [
+   1,
+   22
+  ],
+  "open": "",
+  "look_up": false,
+  "form": "Claude Impact Lab x Foresight Institute — AI Research Loops for Open Science Problems"
+ },
+ {
+  "code": "E08",
+  "kind": "background",
+  "name": "Hanson et al., Quantitative Science Studies, 2024",
+  "heard_as": "",
+  "known": "The reference shown in the film for the number of papers; the page notes it as \"papers indexed in 2022\". It backs the line \"close to 3 million scientific papers were published in 2022 alone\". Public: The paper gives about 2.82 million articles for 2022 against about 1.92 million for 2016, counting articles in journals indexed in both Scopus and Web of Science. This backs \"close to 3 million\" and means the figure is indexed journal articles, not everything published.",
+  "source": "the video's page; https://arxiv.org/pdf/2309.15884v2",
+  "passages": [
+   6
+  ],
+  "open": "",
+  "look_up": true
+ },
+ {
+  "code": "E09",
+  "kind": "background",
+  "name": "Sosa and Altman, Briefings in Bioinformatics, 2022",
+  "heard_as": "",
+  "known": "The reference for the \"map of the medical literature\" drawn by software, which holds nearly half a million pairs of contradicting statements. The film says some are the software's reading mistakes and some are real. Public: The paper is a review of drug-repurposing inference over knowledge graphs. The \"map\" is SemMedDB, a PubMed-scale knowledge graph of subject–predicate–object \"predications\" extracted from the literature by the rule-based SemRep system. What was counted is a predication together with its negation, such as (X, causes, Y) and (X, NOT_causes, Y): \"nearly 500 000 such inconsistencies\", a figure the paper cites from earlier work. It names NLP extraction errors, unresolved context and genuinely contradictory, evolving science as the general sources of such inconsistencies.",
+  "source": "the video's page; https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9294417/fullTextXML",
+  "passages": [
+   7,
+   8
+  ],
+  "open": "",
+  "look_up": true,
+  "form": "SemMedDB"
+ },
+ {
+  "code": "E10",
+  "kind": "figure",
+  "name": "Ten steps at 95% give 60%",
+  "heard_as": "",
+  "known": "The transcript says a conclusion resting on 10 steps in a row, each 95% sure, is 60% sure. The numbers are consistent with each other (0.95 to the tenth power is about 0.60), so they were heard right.",
+  "source": "the transcript only",
+  "passages": [
+   9
+  ],
+  "open": "",
+  "look_up": false
+ },
+ {
+  "code": "E11",
+  "kind": "image",
+  "name": "The tree, the garden and the forest",
+  "heard_as": "",
+  "known": "One running metaphor: what a group of researchers knows is a tree and every leaf is one claim. Loops work over the tree like insects in a garden, kept knowledge \"crystallizes\" and new claims grow from it, and the groups' trees are joined underground through mycelium into a forest. The words must stay consistent across these lines.",
+  "source": "the video's page",
+  "passages": [
+   13,
+   14,
+   15,
+   17,
+   32,
+   46,
+   47,
+   54,
+   55,
+   56
+  ],
+  "open": "",
+  "look_up": false
+ },
+ {
+  "code": "E12",
+  "kind": "doubtful line",
+  "name": "\"Only when people have weighed it\"",
+  "heard_as": "waited",
+  "known": "The two transcripts differ (\"waited\" / \"weighed it\"). The uploader's description says \"let people weigh what the machines have checked\", which supports \"weighed it\": a claim joins what we know only after people have judged it.",
+  "source": "the video's page",
+  "passages": [
+   36,
+   37
+  ],
+  "open": "",
+  "look_up": false
+ },
+ {
+  "code": "E13",
+  "kind": "coined term",
+  "name": "track record",
+  "heard_as": "",
+  "known": "In the film each person builds a record of the judgments they got right, and the name can stay hidden. The plan describes the weight of a checker's word as set by a track record kept under a name the system holds apart from the person.",
+  "source": "PLAN.md",
+  "passages": [
+   41,
+   42
+  ],
+  "open": "The ro form (for example \"istoric\" or \"palmares\").",
+  "look_up": false
+ },
+ {
+  "code": "E14",
+  "kind": "doubtful line",
+  "name": "\"Today, reputation takes the place of credibility\"",
+  "heard_as": "",
+  "known": "The line sets today's practice against the film's proposal, in which each person builds a track record of correct judgments. Public: The film's own reference (Huber et al.) reports that reviewers judged the same paper far more favourably under a famous name than under an unknown one, and treats this as a bias to be removed by double-anonymised review. That fits a critical reading of the line (reputation standing in for merit), though the paper does not speak about the film's line itself.",
+  "source": "the transcript only; https://pmc.ncbi.nlm.nih.gov/articles/PMC9564227",
+  "passages": [
+   40
+  ],
+  "open": "Whether it is a criticism (reputation stands in for real credibility) or a neutral statement. This decides the ro verb.",
+  "look_up": false
+ },
+ {
+  "code": "E15",
+  "kind": "doubtful line",
+  "name": "\"With enough people, the numbers start to account\"",
+  "heard_as": "the numbers start to account",
+  "known": "The line follows the track record and the hidden name, and comes before the final word going to the experts. The ending is garbled in the transcript.",
+  "source": "the transcript only",
+  "passages": [
+   43
+  ],
+  "open": "What was said (\"start to count\", \"add up\" or \"account for\" something), and so what the line means.",
+  "look_up": false
+ },
+ {
+  "code": "E16",
+  "kind": "doubtful wording",
+  "name": "Lines 10 and 16",
+  "heard_as": "publish; and seconds",
+  "known": "For 10 the transcripts differ between \"publish\" and \"published\", and the chapter title is \"What if we published one claim\". For 16 the chapter title \"Faster than anyone can check\" fits the first pass's reading of \"in seconds\".",
+  "source": "the video's page",
+  "passages": [
+   10,
+   16
+  ],
+  "open": "Line 16 is not confirmed by any document: \"from existing data in seconds\" is the assumed wording.",
+  "look_up": false
+ },
+ {
+  "code": "E17",
+  "kind": "term",
+  "name": "peer review",
+  "heard_as": "",
+  "known": "The current check on new claims. The film says it takes months and is not infallible, and it is one of the video's tags. Public: Romanian Wikipedia's article on peer review is titled \"Evaluare colegială\" and uses that term throughout. It lists \"recenzie colegială\" and \"evaluare „inter pares”\" as alternatives and gives the English \"peer review\" only in parentheses. Public: A Romanian academic journal (Analele Universității din Oradea, Fascicula Limba și Literatura Română) heads its reviewer form \"FORMULAR DE EVALUARE COLEGIALĂ (PEER REVIEW FORM)\". So the Romanian form is in real editorial use, with the English term added as a gloss.",
+  "source": "the video's page; https://ro.wikipedia.org/wiki/Peer_review; https://www.analeromana.uoradea.ro/model_bun_pr.pdf",
+  "passages": [
+   18,
+   19
+  ],
+  "open": "",
+  "look_up": true,
+  "form": "evaluare colegială"
+ },
+ {
+  "code": "E18",
+  "kind": "coined term",
+  "name": "signal",
+  "heard_as": "",
+  "known": "A claim nobody can settle yet, because the evidence does not exist, becomes a signal other groups can see. It asks for an experiment that a lab with the right equipment could run. The description calls this an open question reaching a lab that can test it, and the chapter is titled \"A signal\".",
+  "source": "the video's page",
+  "passages": [
+   48,
+   49,
+   50,
+   51,
+   52,
+   53
+  ],
+  "open": "",
+  "look_up": false
+ },
+ {
+  "code": "E19",
+  "kind": "organisation",
+  "name": "microPublication Biology",
+  "heard_as": "",
+  "known": "Listed among the references shown in the film. It is the likely referent of \"a journal for single findings\", which the narration does not name. Public: The journal says it publishes brief, peer-reviewed reports on research findings based on data in a single multi-panel figure, including negative results and replications, and is published by Caltech Library. This matches \"a journal for single findings\", but the page cannot confirm it is the one the narration means.",
+  "source": "the video's page; https://micropublication.org/about",
+  "passages": [
+   58
+  ],
+  "open": "The page does not state that this journal is the one meant by the line. The name is probably on screen only and should not be added to the subtitle.",
+  "look_up": true,
+  "form": "microPublication Biology"
+ },
+ {
+  "code": "E20",
+  "kind": "product",
+  "name": "Octopus (octopus.ac)",
+  "heard_as": "",
+  "known": "A real platform named in the narration and in the references. It is a proper name and stays as it is. Public: Octopus describes itself as a platform meant to be \"the primary research record\", sitting alongside journals. Work is published in small linked units instead of whole papers: Research Problem, Rationale/Hypothesis, Methods, Results/Sources, Analysis, Interpretation, Applications/Implications and open post-publication Peer Review.",
+  "source": "the video's page; https://www.octopus.ac/about",
+  "passages": [
+   58
+  ],
+  "open": "",
+  "look_up": true,
+  "form": "Octopus"
+ },
+ {
+  "code": "E21",
+  "kind": "product",
+  "name": "arXiv",
+  "heard_as": "Archive",
+  "known": "The preprint server, listed in the references and tags as \"arXiv\". The transcript's \"Archive\" is a mishearing.",
+  "source": "the video's page",
+  "passages": [
+   58
+  ],
+  "open": "",
+  "look_up": true
+ },
+ {
+  "code": "E22",
+  "kind": "product",
+  "name": "Wikipedia",
+  "heard_as": "",
+  "known": "Named as one of the existing parts, \"with all it has taught us\". The sentence runs across two passages.",
+  "source": "the video's page",
+  "passages": [
+   58,
+   59
+  ],
+  "open": "",
+  "look_up": false
+ },
+ {
+  "code": "E23",
+  "kind": "term",
+  "name": "blockchains",
+  "heard_as": "",
+  "known": "Listed among the existing parts and glossed in the line itself as keeping \"records that nobody owns\".",
+  "source": "the transcript only",
+  "passages": [
+   58
+  ],
+  "open": "",
+  "look_up": false
+ },
+ {
+  "code": "E24",
+  "kind": "background",
+  "name": "Huber et al., PNAS, 2022",
+  "heard_as": "",
+  "known": "A reference shown in the film, noted on the page as \"one paper under two names\". Public: Huber et al. (\"Nobel and novice: Author prominence affects peer review\") sent one manuscript to reviewers under the name of Nobel laureate Vernon Smith, under the name of early-career researcher Sabiou Inoua, or anonymised. Rejection was recommended by 22.6%, 65.4% and 48.2% of reviewers respectively. The authors call this status bias in peer review, so the reference is about reputation swaying judgement, but the paper cannot say which film line it sits under.",
+  "source": "the video's page; https://pmc.ncbi.nlm.nih.gov/articles/PMC9564227",
+  "passages": [],
+  "open": "Which line it supports. The material does not say, and the reputation line (40) is only a possibility. It may appear on screen without being spoken.",
+  "look_up": true
+ },
+ {
+  "code": "E25",
+  "kind": "doubtful line",
+  "name": "\"Thank you.\" at 4:53",
+  "heard_as": "Thank you.",
+  "known": "Only one of the two transcripts has it; the other has nothing at this time. It comes after the film's closing question.",
+  "source": "the transcript only",
+  "passages": [
+   62
+  ],
+  "open": "Whether anything is spoken there at all. If nothing is, the subtitle should be dropped.",
+  "look_up": false
+ }
+]

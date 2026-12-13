@@ -1,0 +1,15 @@
+{
+  "name": "subtitle-anything",
+  "description": "Subtitle Anything: captions and subtitles for any video, made the way a translator works.",
+  "owner": {
+    "name": "Vlad Nicolescu",
+    "url": "https://github.com/vnicolescu"
+  },
+  "plugins": [
+    {
+      "name": "subtitle-anything",
+      "source": "./",
+      "description": "Captions and subtitles for any video, in any language, made the way a translator works: the flow reads your documents and the public web, asks a few questions, and gives you a short review."
+    }
+  ]
+}
