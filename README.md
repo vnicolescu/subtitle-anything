@@ -142,8 +142,8 @@ The script needs Python 3 and nothing else. The outside tools are named where th
 Try it without any of them. The folder `examples/bakery` holds an invented one-minute talk as two transcripts, and the tests carry a stand-in for the model:
 
 ```bash
-git clone https://github.com/vnicolescu/subtitle-translation-flow.git
-cd subtitle-translation-flow
+git clone https://github.com/vnicolescu/subtitle-anything.git
+cd subtitle-anything
 cp -r examples/bakery work
 python3 subflow.py run work --to fr --model-cmd "python3 tests/fake_model.py"
 cp work/bakery-notes.md work/context/
