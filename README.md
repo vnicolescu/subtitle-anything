@@ -15,10 +15,10 @@ The last command prints the receipt. This is the one for a five-minute film of m
 ```
 passages: 74 | out of order or overlapping: 0 | without a translation: 0 | text cards: 0
 en: 78 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
-ro: 82 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 7 | under 1 s: 0 | overlaps: 0
+ro: 82 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
 glossary: 17 terms, 17 occur in the video, 39 occurrences checked, 0 mismatches
 flagged for the ear: 0 passages (CHECK-BY-EAR.md)
-result: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 7
+result: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 0
 ```
 
 I made it to subtitle a documentary whose makers had their own words for the things in it. The project had a written statement that already gave most of those words in the other language. So the statement became a glossary, the glossary went into every translation request, and a script checked afterwards that every term came out the same way every time. None of that film's text is in this repository.
@@ -98,14 +98,14 @@ work/
 
 ## What was verified, and what was not
 
-- 17 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, the comparison, the layout, the glossary check and the whole flow on the bakery sample.
+- 18 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, the comparison, the layout, the glossary check and the whole flow on the bakery sample.
 - The flow ran end to end on one real video, the film in `examples/next-shape-of-science`: fetched from YouTube, transcribed with Whisper's `turbo` model, compared with the captions I had typed for it. The file `CHECK-BY-EAR.before-the-ear.md` there is the sheet as the script first wrote it.
 - The reader for automatic captions was run on one real file of that kind (2,576 words, no repeated line).
 - In that example the glossary and the Romanian were written by a model through the file route, and 15 of the 17 glossary terms are the model's choice. No Romanian speaker has read the result yet. Treat it as a sample of the files, not as a finished translation.
 - `--model-cmd` was run with the stand-in only, not with a real model.
 - `fetch` was tried on YouTube only.
 - `tools/find_cards.py` ran on one video and found six stretches. Nobody compared them with the video.
-- Seven Romanian subtitles in the example are faster than 20 characters a second. The build lists them and passes; shortening them is the translator's work.
+- A subtitle faster than 20 characters a second is a warning, and the build lists it and passes. Shortening it is the translator's work. A one-word line with no silence around it can stay under one second; the receipt counts those.
 
 ## Limits
 

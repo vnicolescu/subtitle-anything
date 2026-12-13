@@ -567,6 +567,12 @@ def lay_out(passages, words, key, cards=()):
         if s[1] - s[0] < need:
             s[1] = min(s[0] + need, nxt - GAP, s[1] + 2.5)
         s[1] = max(s[0] + 0.05, min(s[1], nxt - GAP))
+    # a short word right before the next line cannot stay longer: let it start earlier, in the silence before it
+    for i, s in enumerate(subs):
+        need = max(MIN_DUR, len(s[2].replace("\n", " ")) / MAX_CPS)
+        if s[1] - s[0] < need:
+            floor = subs[i - 1][1] + GAP if i else 0.0
+            s[0] = min(s[0], max(floor, s[1] - need))
     return subs
 
 

@@ -112,6 +112,15 @@ class Layout(unittest.TestCase):
         self.assertLessEqual(subs[0][1], subs[1][0])
 
 
+    def test_a_short_word_before_the_next_line_starts_earlier(self):
+        ps = [{"start": 0.0, "end": 2.0, "target": "First."},
+              {"start": 6.0, "end": 6.2, "target": "Right."},
+              {"start": 6.2, "end": 9.0, "target": "And then the next line begins at once."}]
+        subs = subflow.lay_out(ps, [], "target")
+        self.assertGreaterEqual(subs[1][1] - subs[1][0], 1.0)
+        self.assertLessEqual(subs[1][1], subs[2][0])
+
+
 class Glossary(unittest.TestCase):
     G = [{"source_pattern": r"\bclaims?\b", "target": "afirmație", "target_pattern": r"afirma[țt]i\w*"}]
 

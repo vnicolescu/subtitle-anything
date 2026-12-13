@@ -1,5 +1,5 @@
 1
-00:00:02,660 --> 00:00:06,239
+00:00:02,289 --> 00:00:06,239
 La Claude Impact Lab din Berlin, 30 de
 agenți AI au primit fiecare datele brute
 
@@ -80,7 +80,7 @@ Deschide o lucrare.
 mici, care se sprijină una pe alta.
 
 18
-00:01:07,280 --> 00:01:09,770
+00:01:07,020 --> 00:01:09,770
 Să zicem că o concluzie se
 sprijină pe 10 pași la rând,
 
@@ -126,7 +126,7 @@ Fiecare frunză e o afirmație.
 Un astfel de copac creștea încet.
 
 28
-00:01:42,420 --> 00:01:44,210
+00:01:42,160 --> 00:01:44,210
 Acum un agent AI poate scoate o afirmație
 
 29
@@ -162,7 +162,7 @@ Asta nu înseamnă să întrebi un model AI
 dacă o afirmație publicată e adevărată.
 
 36
-00:02:06,400 --> 00:02:08,569
+00:02:06,369 --> 00:02:08,569
 Modelul poate ști
 răspunsul din antrenament,
 
@@ -171,7 +171,7 @@ răspunsul din antrenament,
 cum sugerează testul de la Berlin.
 
 38
-00:02:11,480 --> 00:02:13,522
+00:02:10,972 --> 00:02:13,522
 A automatiza verificările
 înseamnă a construi tipul
 
@@ -299,7 +299,7 @@ din care cresc afirmații noi.
 nu o poate lămuri nimeni?
 
 66
-00:03:54,680 --> 00:03:57,760
+00:03:54,610 --> 00:03:57,760
 O astfel de afirmație are nevoie
 de dovezi care încă nu există.
 
@@ -318,7 +318,7 @@ Undeva, un laborator are
 exact echipamentul potrivit.
 
 70
-00:04:06,720 --> 00:04:08,929
+00:04:06,679 --> 00:04:08,929
 Ce-ar fi dacă a rula
 experimentul altcuiva ar
 
