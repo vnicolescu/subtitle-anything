@@ -25,12 +25,12 @@ I made it to subtitle a documentary whose makers had their own words for the thi
 
 ## What it does, step by step
 
-Each step is one command and leaves one file in the work folder. You can open that file, correct it by hand and run the next step.
+Each step is one command and leaves its files in the work folder. You can open them, correct them by hand and run the next step.
 
 | Step | What it reads | What it leaves |
 |---|---|---|
 | `fetch` | a video URL or a local file | `captions.vtt` (the platform's captions, when there are any), `audio.m4a`, `whisper.json` (a second transcript with a time for every word) |
-| `passages` | the two transcripts | `passages.json`: the speech cut into sentences, with a flag where the two transcripts disagree |
+| `passages` | the two transcripts | `passages.json`: the speech cut into sentences, with a flag where the two transcripts disagree. Also `words.json`, the time of every word |
 | `glossary` | the project's documents and the transcript | `glossary.json`: each term of the project, the one form it takes in the other language, and where that form comes from |
 | `translate` | the passages, the glossary, the documents | `passages.json` gains a translation for each passage |
 | `build` | the passages and the glossary | two `.srt` files, `CHECK-BY-EAR.md`, `receipt.txt` |
@@ -76,13 +76,14 @@ If a prompt changes, because you corrected the transcript or the glossary, the o
 
 ## Text on screen
 
-`tools/find_cards.py VIDEO OUTDIR` finds stretches of light text on a dark screen, where nothing is spoken, and saves three frames of each. Type what the frames show into `work/cards.json`, with the translation, and `build` puts it into the translated file for the time the card is on screen. It needs `ffmpeg` and `numpy`.
+`tools/find_cards.py VIDEO OUTDIR` finds stretches of light text on a dark screen and saves three frames of each. It looks at the picture only, so a card with a voice over it is found too. Type what the frames show into `work/cards.json`, with the translation, and `build` puts it into the translated file for the time the card is on screen. It needs `ffmpeg` and `numpy`.
 
 ## The files of a work folder
 
 ```
 work/
   captions.vtt      the platform's captions
+  audio.m4a         the sound, for the second transcript
   whisper.json      the second transcript
   words.json        every word with its time (from the transcript used)
   passages.json     the one source: start, end, source, target, flag, note
@@ -97,7 +98,7 @@ work/
 
 ## What was verified, and what was not
 
-- 15 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, the comparison, the layout, the glossary check and the whole flow on the bakery sample.
+- 17 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, the comparison, the layout, the glossary check and the whole flow on the bakery sample.
 - The flow ran end to end on one real video, the film in `examples/next-shape-of-science`: fetched from YouTube, transcribed with Whisper's `turbo` model, compared with the captions I had typed for it. The file `CHECK-BY-EAR.before-the-ear.md` there is the sheet as the script first wrote it.
 - The reader for automatic captions was run on one real file of that kind (2,576 words, no repeated line).
 - In that example the glossary and the Romanian were written by a model through the file route, and 15 of the 17 glossary terms are the model's choice. No Romanian speaker has read the result yet. Treat it as a sample of the files, not as a finished translation.
@@ -111,7 +112,8 @@ work/
 - The comparison finds a line that one transcript has and the other does not. It cannot find a word that both transcripts get wrong.
 - With one transcript only, nothing is flagged. Someone reads all of it.
 - The glossary check proves that a term has its form. It does not prove that the sentence around it is right.
-- Two speakers in one subtitle are written by hand: put a line break in the passage, with a dash before each speaker, and the passage is never split.
+- Two speakers in one subtitle are written by hand: put a line break in the passage, with a dash before each speaker, and the passage is never split. Each of the two lines must then fit 42 characters, or the build fails and says so.
+- An answer of the model that cannot be read is moved aside as `.bad.txt`, and the next run asks again.
 - Other people's videos: the script reads captions and audio from a URL to make subtitles. Whether you may publish those subtitles is between you and whoever owns the video.
 
 ## Licence

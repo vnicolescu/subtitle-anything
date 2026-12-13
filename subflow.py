@@ -310,6 +310,20 @@ def json_in(text):
     return json.loads(text[start:end + 1])
 
 
+def answer_list(work, name, answer):
+    """The answer as a list of objects. An answer that cannot be read is set aside, so the next run asks again."""
+    try:
+        rows = json_in(answer)
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            raise ValueError("the JSON is not a list of objects")
+        return rows
+    except ValueError as err:  # json.JSONDecodeError is a ValueError
+        afile = Path(work) / "prompts" / f"{name}.answer.txt"
+        afile.replace(afile.with_suffix(".bad.txt"))
+        sys.exit(f"the answer to {name} cannot be read ({err}). It was moved to {afile.with_suffix('.bad.txt').name}; "
+                 "run the step again to ask again.")
+
+
 def read_context(paths, limit):
     parts = []
     for p in paths or []:
@@ -392,10 +406,12 @@ def cmd_glossary(a):
     if answer is None:
         return
     terms, bad = [], 0
-    for t in json_in(answer):
+    for t in answer_list(work, "glossary", answer):
         try:
+            if not str(t["target"]).strip() or not t["source_pattern"]:
+                raise KeyError("empty")
             re.compile(t["source_pattern"]), re.compile(t.get("target_pattern") or re.escape(t["target"]))
-        except (re.error, KeyError):
+        except (re.error, KeyError, TypeError):
             bad += 1
             continue
         t.setdefault("target_pattern", re.escape(t["target"]))
@@ -406,7 +422,7 @@ def cmd_glossary(a):
     save(work / "glossary.json", terms)
     confirm = sum(1 for t in terms if "confirm" in t["origin"])
     print(f"glossary: {len(terms)} terms | from the context documents: {len(terms) - confirm} | "
-          f"the model's choice, to confirm: {confirm} | dropped (broken pattern): {bad}")
+          f"the model's choice, to confirm: {confirm} | dropped (empty or broken): {bad}")
     print("  read glossary.json before translating: a term corrected here is corrected in every subtitle")
 
 
@@ -430,10 +446,14 @@ def cmd_translate(a):
         if answer is None:  # later batches wait: each prompt carries the lines translated before it
             waiting = -(-(len(todo) - n) // BATCH)
             break
-        got = {int(r["id"]): r["target"] for r in json_in(answer)}
+        name = f"translate-{batch[0]['id']:04d}"
+        got = {}
+        for r in answer_list(work, name, answer):
+            if str(r.get("id", "")).strip().lstrip("-").isdigit() and isinstance(r.get("target"), str):
+                got[int(r["id"])] = r["target"].strip()
         for p in batch:
-            if p["id"] in got:
-                p["target"] = got[p["id"]].strip()
+            if got.get(p["id"]):
+                p["target"] = got[p["id"]]
         save(work / "passages.json", passages)
     done = sum(1 for p in passages if p["target"])
     print(f"translated: {done} of {len(passages)} passages" + (f" | batches still to answer, one at a time: {waiting}" if waiting else ""))
@@ -559,8 +579,11 @@ def measure(subs, label, lines):
     lines.append(f"{label}: {len(subs)} subtitles | lines over {MAX_LINE} chars: {len(long_lines)} | "
                  f"over two lines: {len(three)} | faster than {MAX_CPS:.0f} chars/s: {len(fast)} | "
                  f"under 1 s: {len(short)} | overlaps: {len(overlap)}")
-    for s in fast + long_lines:
+    for s in fast + [x for x in long_lines if x not in fast]:
         lines.append(f"    {stamp(s[0])}  {len(s[2].replace(chr(10), ' ')) / (s[1] - s[0]):.1f} c/s  {s[2]!r}")
+    if any(len(l) > MAX_LINE for s in long_lines for l in s[2].split("\n")) and long_lines:
+        lines.append(f"    a line over {MAX_LINE} characters is a passage with a line break (two speakers) or one "
+                     "very long word: shorten it in passages.json, or make it two passages")
     return len(long_lines) + len(three) + len(overlap), len(fast)
 
 
@@ -573,7 +596,8 @@ def glossary_check(passages, cards, glossary, lines):
         for t in glossary:
             if re.search(t["source_pattern"], p["source"], re.I):
                 used[t["target"]] = used.get(t["target"], 0) + 1
-                if not re.search(t.get("target_pattern") or re.escape(t["target"]), p["target"], re.I):
+                want = t.get("target_pattern") or re.escape(t["target"])
+                if not t["target"].strip() or not re.search(want, p["target"], re.I):
                     bad.append((p["start"], t["target"], p["target"]))
     lines.append(f"glossary: {len(glossary)} terms, {len(used)} occur in the video, "
                  f"{sum(used.values())} occurrences checked, {len(bad)} mismatches")

@@ -126,6 +126,11 @@ class Glossary(unittest.TestCase):
     def test_another_word_for_the_term_fails(self):
         self.assertEqual(self.check("Două susțineri."), 1)
 
+    def test_a_term_with_an_empty_target_can_never_pass(self):
+        g = [{"source_pattern": r"claims?", "target": ""}]
+        bad = subflow.glossary_check([{"start": 1, "source": "Two claims.", "target": "Anything."}], [], g, [])
+        self.assertEqual(bad, 1)
+
 
 class ModelStep(unittest.TestCase):
     def test_without_a_command_the_prompt_waits_for_an_answer_file(self):
@@ -135,6 +140,16 @@ class ModelStep(unittest.TestCase):
             self.assertEqual(subflow.ask(d, "x", "prompt one", None), "[1]")
             # a changed prompt must not reuse the old answer
             self.assertIsNone(subflow.ask(d, "x", "prompt two", None))
+
+    def test_an_answer_that_cannot_be_read_is_set_aside(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "prompts").mkdir()
+            afile = Path(d) / "prompts" / "x.answer.txt"
+            afile.write_text("I could not do that.", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                subflow.answer_list(d, "x", "I could not do that.")
+            self.assertFalse(afile.exists())
+            self.assertTrue((Path(d) / "prompts" / "x.answer.bad.txt").exists())
 
     def test_json_is_found_inside_a_wrapped_answer(self):
         self.assertEqual(subflow.json_in('Sure:\n```json\n[{"id": 1}]\n```\n'), [{"id": 1}])
