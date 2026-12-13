@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/readme/hero.png" alt="Subtitle Translation Flow: two transcripts of the same speech with one line that only one of them has, a glossary that gives each term one form, and a subtitle built from both." width="100%">
+</p>
+
 # Subtitle Translation Flow
 
 One Python script that translates the subtitles of a video with the vocabulary of the project behind it, and then checks its own work. You give it the video and the documents of the project: a statement, a README, a plan, a paper. It gives back two subtitle files, a list of the lines a person should listen to, and a receipt.
