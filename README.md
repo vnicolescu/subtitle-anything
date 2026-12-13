@@ -103,8 +103,8 @@ ro: 76 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 c
     00:00:43,100  21.6 c/s  'A desenat deja o hartă\na literaturii medicale.'
 glossary: 24 terms, 24 occur in the video, 56 occurrences checked, 0 mismatches
 unsure passages: 3 after the first pass, 0 after the educated pass
-supervising read: done | lines it questions, still open: 2
-for a person (REVIEW.md): 2 lines to listen to, 19 terms to confirm
+supervising read: done | lines it questions, still open: 0
+for a person (REVIEW.md): 0 lines to listen to, 19 terms to confirm
 result: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 2
 ```
 
@@ -187,7 +187,7 @@ The claim is the method: a brief, a glossary agreed with a person, a second read
 
 - 28 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, captions from an `.srt` file, the comparison, the confidence, the links, the three roles, the layout, the glossary check, and both routes end to end on the bakery sample with the two stops and every kind of answer.
 - **A YouTube link, translated, three models.** The film in `examples/next-shape-of-science` is mine, five minutes, English to Romanian. The run got the link and no language. The speech model heard English, and the captions I had typed came from YouTube. Of 62 passages the first pass was unsure of 7, and the first stop asked for 9 things. I brought two documents. The brief then chose between the two hearings in three places ("in seconds", "weighed it", "start to count"), and my typed captions have the same words in all three. The supervising read questioned 2 of 62 lines and gave a reason and a suggested line for both: a pronoun that changes the sense, and a slang verb in a calm narration. The first stop took 4 minutes, most of them the speech model on a processor. The second took 3. The files in that folder are that run.
-- Six items of that review were answered from my typed captions, without listening. That works only because a typed transcript existed. The two lines in question and 19 Romanian terms still wait for a Romanian reader. Treat the example as a sample of the files and pages. It is not a finished translation.
+- Six items of that review were answered from my typed captions, without listening. That works only because a typed transcript existed. I read the two lines in question and took both suggestions with `--accept`. 19 Romanian terms still wait for my read. Treat the example as a sample of the files and pages. It is not a finished translation.
 - **A local file, captions only.** A 150-second cut of a recorded talk as `.mkv`, no language named, no context: 16 passages, the language heard, a brief from the transcript alone, 24 subtitles, build PASS, 3 minutes. The other formats go through the same `ffmpeg` call and were not each run.
 - **A direct link to a media file.** An `.mp3` served from my own machine was fetched and transcribed, and its language was heard. That run stopped there.
 - No professional subtitler has judged a result yet. Nobody without translation experience has used the first stop yet.

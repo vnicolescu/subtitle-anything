@@ -122,9 +122,9 @@ formula din date existente
 o afirmație rezonabilă în câteva secunde.
 
 27
-00:01:46,940 --> 00:01:49,990
+00:01:46,940 --> 00:01:49,940
 Frunzele noi apar mai repede
-decât le poate verifica oricine.
+decât le poate verifica cineva.
 
 28
 00:01:50,600 --> 00:01:52,500
@@ -187,7 +187,8 @@ Analiza, rulată din nou, dă aceeași cifră?
 
 41
 00:02:34,000 --> 00:02:36,480
-O afirmație care pică e respinsă.
+O afirmație care nu trece
+verificarea e respinsă.
 
 42
 00:02:39,580 --> 00:02:41,100

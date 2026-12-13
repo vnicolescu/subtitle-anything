@@ -5,6 +5,6 @@ ro: 76 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 c
     00:00:43,100  21.6 c/s  'A desenat deja o hartă\na literaturii medicale.'
 glossary: 24 terms, 24 occur in the video, 56 occurrences checked, 0 mismatches
 unsure passages: 3 after the first pass, 0 after the educated pass
-supervising read: done | lines it questions, still open: 2
-for a person (REVIEW.md): 2 lines to listen to, 19 terms to confirm
+supervising read: done | lines it questions, still open: 0
+for a person (REVIEW.md): 0 lines to listen to, 19 terms to confirm
 result: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 2

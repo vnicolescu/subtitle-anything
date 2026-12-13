@@ -289,12 +289,13 @@
   "naive_conf": 0.95,
   "doubt": "",
   "kind": "",
-  "target": "Frunzele noi apar mai repede decât le poate verifica oricine.",
-  "conf": 0.9,
+  "target": "Frunzele noi apar mai repede decât le poate verifica cineva.",
+  "conf": 1.0,
   "target_doubt": "",
   "caption": "New leaves arrive faster than anyone can check them.",
-  "concern": "\"oricine\" means \"whoever/anybody at all\" and gives the wrong sense here; the line should say that nobody can check them fast enough, which Romanian expresses with \"cineva\".",
-  "suggestion": "Frunzele noi apar mai repede decât le poate verifica cineva."
+  "concern": "",
+  "suggestion": "",
+  "checked": "by a person"
  },
  {
   "start": 110.6,
@@ -512,12 +513,13 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "O afirmație care pică e respinsă.",
-  "conf": 0.93,
+  "target": "O afirmație care nu trece verificarea e respinsă.",
+  "conf": 1.0,
   "target_doubt": "",
   "caption": "A claim that fails is refused.",
-  "concern": "\"pică\" is colloquial exam slang that breaks the calm register and, next to the tree and leaf imagery, can be read as a claim that literally falls.",
-  "suggestion": "O afirmație care nu trece verificarea e respinsă."
+  "concern": "",
+  "suggestion": "",
+  "checked": "by a person"
  },
  {
   "start": 159.58,

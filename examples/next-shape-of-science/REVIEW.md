@@ -1,6 +1,6 @@
 # Review of next-shape-of-science
 
-2 lines to listen to and 19 terms to confirm, out of 61 passages. Everything else passed the checks in `receipt.txt`.
+0 lines to listen to and 19 terms to confirm, out of 61 passages. Everything else passed the checks in `receipt.txt`.
 
 ## Confidence, before and after what you brought
 
@@ -13,15 +13,6 @@ educated pass
 ▇▇▇▇▇▇▇▇▇▇
 0:00  4:50
 ```
-
-## Lines to listen to
-
-Each time is a link that opens the video 5 seconds before the line.
-
-| Item | Time | What is said | Translation | What to decide |
-|---|---|---|---|---|
-| **R03** · a line the supervising read questions | [1:46](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=101s) | New leaves arrive faster than anyone can check them. | Frunzele noi apar mai repede decât le poate verifica oricine. | "oricine" means "whoever/anybody at all" and gives the wrong sense here; the line should say that nobody can check them fast enough, which Romanian expresses with "cineva". Suggested: Frunzele noi apar mai repede decât le poate verifica cineva. |
-| **R04** · a line the supervising read questions | [2:34](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=149s) | A claim that fails is refused. | O afirmație care pică e respinsă. | "pică" is colloquial exam slang that breaks the calm register and, next to the tree and leaf imagery, can be read as a claim that literally falls. Suggested: O afirmație care nu trece verificarea e respinsă. |
 
 ## Terms to confirm
 
@@ -49,7 +40,7 @@ Each time is a link that opens the video 5 seconds before the line.
 
 ## How to answer
 
-Open the links and talk it through, or write. Name an item by its code and by what it is, for example "R03, the line at 1:46". A person, or the model you work with, then gives each answer to the script:
+Open the links and talk it through, or write. Name an item by its code and by what it is. A person, or the model you work with, then gives each answer to the script:
 
 | Your answer | Command |
 |---|---|
