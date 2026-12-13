@@ -1,40 +1,56 @@
 <p align="center">
-  <img src="docs/readme/hero.png" alt="Subtitle Translation Flow in four steps: two transcripts of one video with a line that only one of them has, a first pass whose confidence falls in a few places and asks for what is missing, a glossary with one form for every term, and a review table where each row has a code, a link to its second and an answer." width="100%">
+  <img src="docs/readme/hero.png" alt="Subtitle Anything as a pipeline. In: a video, as a link or a file, and its context. Step 1: two transcripts of the sound, a speech model and the platform's captions, with one line that only one of them has. Step 2: a first pass whose confidence is low where the transcripts disagree and where the model is unsure, and which asks for what is missing. Step 3: the context becomes a brief and a glossary, derived by the model and confirmed by you. Step 4: the educated pass and a review table with a code, a time that opens the video, the line and your answer. Out: captions and subtitles as .srt files." width="100%">
 </p>
 
-# Subtitle Translation Flow
+# Subtitle Anything
 
-Give it a YouTube link and a language. It translates the subtitles, finds the places where it does not know enough, and asks you for what would settle them. Then it translates again with what you brought and hands you a short table of the lines to listen to, each with a link to its second of the video.
+Captions and subtitles for any video, in any language, made the way a translator works.
+
+Automatic captions hear the words and know nothing of the piece. They do not know its subject, who speaks, or how its makers spell their own terms, and every name and coined word shows it. This flow starts where a translator starts. It finds what it does not know and asks you for it. It writes a brief and a glossary from what you bring, writes every line from that brief, and has its strongest model read the whole once more. Then it gives you a short table of the lines that still need a human ear, each with a link to its second of the video.
 
 ```bash
-python3 subflow.py run work --url https://youtu.be/IQMZWq-zUzs --to ro --model-cmd "claude -p"
+python3 subflow.py run work --video https://youtu.be/IQMZWq-zUzs --to ro --model-cmd "claude -p"
 ```
 
-The same command is run again after each stop. It reads the work folder and goes on from where it was.
+```bash
+python3 subflow.py run work --video talk.mp4 --model-cmd "claude -p"
+```
 
-A translator who knows nothing of a project gets most sentences right and the important words wrong. The names, the titles, the coined terms and the ordinary words that the makers use in a fixed sense are the part no model can guess. I first built this for a documentary whose makers had their own words for the things in it, and I knew which document to bring: a written statement that already gave most of those words in the other language. Someone else may not know what to bring. So the flow now works that out and asks. None of that film's text is in this repository.
+The first command translates. The second names no language, so it writes captions in the language spoken. Each run stops twice for you, and the same command goes on from where it stopped.
+
+I built the first version to subtitle a documentary whose makers had their own words for the things in it. I knew which document to bring: a written statement that already gave most of those words in the other language. Someone else may not know what to bring, so the flow now works that out and asks. None of that film's text is in this repository.
+
+## What goes in, what comes out
+
+| | What | How |
+|---|---|---|
+| In | A video | `--video` takes a link that [yt-dlp](https://github.com/yt-dlp/yt-dlp) reads (YouTube, Vimeo and many other sites, or a direct link to a media file) or a file that `ffmpeg` reads (mp4, mov, mkv, webm, mp3, wav and the other common formats) |
+| In | The language spoken | The speech model says which it heard. `--src` overrides it |
+| In | Its context | Documents, notes, your spoken answers, as text files in `work/context/`. The first stop tells you what to bring |
+| In, optional | Captions you already have | `--captions file.srt` or `.vtt`. They take the place of the platform's captions in the comparison |
+| Out | Captions | `<name>.<language spoken>.srt`: the transcript with mishearings put right and names spelled as the project writes them |
+| Out | Subtitles | `<name>.<language you name>.srt`, when you name one with `--to` |
+| Out | The record | `brief.md`, `glossary.json`, `receipt.txt` and the two pages for you, `GAPS.md` and `REVIEW.md` |
 
 ## The flow
 
 | | Step | What happens | What it leaves |
 |---|---|---|---|
-| 1 | Two transcripts | The captions come from YouTube: the ones a person typed if there are any, the automatic ones if not. A speech model writes a second transcript from the sound. The two are lined up word by word. | `passages.json`, with a flag where one transcript has a line the other lacks |
-| 2 | First pass | A model translates every passage with no knowledge of the project and gives each line a confidence from 0 to 1, with the doubt in one sentence. | a first translation and a confidence for every passage |
-| 3 | **Stop: what is missing** | From the doubts, a model writes what would settle them, and the script lays it out as a page. | `GAPS.md` |
-| 4 | Glossary | From what you brought, a model lists the project's vocabulary and the one form each term takes in the other language. | `glossary.json` |
-| 5 | Educated pass | The same passages are translated again, now with your documents, the glossary and the doubts of the first pass. | the translation |
-| 6 | **Stop: the review** | The script cuts and times the subtitles, checks every glossary term in every line, and lists what a person still has to decide. | two `.srt` files, `receipt.txt`, `REVIEW.md` |
+| 1 | Two transcripts | A speech model writes a transcript from the sound. From a platform come its captions: the ones a person typed if there are any, the automatic ones if not. The two are lined up word by word. | `passages.json`, with a flag where one transcript has a line the other lacks |
+| 2 | First pass | A model does every passage with no knowledge of the project and gives each line a confidence from 0 to 1, with its doubt in one sentence. The script lowers the confidence where the transcripts disagree. | a first version and a confidence for every passage |
+| 3 | **Stop: what is missing** | From the doubts, the lead model says what would settle them. The script lays it out as a page. | `GAPS.md` |
+| 4 | Brief and glossary | From what you brought, the lead model writes a brief of about 300 words: what the piece is, who speaks and how, the line of the argument, the choices that must hold in every line. Then it lists the project's vocabulary, with one form for every term. | `brief.md`, `glossary.json` |
+| 5 | Educated pass, supervising read | A model writes every line again from the brief, the glossary and your material. Then the lead model reads the whole once, as a viewer will, and names the lines that should change. | the captions, the translation, the lines in question |
+| 6 | **Stop: the review** | The script cuts and times the subtitles, checks every glossary term in every line, and lists what a person still has to decide. | the `.srt` files, `receipt.txt`, `REVIEW.md` |
 
 ### The first stop: what is missing
 
-`GAPS.md` opens with the confidence over the length of the video, one block for each stretch, at the lowest confidence in it:
+`GAPS.md` opens with the confidence over the length of the video, one block for each stretch, at the lowest confidence in it. A low block is a place where the first pass did not know.
 
 ```
-▆▇▅▇▇▅▅▇▇▂
-0:00  4:56
+▇▇▅▅▆▇▅▃▇▂
+0:00  4:53
 ```
-
-That is my five-minute film in `examples/next-shape-of-science`. The low block at the end is three lines that the speech model wrote over the closing music and nobody says.
 
 Below the graph the page asks for material, sorted by kind. It leaves a kind out when nothing in the video calls for it.
 
@@ -49,15 +65,15 @@ Below the graph the page asks for material, sorted by kind. It leaves a kind out
 | Documents that are not published | a script, a transcript the makers corrected, the author's notes |
 | Direct questions | one question about one line that a person who knows the piece answers at once |
 
-Every item has a code and says what it is, for example "C05 · Send the original English script, or a corrected transcript of the final 30 seconds". The code is for pointing. The name is what you read. On my film the first pass was unsure of 9 of 77 passages and the page asked for 12 things.
+Every item has a code and says what it is, for example "C03 · Please send the narration script or the makers' corrected transcript of the video". The code lets you point at an item. The name says what it is.
 
-You answer in one of two ways. Put files into `work/context/`: any text file, in any language. Or talk: answer the items aloud, in any order, and save the dictation as `work/context/notes.md`. Then run the command again. With nothing to bring, run it with `--no-context`.
+You answer in one of two ways. Put files into `work/context/`: any text file, in any language. Or talk: answer the items aloud, in any order, and save the dictation as `work/context/notes.md`. Then run the command again. With nothing to bring, run it with `--no-context`, and the brief is written from the transcript alone.
 
 ### The second stop: the review
 
-`REVIEW.md` shows the confidence before and after your documents, and then two tables.
+`REVIEW.md` shows the confidence before and after what you brought, and then two tables.
 
-**Lines to listen to.** A line that one transcript has and the other lacks, a word the two transcripts hear differently, and a line the educated pass is still unsure of. Each row has a code, a link that opens the video five seconds before the line, the words as transcribed, the translation, and the one thing to decide.
+**Lines to listen to.** A line that one transcript has and the other lacks. A word the two transcripts hear differently. A line the supervising read questions, with its reason and a suggested line. A line the educated pass is still unsure of. Each row has a code, the time, the words as transcribed, the result, and the one thing to decide. The time is a link that opens the video five seconds before the line: on YouTube and Vimeo, and for a local file that a browser plays. For other sources it is the time alone.
 
 **Terms to confirm.** Every glossary form that the model chose itself, with the place it is first heard. A name that stays as it is in the other language is not listed.
 
@@ -67,36 +83,61 @@ Open the links and talk it through, or write. Each answer is one command, which 
 |---|---|
 | It is correct as it stands. | `python3 subflow.py resolve work R01` |
 | These are the words that are said. | `python3 subflow.py resolve work R02 --said "the words"` |
-| Nothing is said there. | `python3 subflow.py resolve work R04 --remove` |
+| Nothing is said there. | `python3 subflow.py resolve work R08 --remove` |
+| The suggested line is right. | `python3 subflow.py resolve work R03 --accept` |
+| The line should read like this. | `python3 subflow.py resolve work R04 --line "the line"` |
 | The term has this form. | `python3 subflow.py resolve work G03 --form "the form"` |
 | Everything I did not name is correct. | `python3 subflow.py resolve work --rest` |
 
-Run `run` again. It translates the lines you corrected and builds the files. An answered item leaves the page and every item keeps its code. Before you upload anything, `python3 subflow.py watch work` gets the video beside the subtitle file and tells you how to open both in VLC.
-
-On my film the review had 6 lines and 9 terms. The 6 lines were the three invented ones and three mishearings ("Archive" for arXiv, "waited" for "weighed it", "publish" for "published"). `REVIEW.at-the-stop.md` in the example folder is the page as the script wrote it.
+Run `run` again. It writes the lines you corrected anew and builds the files. An answered item leaves the page and every item keeps its code. Before you upload anything, `python3 subflow.py watch work` puts the video beside the subtitle file and tells you how to open both in VLC.
 
 ### The checks behind the receipt
 
-`build` cuts each passage into subtitles of at most two lines of 42 characters, timed by the words, and measures them: line length, reading speed, overlaps. Then it goes through every passage where the source has a glossary term and looks for the term's form in the translation. For a language that inflects, the glossary holds a pattern for the forms. A translation that uses another word for a term fails the build, with the time and the line.
+`build` cuts each passage into subtitles of at most two lines of 42 characters, timed by the words, and measures them: line length, reading speed, overlaps. Then it goes through every passage where the source has a glossary term and looks for the term's form in the result. For a language that inflects, the glossary holds a pattern for the forms. A line that uses another word for a term fails the build, with the time and the line.
 
 ```
-passages: 74 | out of order or overlapping: 0 | without a translation: 0 | text cards: 0
-en: 78 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
-ro: 80 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 1 | under 1 s: 0 | overlaps: 0
-    00:01:42,230  20.5 c/s  'Acum un agent AI poate trage o afirmație'
-glossary: 14 terms, 14 occur in the video, 29 occurrences checked, 0 mismatches
-unsure passages: 4 after the first pass, 0 after the educated pass
-for a person (REVIEW.md): 0 lines to listen to, 8 terms to confirm
-result: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 1
+passages: 61 | out of order or overlapping: 0 | without a translation: 0 | text cards: 0
+en: 74 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
+ro: 76 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 2 | under 1 s: 0 | overlaps: 0
+    00:00:36,817  22.1 c/s  'Nimeni nu le poate citi,\ndarămite înțelege.'
+    00:00:43,100  21.6 c/s  'A desenat deja o hartă\na literaturii medicale.'
+glossary: 24 terms, 24 occur in the video, 56 occurrences checked, 0 mismatches
+unsure passages: 3 after the first pass, 0 after the educated pass
+supervising read: done | lines it questions, still open: 2
+for a person (REVIEW.md): 2 lines to listen to, 19 terms to confirm
+result: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 2
 ```
+
+## Which model does what
+
+The flow has three kinds of model work, and each can have its own model.
+
+| Role | What it does | Option | What I use |
+|---|---|---|---|
+| Lead | Understands the whole: what is missing, the brief, the glossary, the supervising read. Four requests for a short video | `--lead-cmd` | The strongest model you have. Claude Fable, or its equal |
+| Interpret | Writes every line of the educated pass, with the brief, the glossary and your material in each request | `--interpret-cmd` | A strong model. Claude Opus, or its equal |
+| Bulk | The first pass, which needs no knowledge and only has to be honest about its doubts | `--bulk-cmd` | A fast, inexpensive model. Claude Sonnet, or its equal |
+
+```bash
+python3 subflow.py run work --video https://youtu.be/IQMZWq-zUzs --to ro \
+  --lead-cmd "claude -p --model claude-fable-5-2" \
+  --interpret-cmd "claude -p --model claude-opus-5-5" \
+  --bulk-cmd "claude -p --model claude-sonnet-5-5"
+```
+
+`--model-cmd` serves every role that has no command of its own, so one model for everything works too. The split follows where the understanding is needed. The few requests that decide what the piece is go to the best model. The many requests that write lines get that understanding handed to them as a brief. The first pass needs no knowledge of the piece, so a small model does it.
+
+If a coding agent runs the flow for you, let it be the lead as well. It can read `GAPS.md` with you, look for the public material itself, take your spoken answers and run the `resolve` commands.
+
+Each request is written to `work/prompts/` as a plain text file before anything is sent, so you can read what a model is asked. A role with no command stops and names the file where its answer goes. Paste the prompt into the assistant you use, save the answer in that file and run the command again. A long video goes in batches of 40 passages, one at a time, because each request carries the lines done before it. If a prompt changes, because you corrected the transcript or the glossary, the old answer is removed and the step asks again.
 
 ## Quick start
 
 The script needs Python 3 and nothing else. The outside tools are named where they are used:
 
-- A link needs [yt-dlp](https://github.com/yt-dlp/yt-dlp).
-- The second transcript needs the `whisper` command ([openai-whisper](https://github.com/openai/whisper)). Without it the flow runs on the captions alone and tells you that nothing was compared.
-- The four model steps need a language model. Which one is your choice.
+- A link needs [yt-dlp](https://github.com/yt-dlp/yt-dlp). A file needs `ffmpeg`.
+- The transcript from the sound needs the `whisper` command ([openai-whisper](https://github.com/openai/whisper)). Without it the flow runs on captions alone and tells you that nothing was compared.
+- The model steps need a language model. Which one is your choice.
 
 Try it without any of them. The folder `examples/bakery` holds an invented one-minute talk as two transcripts, and the tests carry a stand-in for the model:
 
@@ -109,16 +150,9 @@ cp work/bakery-notes.md work/context/
 python3 subflow.py run work
 ```
 
-The first `run` stops at `work/GAPS.md`. The second stops at `work/REVIEW.md`. The stand-in does not translate. It writes the English in capital letters with the glossary's forms put in, so you can see every page and file the flow makes.
+The first `run` stops at `work/GAPS.md`. The second stops at `work/REVIEW.md`. The stand-in does not translate. It writes the English in capital letters with the glossary's forms put in, so you can see every page and file the flow makes. Leave out `--to fr` and you get the caption route.
 
-## The model step, two ways
-
-Each request is written to `work/prompts/` as a plain text file before anything is sent, so you can read what the model is asked.
-
-1. **A command.** `--model-cmd` names any command that reads a prompt on standard input and prints the answer, for example `--model-cmd "claude -p"` or a ten-line script around the API you use. The folder remembers it.
-2. **A file.** Without `--model-cmd` the step stops and names the file where the answer goes. Paste the prompt into the assistant you use, or let a coding agent that works in the folder answer it, save the answer in that file and run the command again. A long video goes in batches of 40 passages, one batch at a time, because each request carries the lines done before it.
-
-If a prompt changes, because you corrected the transcript or the glossary, the old answer is removed and the step asks again. Every step is also a command of its own (`fetch`, `passages`, `first`, `gaps`, `glossary`, `translate`, `build`), for when you want to repeat one.
+Every step is also a command of its own (`fetch`, `passages`, `first`, `gaps`, `brief`, `glossary`, `translate`, `supervise`, `build`), for when you want to repeat one.
 
 ## Text on screen
 
@@ -128,45 +162,52 @@ If a prompt changes, because you corrected the transcript or the glossary, the o
 
 ```
 work/
-  flow.json         the link, the two languages, the model command
-  captions.vtt      the platform's captions
-  audio.m4a         the sound, for the second transcript
-  whisper.json      the second transcript
+  flow.json         the video, the languages, the model commands
+  audio.m4a         the sound
+  whisper.json      the transcript from the sound
+  captions.vtt      the platform's captions, or the ones you gave
   words.json        every word with its time
-  passages.json     the one source: start, end, source, both translations, both confidences, flag, note
+  passages.json     the one source: start, end, source, caption, target, both confidences, flag, note, concern
   gaps.json         what the first stop asks for        -> GAPS.md
   context/          what you bring: any text files
+  brief.md          what the piece is, in about 300 words. Correct it by hand if it is wrong
   glossary.json     source_pattern, target, target_pattern, origin
   review.json       the codes of the review items       -> REVIEW.md
   cards.json        optional: text on screen
   omitted.json      optional: what is heard and not subtitled, [{"start": 58, "what": "two people talk at once, far from the microphone"}]
   prompts/          every request and every answer
-  <name>.<src>.srt  <name>.<to>.srt  receipt.txt
+  <name>.<language>.srt   receipt.txt
 ```
 
 `passages.json` is the only place a line lives. The subtitle files are built from it each time and never edited by hand.
 
 ## What was verified, and what was not
 
-- 22 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, the comparison, the confidence, the links, the layout, the glossary check and the whole flow with its two stops and its answers on the bakery sample.
-- The whole flow ran on one real video with a real model: the film in `examples/next-shape-of-science`, English to Romanian, through `claude -p` with a Sonnet model. Each of the two stops was reached in a little over a minute. The files in that folder are that run. I answered the six lines from the captions I had typed for the film, which is the only reason I could answer them without listening.
-- Eight Romanian terms in that example still wait to be confirmed, and no Romanian speaker has read the result. Treat it as a sample of the files and pages, and do not treat it as a finished translation.
-- The first pass and the page of missing material were written for someone who does not know what a translator needs. Nobody of that kind has used them yet.
+The claim is the method: a brief, a glossary agreed with a person, a second reader, and a check by ear at the places a machine can point to. What a given result is worth depends on the models and on the person at the two stops.
+
+- 28 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, captions from an `.srt` file, the comparison, the confidence, the links, the three roles, the layout, the glossary check, and both routes end to end on the bakery sample with the two stops and every kind of answer.
+- **A YouTube link, translated, three models.** The film in `examples/next-shape-of-science` is mine, five minutes, English to Romanian. The run got the link and no language. The speech model heard English, and the captions I had typed came from YouTube. Of 62 passages the first pass was unsure of 7, and the first stop asked for 9 things. I brought two documents. The brief then chose between the two hearings in three places ("in seconds", "weighed it", "start to count"), and my typed captions have the same words in all three. The supervising read questioned 2 of 62 lines and gave a reason and a suggested line for both: a pronoun that changes the sense, and a slang verb in a calm narration. The first stop took 4 minutes, most of them the speech model on a processor. The second took 3. The files in that folder are that run.
+- Six items of that review were answered from my typed captions, without listening. That works only because a typed transcript existed. The two lines in question and 19 Romanian terms still wait for a Romanian reader. Treat the example as a sample of the files and pages. It is not a finished translation.
+- **A local file, captions only.** A 150-second cut of a recorded talk as `.mkv`, no language named, no context: 16 passages, the language heard, a brief from the transcript alone, 24 subtitles, build PASS, 3 minutes. The other formats go through the same `ffmpeg` call and were not each run.
+- **A direct link to a media file.** An `.mp3` served from my own machine was fetched and transcribed, and its language was heard. That run stopped there.
+- No professional subtitler has judged a result yet. Nobody without translation experience has used the first stop yet.
 - The confidence is the model's own figure, lowered by what the script measured. I did not measure how well the model's figure predicts its errors.
-- Captions were fetched from the link for a video with typed captions. The reader for automatic captions was run on one real file of that kind (2,576 words, no repeated line), and not yet through `run` from a link.
-- A link that yt-dlp reads from another platform, or a local video file, should work with the speech model alone. The review then shows times without links. This was tried once with a local file, before the two stops existed.
+- Not tried: a link from a platform other than YouTube, and automatic captions through `run` from a link. The reader for automatic captions was run on one real file of that kind (2,576 words, no repeated line). The link to a second on Vimeo follows Vimeo's own form and was not opened.
+- In translation mode the captions in the language spoken are written by the model in the same request as the translation. In the example they differ from the transcript in 6 of 61 passages, all of them punctuation, capitals or spacing. The glossary check covers the translation only.
 - `tools/find_cards.py` ran on one video and found six stretches. Nobody compared them with the video.
-- A subtitle faster than 20 characters a second is a warning, and the build lists it and passes. Shortening it is the translator's work.
+- A subtitle faster than 20 characters a second is a warning. The build lists it and passes. Shortening it is the translator's work.
 
 ## Limits
 
-- The comparison finds a line that one transcript has and the other does not. It cannot find a word that both transcripts get wrong. The first pass catches some of those by sense, and promises none.
+- The comparison finds a line that one transcript has and the other does not. It cannot find a word that both transcripts get wrong. The first pass, the brief and the supervising read can catch some of those by sense. None of them is certain to.
 - With one transcript only, nothing is flagged by comparison.
 - The origin of a glossary term is what the model says it is. The script does not look the form up in your document. A form the model chose is listed for you to confirm.
 - The glossary check proves that a term has its form. It does not prove that the sentence around it is right.
+- The supervising read is one model's reading. It is told to leave taste alone, and it can still be wrong. Its lines are questions for you, and the build never applies one by itself.
+- A long video is read by the supervising model in parts of 150 passages, so a contradiction between two distant parts can escape it.
 - Two speakers in one subtitle are written by hand: put a line break in the passage, with a dash before each speaker, and the passage is never split. Each of the two lines must then fit 42 characters, or the build fails and says so.
-- An answer of the model that cannot be read is moved aside as `.bad.txt`, and the next run asks again.
-- Other people's videos: the script reads captions and audio from a link to make subtitles. Whether you may publish those subtitles is between you and whoever owns the video.
+- An answer of a model that cannot be read is moved aside as `.bad.txt`, and the next run asks again.
+- Other people's videos: the script reads captions and sound from a link to make subtitles. Whether you may publish those subtitles is between you and whoever owns the video.
 
 ## Licence
 

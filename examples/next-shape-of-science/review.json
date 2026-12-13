@@ -1,23 +1,35 @@
 {
  "codes": {
-  "note:19": "R01",
-  "note:48": "R02",
-  "note:71": "R03",
-  "flag:74": "R04",
-  "flag:76": "R05",
-  "flag:77": "R06",
-  "term:\\b(?:arXiv|Archive|Archived|Ar\\s?Xiv)\\b": "G01",
-  "term:\\bre\\s?-?\\s?socializ(?:e|ed|es|ing|ation)\\b": "G02",
-  "term:\\bclaims?\\b": "G03",
-  "term:\\bloops?\\b": "G04",
-  "term:\\btrack records?\\b": "G05",
-  "term:\\bpeer reviews?\\b": "G06",
-  "term:\\bmycelium\\b": "G07",
-  "term:\\bcrystalliz(?:e|es|ed|ing)\\b": "G08",
-  "term:\\bblockchains?\\b": "G09"
+  "note:10": "R01",
+  "note:16": "R02",
+  "concern:17": "R03",
+  "concern:30": "R04",
+  "note:37": "R05",
+  "note:43": "R06",
+  "note:58": "R07",
+  "flag:62": "R08",
+  "term:\\bAI\\s+agents?\\b": "G01",
+  "term:\\bclaims?\\b": "G02",
+  "term:\\bfindings?\\b": "G03",
+  "term:\\bcheck(?:s|ed|ing)?\\b": "G04",
+  "term:\\bloops?\\b": "G05",
+  "term:\\btrack[\\s-]+records?\\b": "G06",
+  "term:\\bpeer[\\s-]+review(?:s|ed|ing)?\\b": "G07",
+  "term:\\b(?:scientific\\s+)?papers?\\b": "G08",
+  "term:\\bjudge?ments?\\b": "G09",
+  "term:\\b(?:weigh(?:ed|s|ing)?(?:\\s+it)?|waited)\\b": "G10",
+  "term:\\bexperts?\\s+in\\s+the\\s+field\\b": "G11",
+  "term:\\btrees?\\b": "G12",
+  "term:\\b(?:leaf|leaves)\\b": "G13",
+  "term:\\bforests?\\b": "G14",
+  "term:\\bmyceli(?:um|a)\\b": "G15",
+  "term:\\bcrystalli[sz]\\w*": "G16",
+  "term:\\bpre-?print\\s+servers?\\b": "G17",
+  "term:\\bblock\\s?chains?\\b": "G18",
+  "term:\\bre\\s*-?\\s*sociali[sz]ed?\\b": "G19"
  },
  "next": {
-  "R": 7,
-  "G": 10
+  "R": 9,
+  "G": 20
  }
 }

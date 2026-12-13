@@ -1,86 +1,146 @@
 [
  {
-  "source_pattern": "\\bClaude Impact Lab\\b",
+  "source_pattern": "\\bClaude\\s+Impact\\s+Lab\\b",
   "target": "Claude Impact Lab",
   "target_pattern": "Claude Impact Lab",
-  "origin": "model's choice, to confirm"
+  "origin": "Brief"
  },
  {
   "source_pattern": "\\bBerlin\\b",
   "target": "Berlin",
-  "target_pattern": "Berlin(?:ul|ului)?",
+  "target_pattern": "Berlin(?:ul(?:ui)?)?",
   "origin": "model's choice, to confirm"
  },
  {
   "source_pattern": "\\bOctopus\\b",
   "target": "Octopus",
   "target_pattern": "Octopus",
-  "origin": "model's choice, to confirm"
+  "origin": "Brief"
  },
  {
-  "source_pattern": "\\b(?:arXiv|Archive|Archived|Ar\\s?Xiv)\\b",
+  "source_pattern": "\\b(?:Archive|arXiv|ar[\\s-]?kive)\\b",
   "target": "arXiv",
   "target_pattern": "arXiv",
-  "origin": "model's choice, to confirm"
+  "origin": "Brief"
  },
  {
   "source_pattern": "\\bWikipedia\\b",
   "target": "Wikipedia",
-  "target_pattern": "Wikipedia",
-  "origin": "model's choice, to confirm"
+  "target_pattern": "Wikipedi(?:a|ei)",
+  "origin": "Brief"
  },
  {
-  "source_pattern": "\\bre\\s?-?\\s?socializ(?:e|ed|es|ing|ation)\\b",
-  "target": "a resocializa",
-  "target_pattern": "resocializ\\w*",
+  "source_pattern": "\\bAI\\s+agents?\\b",
+  "target": "agent AI",
+  "target_pattern": "agen[tțţ]\\w*\\s+AI",
   "origin": "model's choice, to confirm"
  },
  {
   "source_pattern": "\\bclaims?\\b",
   "target": "afirmație",
-  "target_pattern": "afirma[țţt]i\\w*",
+  "target_pattern": "afirma[țţ]i(?:ilor|ile|ei|e|a|i)\\b",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\bfindings?\\b",
+  "target": "constatare",
+  "target_pattern": "constat[aă]r(?:ilor|ile|ea|ii|e|i)\\b",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\bcheck(?:s|ed|ing)?\\b",
+  "target": "verificare",
+  "target_pattern": "verific\\w+",
   "origin": "model's choice, to confirm"
  },
  {
   "source_pattern": "\\bloops?\\b",
   "target": "buclă",
-  "target_pattern": "bucl\\w+",
+  "target_pattern": "bucl(?:elor|ele|ei|ă|a|e)\\b",
   "origin": "model's choice, to confirm"
  },
  {
-  "source_pattern": "\\btrack records?\\b",
-  "target": "istoric de performanță",
-  "target_pattern": "istoric\\w*\\s+de\\s+performan[țţt]\\w*",
+  "source_pattern": "\\btrack[\\s-]+records?\\b",
+  "target": "istoric",
+  "target_pattern": "istoric(?:ului|ul|e|elor|ele)?\\b",
   "origin": "model's choice, to confirm"
  },
  {
-  "source_pattern": "\\bpeer reviews?\\b",
-  "target": "evaluare inter pares",
-  "target_pattern": "evalu\\w+\\s+inter\\s+pares",
+  "source_pattern": "\\bpeer[\\s-]+review(?:s|ed|ing)?\\b",
+  "target": "evaluare colegială",
+  "target_pattern": "evalu[aă]r(?:ea|ii|e|i)\\s+colegial[ăe]",
   "origin": "model's choice, to confirm"
  },
  {
-  "source_pattern": "\\bmycelium\\b",
+  "source_pattern": "\\b(?:scientific\\s+)?papers?\\b",
+  "target": "articol",
+  "target_pattern": "articol(?:ului|ul|elor|ele|e)?\\b",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\bjudge?ments?\\b",
+  "target": "judecată",
+  "target_pattern": "judec(?:ată|ata|ății|ăți(?:le|lor)?)\\b",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\b(?:weigh(?:ed|s|ing)?(?:\\s+it)?|waited)\\b",
+  "target": "a cântări",
+  "target_pattern": "cânt[aă]r\\w+",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\bexperts?\\s+in\\s+the\\s+field\\b",
+  "target": "expert în domeniu",
+  "target_pattern": "exper[tțţ]\\w*\\s+în\\s+domeniu",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\btrees?\\b",
+  "target": "copac",
+  "target_pattern": "copac(?:ului|ul|ilor|ii|i)?\\b",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\b(?:leaf|leaves)\\b",
+  "target": "frunză",
+  "target_pattern": "frunz(?:elor|ele|ei|ă|a|e)\\b",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\bforests?\\b",
+  "target": "pădure",
+  "target_pattern": "pădur(?:ilor|ile|ea|ii|e|i)\\b",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\bmyceli(?:um|a)\\b",
   "target": "miceliu",
-  "target_pattern": "micel\\w+",
+  "target_pattern": "miceli(?:ului|ul|ilor|ile|u|i)\\b",
   "origin": "model's choice, to confirm"
  },
  {
-  "source_pattern": "\\bcrystalliz(?:e|es|ed|ing)\\b",
-  "target": "a cristaliza",
-  "target_pattern": "cristaliz\\w*",
+  "source_pattern": "\\bcrystalli[sz]\\w*",
+  "target": "a se cristaliza",
+  "target_pattern": "cristaliz\\w+",
   "origin": "model's choice, to confirm"
  },
  {
-  "source_pattern": "\\bpreprints?\\b",
-  "target": "preprint",
-  "target_pattern": "preprint\\w*",
+  "source_pattern": "\\bpre-?print\\s+servers?\\b",
+  "target": "server de preprinturi",
+  "target_pattern": "server\\w*\\s+de\\s+preprint\\w*",
   "origin": "model's choice, to confirm"
  },
  {
-  "source_pattern": "\\bblockchains?\\b",
+  "source_pattern": "\\bblock\\s?chains?\\b",
   "target": "blockchain",
-  "target_pattern": "blockchain\\w*",
+  "target_pattern": "blockchain(?:-?uri(?:lor|le)?|-?ului|-?ul)?",
+  "origin": "model's choice, to confirm"
+ },
+ {
+  "source_pattern": "\\bre\\s*-?\\s*sociali[sz]ed?\\b",
+  "target": "a face din nou socială",
+  "target_pattern": "din\\s+nou\\s+social[ăe]",
   "origin": "model's choice, to confirm"
  }
 ]

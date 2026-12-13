@@ -1,127 +1,91 @@
 [
  {
-  "kind": "plot",
-  "ask": "Give a short outline of the argument (problem, small checkable claims, automated loops, human judgment, a forest of connected trees) with the main sections marked.",
-  "why": "The last section depends on the earlier tree, loop and mycelium metaphors, and the translator needs to know that they form one extended image.",
+  "kind": "terms",
+  "ask": "Please give the written form of each name in the list at 4:27: is 'Archive' the preprint server arXiv, is 'Octopus' the publishing platform of that name, and does 'a journal for single findings' refer to a specific journal that is shown or named on screen?",
+  "why": "Proper names must keep their official spelling in the Romanian subtitles, and a generic description is translated differently from a journal title.",
   "passages": [
-   43,
-   48,
-   51,
-   75,
-   76
+   58
   ],
   "code": "C01"
  },
  {
-  "kind": "terms",
-  "ask": "Confirm that 'Archive' means arXiv, and list the other named platforms with their official spellings (Octopus, the journal for single findings, the blockchain examples, Wikipedia).",
-  "why": "'Archive' is probably a mis-transcription, and the Romanian text needs the exact written form of each proper name.",
+  "kind": "public",
+  "ask": "Please share any public description of the video or of the project behind it, such as the Claude Impact Lab Berlin project page, a write-up, or a pitch text.",
+  "why": "The makers' own written wording for the reputation and track-record system and for the existing building blocks would confirm the intended meaning and the names.",
   "passages": [
-   69,
-   70,
-   71
+   40,
+   43,
+   58
   ],
   "code": "C02"
  },
  {
-  "kind": "terms",
-  "ask": "Provide the official names of the 'Claude Impact Lab' and the 'map of the medical literature', and say whether Romanian equivalents or glosses exist.",
-  "why": "They are names or titles that should stay in the original form or get one consistent Romanian rendering.",
+  "kind": "unpublished",
+  "ask": "Please send the narration script or the makers' corrected transcript of the video, including whatever is said or shown at the very end.",
+  "why": "The script gives the exact wording wherever the two automatic transcripts disagree or look garbled, and shows whether the closing 'Thank you' is really spoken.",
   "passages": [
-   1,
-   10
+   10,
+   16,
+   37,
+   43,
+   62
   ],
   "code": "C03"
  },
  {
-  "kind": "public",
-  "ask": "Send the published description, script or captions for this video, plus any page for the Claude Impact Lab in Berlin (programme note, blog post or event page).",
-  "why": "It would show the makers' own wording for the central metaphor (tree, loop, forest) and the intended meaning of the closing lines, so the unclear ending can be translated faithfully.",
+  "kind": "unpublished",
+  "ask": "Please send the list of on-screen text and captions (or a shot list) for the section from 4:20 to the end.",
+  "why": "On-screen logos or labels would show how the journal, Octopus and arXiv are written, and whether the video ends with a spoken or written thank-you.",
   "passages": [
-   19,
-   43,
-   48,
-   51,
-   74,
-   75,
-   76,
-   77
+   58,
+   62
   ],
   "code": "C04"
  },
  {
-  "kind": "unpublished",
-  "ask": "Send the original English script, or a corrected transcript of the final 30 seconds (from 'What would it take to connect them?' to the end).",
-  "why": "The two automatic transcripts disagree or fail on the last lines, and the intended wording of 'We are trying to disability' and 'Open within the field?' can't be recovered from the audio transcripts alone.",
+  "kind": "question",
+  "ask": "At 3:01, does the narrator say 'Only when people have weighed it does it join what we know', and not 'have waited'?",
+  "why": "The two transcripts differ here, and 'weighed it' (people judge the claim) and 'waited' translate into quite different Romanian sentences.",
   "passages": [
-   74,
-   75,
-   76,
-   77
+   37
   ],
   "code": "C05"
  },
  {
   "kind": "question",
-  "ask": "What exactly is the last sentence, which looks like 'We are trying to disability'? Possibly 'We are trying to democratize it' or 'to make science more able', but please give the actual words.",
-  "why": "The sentence is ungrammatical as transcribed, so the translator has no reliable verb to render.",
+  "ask": "At 3:26, what is the exact sentence after 'With enough people, the numbers start to…': is it 'count', 'add up', or something else?",
+  "why": "'The numbers start to account' looks misheard, and the Romanian needs the intended meaning, which is probably that many track records together become meaningful.",
   "passages": [
-   77
+   43
   ],
   "code": "C06"
  },
  {
   "kind": "question",
-  "ask": "In 'Open within the field?', what is meant to be open (science, peer review, participation, data), and does 'field' mean a research discipline or an open field/landscape?",
-  "why": "The line is elliptical, and the Romanian needs a concrete subject and the right sense of 'field' (domeniu vs. câmp).",
+  "ask": "At 3:12, is 'Today, reputation takes the place of credibility' meant as a criticism of how science works now, which the track-record idea in the next line would fix?",
+  "why": "The tone decides whether the Romanian reads as a neutral statement or as a criticism set against the next line.",
   "passages": [
-   76
+   40
   ],
   "code": "C07"
  },
  {
   "kind": "question",
-  "ask": "Does 're-socialized' mean making science social again (a community practice), bringing it back into society, or something else? Is there a source for the phrase?",
-  "why": "The coined verb has at least two plausible senses, and each needs a different Romanian rendering.",
+  "ask": "At 1:16, is the line 'What if we publish something smaller than a paper: one claim', and at 1:42 does the narrator say 'in seconds'?",
+  "why": "It confirms the verb tense in passage 10 and the assumed correction of the garbled 'and seconds' in passage 16.",
   "passages": [
-   75
+   10,
+   16
   ],
   "code": "C08"
  },
  {
   "kind": "question",
-  "ask": "Is the line 'Today, reputation takes the place of credibility' describing the current system, or the proposed system in which a track record of correct judgments builds credibility? Which word is meant, 'reputation' or something like 'credentials'?",
-  "why": "The temporal 'Today' and the contrast between reputation and credibility are unclear, and the next sentence ('Here, each person builds a track record') depends on the answer.",
+  "ask": "Is 'Thank you' at 4:53 actually spoken or shown in the video, and should it be subtitled?",
+  "why": "Only one of the two transcripts has anything at this point, so the line may be a transcription artefact that should be dropped.",
   "passages": [
-   51
+   62
   ],
   "code": "C09"
- },
- {
-  "kind": "question",
-  "ask": "In 'Only when people have waited does it join what we know', is the word 'waited' or 'weighed it' (that is, people have weighed the claim)?",
-  "why": "The two transcripts differ, and the meaning changes between 'time has passed' and 'people have judged the claim'.",
-  "passages": [
-   48
-  ],
-  "code": "C10"
- },
- {
-  "kind": "question",
-  "ask": "In 'What if we publish something smaller than a paper?', is the verb 'publish' (a proposal) or 'published' (a statement about the past)?",
-  "why": "The transcripts differ on the verb form, which changes the tense and mood in Romanian.",
-  "passages": [
-   19
-  ],
-  "code": "C11"
- },
- {
-  "kind": "question",
-  "ask": "In 'thousands of many kinds', what is the missing noun (loops, checkers, agents, small programs)?",
-  "why": "The phrase has no noun, and the translation needs it to link to the preceding 'loop' and to the insects-in-a-garden image.",
-  "passages": [
-   43
-  ],
-  "code": "C12"
  }
 ]

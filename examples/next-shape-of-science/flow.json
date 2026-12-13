@@ -1,8 +1,12 @@
 {
- "url": "https://youtu.be/IQMZWq-zUzs",
+ "video": "https://youtu.be/IQMZWq-zUzs",
  "to": "ro",
- "model_cmd": "claude -p --model claude-sonnet-5-5",
- "src": "en",
+ "lead_cmd": "claude -p --model claude-fable-5-2",
+ "interpret_cmd": "claude -p --model claude-opus-5-5",
+ "bulk_cmd": "claude -p --model claude-sonnet-5-5",
+ "name": "next-shape-of-science",
  "context_chars": 20000,
- "name": "next-shape-of-science"
+ "src": "en",
+ "captions": "typed by a person",
+ "supervised": true
 }

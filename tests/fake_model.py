@@ -12,7 +12,7 @@ prompt = sys.stdin.read()
 
 
 def batch():
-    return json.loads(prompt[prompt.index("## Passages to translate"):].split("\n", 1)[1])
+    return json.loads(prompt[prompt.index("\n## Passages\n"):].split("\n", 2)[2])
 
 
 if "This is a first pass" in prompt:
@@ -31,6 +31,12 @@ elif "Say what material would resolve" in prompt:
         {"kind": "question", "ask": "Is anything said after 'by name', over the music?",
          "why": "One transcript has a closing line and the other has nothing there.", "passages": ids[1:]},
     ]) + "\n```")
+elif "Write the brief the team works from" in prompt:
+    print("What it is\nA baker talks about the bread of one small bakery.\n\nFor the work\nKeep the names of the breads.")
+elif "You supervise a team" in prompt:
+    ids = [int(i) for i in re.findall(r"^\[(\d+)\] ", prompt, re.M)]
+    print(json.dumps([{"id": ids[1], "concern": "The line is too long for its two seconds.",
+                       "suggestion": "A SHORTER LINE"}]))
 elif "List the vocabulary" in prompt:
     print("Here is the list.\n```json\n" + json.dumps([
         {"source_pattern": r"\bmoon ?bread\b|\bmoon bred\b", "target": "PAIN DE LUNE",
@@ -47,5 +53,8 @@ else:
         text = text.upper()
         if "--break-glossary" in sys.argv:
             text = text.replace("PAIN DE LUNE", "PAIN LUNAIRE")
-        out.append({"id": p["id"], "target": text, "confidence": 0.95, "doubt": ""})
+        row = {"id": p["id"], "target": text, "confidence": 0.95, "doubt": ""}
+        if '"caption"' in prompt:
+            row["caption"] = p["source"].replace("moon bred", "moon bread")
+        out.append(row)
     print(json.dumps(out))

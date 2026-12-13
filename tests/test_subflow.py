@@ -1,5 +1,6 @@
 """Run with: python3 -m unittest discover -s tests"""
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -166,10 +167,36 @@ class ModelStep(unittest.TestCase):
 
 class Guide(unittest.TestCase):
     def test_a_link_opens_the_video_a_few_seconds_before_the_line(self):
-        cfg = {"url": "https://www.youtube.com/watch?v=abcdefghijk&feature=share"}
+        cfg = {"video": "https://www.youtube.com/watch?v=abcdefghijk&feature=share"}
         self.assertEqual(subflow.link(cfg, 181.4), "https://www.youtube.com/watch?v=abcdefghijk&t=176s")
-        self.assertEqual(subflow.link({"url": "https://youtu.be/abcdefghijk"}, 2), "https://www.youtube.com/watch?v=abcdefghijk&t=0s")
-        self.assertEqual(subflow.at({"url": "talk.mp4"}, 181.4), "3:01")
+        self.assertEqual(subflow.link({"video": "https://youtu.be/abcdefghijk"}, 2), "https://www.youtube.com/watch?v=abcdefghijk&t=0s")
+        self.assertEqual(subflow.link({"video": "https://vimeo.com/123456789"}, 65), "https://vimeo.com/123456789#t=60s")
+        self.assertEqual(subflow.at({"video": "https://example.org/a/talk"}, 181.4), "3:01")
+
+    def test_a_local_file_is_linked_at_its_second_when_a_browser_plays_it(self):
+        self.assertTrue(subflow.link({"video": "/tmp/a talk.mp4"}, 65).endswith("/a%20talk.mp4#t=60"))
+        self.assertEqual(subflow.link({"video": "/tmp/talk.mkv"}, 65), "")
+
+    def test_captions_in_srt_are_read_like_the_platforms(self):
+        with tempfile.TemporaryDirectory() as d:
+            srt = Path(d) / "mine.srt"
+            srt.write_text("1\n00:00:01,000 --> 00:00:03,000\nWelcome to the night bakery.\n\n"
+                           "2\n00:00:04,000 --> 00:00:06,000\nOur loaf is the moon bread.\n", encoding="utf-8")
+            cfg = {}
+            subflow.take_captions(srt, Path(d), cfg)
+            words = subflow.vtt_words(Path(d) / "captions.vtt")
+            self.assertEqual([w["word"] for w in words][:2], ["Welcome", "to"])
+            self.assertEqual(len(words), 11)
+            self.assertEqual(words[5]["start"], 4.0)
+
+    def test_a_role_has_its_own_model_or_the_common_one(self):
+        cfg = {"model_cmd": "any", "lead_cmd": "strong"}
+        self.assertEqual([subflow.cmd_for(cfg, r) for r in ("lead", "interpret", "bulk")], ["strong", "any", "any"])
+
+    def test_without_a_second_language_the_task_is_captions(self):
+        self.assertEqual(subflow.task_of({"src": "en"})["mode"], "caption")
+        self.assertEqual(subflow.task_of({"src": "en", "to": "en"})["mode"], "caption")
+        self.assertEqual(subflow.task_of({"src": "en", "to": "fr"})["dst"], "fr")
 
     def test_a_number_as_a_word_is_not_a_difference_worth_a_listen(self):
         self.assertTrue(subflow.harmless("30", "thirty"))
@@ -228,6 +255,13 @@ class EndToEnd(unittest.TestCase):
             self.assertIn("**G01** · the term", review)
             self.assertTrue((Path(d) / "bakery.fr.srt").read_text(encoding="utf-8").startswith("1\n00:00:"))
 
+            self.assertTrue((Path(d) / "brief.md").read_text(encoding="utf-8").startswith("What it is"))
+            self.assertIn("moon bread", (Path(d) / "bakery.en.srt").read_text(encoding="utf-8"))  # the caption, put right
+            asked = re.search(r"\*\*(R\d\d)\*\* · a line the supervising read questions", review).group(1)
+            took = self.run_flow(d, "resolve", d, asked, "--accept")
+            self.assertIn("resolved: " + asked, took.stdout)
+            self.assertIn("A SHORTER LINE", subprocess.run([sys.executable, "-c", "import json,sys;print(json.load(open(sys.argv[1])))",
+                          str(Path(d) / "passages.json")], capture_output=True, text=True).stdout)
             said = self.run_flow(d, "resolve", d, "R01", "--said", "It is called moon bread.")
             self.assertIn("lines to translate again: 1", said.stdout)
             self.assertIn("resolved: R01 · a word that the two transcripts hear differently", said.stdout)
@@ -239,6 +273,23 @@ class EndToEnd(unittest.TestCase):
             self.assertIn("0 lines to listen to, 0 terms to confirm", again.stdout)
             self.assertIn("Done. No item is open.", again.stdout)
             self.assertIn("PATE DOUCE", (Path(d) / "bakery.fr.srt").read_text(encoding="utf-8"))
+
+    def test_without_a_language_it_writes_captions_in_the_language_spoken(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.copy(d)
+            done = self.run_flow(d, "run", d, "--no-context", "--model-cmd", FAKE, "--name", "bakery")
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+            self.assertIn("language spoken, as the speech model heard it: en", done.stdout)
+            self.assertIn("result: PASS", done.stdout)
+            self.assertEqual(sorted(f.name for f in Path(d).glob("*.srt")), ["bakery.en.srt"])
+            self.assertIn("| Caption |", (Path(d) / "REVIEW.md").read_text(encoding="utf-8"))
+
+    def test_a_role_without_a_model_waits_for_an_answer_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.copy(d)
+            done = self.run_flow(d, "run", d, "--to", "fr", "--bulk-cmd", FAKE)
+            self.assertIn("first pass: 7 of 7 passages", done.stdout)
+            self.assertIn("gaps.answer.txt", done.stdout)  # the lead has no command: its request waits in a file
 
     def test_a_translation_that_ignores_the_glossary_fails_the_build(self):
         with tempfile.TemporaryDirectory() as d:
