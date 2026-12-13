@@ -1,0 +1,23 @@
+{
+ "codes": {
+  "note:19": "R01",
+  "note:48": "R02",
+  "note:71": "R03",
+  "flag:74": "R04",
+  "flag:76": "R05",
+  "flag:77": "R06",
+  "term:\\b(?:arXiv|Archive|Archived|Ar\\s?Xiv)\\b": "G01",
+  "term:\\bre\\s?-?\\s?socializ(?:e|ed|es|ing|ation)\\b": "G02",
+  "term:\\bclaims?\\b": "G03",
+  "term:\\bloops?\\b": "G04",
+  "term:\\btrack records?\\b": "G05",
+  "term:\\bpeer reviews?\\b": "G06",
+  "term:\\bmycelium\\b": "G07",
+  "term:\\bcrystalliz(?:e|es|ed|ing)\\b": "G08",
+  "term:\\bblockchains?\\b": "G09"
+ },
+ "next": {
+  "R": 7,
+  "G": 10
+ }
+}

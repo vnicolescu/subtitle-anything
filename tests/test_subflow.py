@@ -164,39 +164,88 @@ class ModelStep(unittest.TestCase):
         self.assertEqual(subflow.json_in('Sure:\n```json\n[{"id": 1}]\n```\n'), [{"id": 1}])
 
 
+class Guide(unittest.TestCase):
+    def test_a_link_opens_the_video_a_few_seconds_before_the_line(self):
+        cfg = {"url": "https://www.youtube.com/watch?v=abcdefghijk&feature=share"}
+        self.assertEqual(subflow.link(cfg, 181.4), "https://www.youtube.com/watch?v=abcdefghijk&t=176s")
+        self.assertEqual(subflow.link({"url": "https://youtu.be/abcdefghijk"}, 2), "https://www.youtube.com/watch?v=abcdefghijk&t=0s")
+        self.assertEqual(subflow.at({"url": "talk.mp4"}, 181.4), "3:01")
+
+    def test_a_number_as_a_word_is_not_a_difference_worth_a_listen(self):
+        self.assertTrue(subflow.harmless("30", "thirty"))
+        self.assertTrue(subflow.harmless("judgment", "judgement"))
+        self.assertFalse(subflow.harmless("waited", "weighed it"))
+
+    def test_confidence_is_lowered_by_what_the_script_measured(self):
+        self.assertEqual(subflow.confidence({"naive_conf": 0.9, "flag": "x"}), 0.2)
+        self.assertEqual(subflow.confidence({"naive_conf": 0.9, "note": "x"}), 0.6)
+        self.assertEqual(subflow.confidence({"naive_conf": 0.9, "p": 0.3}), 0.4)
+        self.assertEqual(subflow.confidence({"naive_conf": 0.9}), 0.9)
+
+    def test_the_graph_has_a_low_block_where_a_passage_is_unsure(self):
+        ps = [{"start": 0, "end": 290, "naive_conf": 1.0}, {"start": 290, "end": 300, "naive_conf": 0.0}]
+        line = subflow.graph(ps, "naive_conf").split("\n")[0]
+        self.assertEqual(line[0], "█")
+        self.assertEqual(line[-1], "▁")
+
+
 class EndToEnd(unittest.TestCase):
     """The whole flow on the invented bakery sample, with the stand-in model."""
 
-    def flow(self, work, model):
-        run = lambda *a: subprocess.run([sys.executable, str(ROOT / "subflow.py"), *a],
-                                        capture_output=True, text=True)
-        notes = str(ROOT / "examples" / "bakery" / "bakery-notes.md")
-        self.assertEqual(run("passages", work).returncode, 0)
-        self.assertEqual(run("glossary", work, "--to", "fr", "--context", notes, "--model-cmd", FAKE).returncode, 0)
-        self.assertEqual(run("translate", work, "--to", "fr", "--context", notes, "--model-cmd", model).returncode, 0)
-        return run("build", work, "--to", "fr", "--name", "bakery")
+    def run_flow(self, work, *args):
+        return subprocess.run([sys.executable, str(ROOT / "subflow.py"), *args], capture_output=True, text=True)
 
     def copy(self, d):
         for name in ("captions.vtt", "whisper.json"):
             (Path(d) / name).write_text((ROOT / "examples" / "bakery" / name).read_text(encoding="utf-8"),
                                         encoding="utf-8")
 
-    def test_the_sample_builds_and_passes(self):
+    def bring_context(self, d):
+        (Path(d) / "context").mkdir(exist_ok=True)
+        (Path(d) / "context" / "bakery-notes.md").write_text(
+            (ROOT / "examples" / "bakery" / "bakery-notes.md").read_text(encoding="utf-8"), encoding="utf-8")
+
+    def test_the_flow_stops_for_context_then_for_the_review(self):
         with tempfile.TemporaryDirectory() as d:
             self.copy(d)
-            done = self.flow(d, FAKE)
-            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-            self.assertIn("result: PASS", done.stdout)
-            self.assertIn("0 mismatches", done.stdout)
-            sheet = (Path(d) / "CHECK-BY-EAR.md").read_text(encoding="utf-8")
-            self.assertIn("1 of", sheet)  # the line Whisper invented over the music
+            one = self.run_flow(d, "run", d, "--to", "fr", "--model-cmd", FAKE, "--name", "bakery")
+            self.assertEqual(one.returncode, 0, one.stdout + one.stderr)
+            self.assertIn("STOP 1 of 2", one.stdout)
+            gaps = (Path(d) / "GAPS.md").read_text(encoding="utf-8")
+            self.assertIn("C01 · The bakery's own list", gaps)
+            self.assertIn("moon bred", gaps)
+            self.assertFalse((Path(d) / "bakery.fr.srt").exists())
+
+            self.bring_context(d)
+            two = self.run_flow(d, "run", d, "--name", "bakery")  # the settings are remembered
+            self.assertEqual(two.returncode, 0, two.stdout + two.stderr)
+            self.assertIn("result: PASS", two.stdout)
+            self.assertIn("0 mismatches", two.stdout)
+            self.assertIn("STOP 2 of 2", two.stdout)
+            review = (Path(d) / "REVIEW.md").read_text(encoding="utf-8")
+            self.assertIn("**R01** · a word that the two transcripts hear differently", review)
+            self.assertIn("a line that one transcript has and the other does not", review)
+            self.assertIn("**G01** · the term", review)
             self.assertTrue((Path(d) / "bakery.fr.srt").read_text(encoding="utf-8").startswith("1\n00:00:"))
+
+            said = self.run_flow(d, "resolve", d, "R01", "--said", "It is called moon bread.")
+            self.assertIn("lines to translate again: 1", said.stdout)
+            self.assertIn("resolved: R01 · a word that the two transcripts hear differently", said.stdout)
+            form = self.run_flow(d, "resolve", d, "G01", "--form", "PATE DOUCE")
+            self.assertEqual(form.returncode, 0, form.stdout + form.stderr)
+            done = self.run_flow(d, "resolve", d, "--rest")
+            self.assertIn("open items left: 0", done.stdout)
+            again = self.run_flow(d, "run", d)
+            self.assertIn("0 lines to listen to, 0 terms to confirm", again.stdout)
+            self.assertIn("Done. No item is open.", again.stdout)
+            self.assertIn("PATE DOUCE", (Path(d) / "bakery.fr.srt").read_text(encoding="utf-8"))
 
     def test_a_translation_that_ignores_the_glossary_fails_the_build(self):
         with tempfile.TemporaryDirectory() as d:
             self.copy(d)
-            done = self.flow(d, FAKE + " --break-glossary")
-            self.assertEqual(done.returncode, 1)
+            self.bring_context(d)
+            done = self.run_flow(d, "run", d, "--to", "fr", "--model-cmd", FAKE + " --break-glossary")
+            self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
             self.assertIn("expected 'PAIN DE LUNE'", done.stdout)
 
 

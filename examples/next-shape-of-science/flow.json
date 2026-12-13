@@ -1,0 +1,8 @@
+{
+ "url": "https://youtu.be/IQMZWq-zUzs",
+ "to": "ro",
+ "model_cmd": "claude -p --model claude-sonnet-5-5",
+ "src": "en",
+ "context_chars": 20000,
+ "name": "next-shape-of-science"
+}

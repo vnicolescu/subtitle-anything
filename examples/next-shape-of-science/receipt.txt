@@ -1,6 +1,8 @@
 passages: 74 | out of order or overlapping: 0 | without a translation: 0 | text cards: 0
 en: 78 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
-ro: 82 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
-glossary: 17 terms, 17 occur in the video, 39 occurrences checked, 0 mismatches
-flagged for the ear: 0 passages (CHECK-BY-EAR.md)
-result: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 0
+ro: 80 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 1 | under 1 s: 0 | overlaps: 0
+    00:01:42,230  20.5 c/s  'Acum un agent AI poate trage o afirmație'
+glossary: 14 terms, 14 occur in the video, 29 occurrences checked, 0 mismatches
+unsure passages: 4 after the first pass, 0 after the educated pass
+for a person (REVIEW.md): 0 lines to listen to, 8 terms to confirm
+result: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 1

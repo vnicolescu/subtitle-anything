@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
-"""Translate the subtitles of a video with the vocabulary of the project behind it.
+"""Subtitles for a YouTube video, translated with the vocabulary of the project behind it.
 
-One work folder per video. Five steps, each a command, each leaves a file:
+Give it a link. It stops twice, each time with a page for a person:
 
-    fetch      video or URL          -> captions.vtt, audio.m4a, whisper.json
-    passages   two transcripts       -> passages.json (disagreements flagged)
-    glossary   context + transcript  -> glossary.json
-    translate  passages + glossary   -> passages.json gains the translation
-    build      passages              -> two .srt files, CHECK-BY-EAR.md, a receipt
+    python3 subflow.py run work --url https://youtu.be/... --to ro
+
+    1. captions and a second transcript      -> passages.json (where the two disagree is flagged)
+    2. a first pass, with no knowledge       -> a translation, and how sure the model is of each line
+    3. GAPS.md                               -> STOP: what the first pass could not know, and what to bring
+    4. the glossary, from what you brought   -> glossary.json
+    5. the educated pass                     -> the translation
+    6. two .srt files, a receipt, REVIEW.md  -> STOP: the lines to listen to, each with a link to its second
+
+Run the same command again after each stop. Every step is also a command of its own.
 
 Standard library only. The outside tools are optional and named where used:
-yt-dlp and ffmpeg (fetch), whisper (fetch), any language model (glossary, translate).
+yt-dlp (captions and audio), whisper (the second transcript), any language model.
 """
 import argparse
 import difflib
 import json
+import math
 import re
 import shlex
 import shutil
@@ -28,7 +34,9 @@ MAX_CPS = 20.0     # characters per second a viewer can read
 MIN_DUR = 1.2      # seconds a subtitle stays at least
 GAP = 0.08         # seconds between two subtitles
 AGREE = 0.75       # word agreement of the two transcripts below which a passage is flagged
-BATCH = 40         # passages per translation request
+BATCH = 40         # passages per request to the model
+UNSURE = 0.7       # confidence below which a line is shown to a person
+LEAD = 5           # seconds a link starts before its line
 
 
 # ---------------------------------------------------------------- small helpers
@@ -68,39 +76,86 @@ def run(cmd, **kw):
 
 # ---------------------------------------------------------------- step 1: fetch
 
-def cmd_fetch(a):
+def settings(a):
+    """The work folder and its settings. What a command line gives is kept in flow.json for the next call."""
     work = Path(a.work)
     work.mkdir(parents=True, exist_ok=True)
-    src = a.source
-    is_url = re.match(r"https?://", src) is not None
+    cfg = load(work / "flow.json", default={})
+    for key in ("url", "src", "to", "model_cmd", "context_chars", "name"):
+        value = getattr(a, key, None)
+        if value:
+            cfg[key] = value
+    extra = getattr(a, "context", None)
+    if extra:
+        cfg["context"] = [str(Path(p).resolve()) for p in extra]
+    cfg.setdefault("src", "en")
+    cfg.setdefault("context_chars", 20000)
+    save(work / "flow.json", cfg)
+    return work, cfg
+
+
+def need(cfg, key, flag):
+    if not cfg.get(key):
+        sys.exit(f"this step needs {flag} (given once, it is kept in flow.json)")
+    return cfg[key]
+
+
+def video_id(url):
+    m = re.search(r"(?:[?&]v=|youtu\.be/|/shorts/|/embed/|/live/)([\w-]{11})", url or "")
+    return m.group(1) if m else None
+
+
+def link(cfg, t):
+    """A link that opens the video a few seconds before a line, so the ear has a run-up."""
+    vid = video_id(cfg.get("url"))
+    return f"https://www.youtube.com/watch?v={vid}&t={max(0, int(t) - LEAD)}s" if vid else ""
+
+
+def at(cfg, t):
+    """A time as a person reads it; a link to that second when the video is on YouTube."""
+    url = link(cfg, t)
+    return f"[{clock(t)}]({url})" if url else clock(t)
+
+
+# ---------------------------------------------------------------- step 1: captions, audio, a second transcript
+
+def step_fetch(work, cfg, whisper_model="turbo", no_whisper=False):
+    src = need(cfg, "url", "--url (a video link, or a local file)")
+    lang = cfg["src"]
     audio = work / "audio.m4a"
-    if is_url:
+    if re.match(r"https?://", src):
         if not shutil.which("yt-dlp"):
-            sys.exit("fetch from a URL needs yt-dlp")
-        run(["yt-dlp", "-q", "--no-playlist", "--skip-download", "--write-auto-subs", "--write-subs",
-             "--sub-langs", a.lang, "--sub-format", "vtt", "-o", str(work / "yt"), src])
+            sys.exit("a link needs yt-dlp (https://github.com/yt-dlp/yt-dlp)")
+        # captions a person uploaded are taken first; if there are none, the automatic ones
+        run(["yt-dlp", "-q", "--no-playlist", "--skip-download", "--write-subs", "--write-auto-subs",
+             "--sub-langs", lang, "--sub-format", "vtt", "-o", str(work / "yt"), src])
         got = sorted(work.glob("yt*.vtt"))
         if got:
             got[0].replace(work / "captions.vtt")
             for extra in got[1:]:
                 extra.unlink()
-            print("captions.vtt: the platform's own captions")
+            auto = "<c>" in (work / "captions.vtt").read_text(encoding="utf-8")
+            cfg["captions"] = "automatic" if auto else "typed by a person"
+            print(f"captions.vtt: the platform's captions ({cfg['captions']})")
         else:
-            print("no captions on the platform for language", a.lang)
-        if not audio.exists():
+            cfg["captions"] = "none"
+            print(f"the platform has no captions in '{lang}'")
+        save(work / "flow.json", cfg)
+        if not audio.exists() and not no_whisper:
             run(["yt-dlp", "-q", "--no-playlist", "-f", "bestaudio[ext=m4a]/bestaudio", "-o", str(audio), src])
     else:
         if not shutil.which("ffmpeg"):
-            sys.exit("fetch from a file needs ffmpeg")
+            sys.exit("a local file needs ffmpeg")
         run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-c:a", "aac", str(audio)])
-    if a.no_whisper:
+    if no_whisper:
         return
     if not shutil.which("whisper"):
-        print("whisper is not installed: no second transcript. Put a whisper.json here by other means, "
-              "or go on with the captions alone.")
+        print("whisper is not installed: there is no second transcript, so nothing can be compared. "
+              "Put a whisper.json here by other means, or go on with the captions alone.")
         return
-    run(["whisper", str(audio), "--model", a.whisper_model, "--language", a.lang,
-         "--word_timestamps", "True", "--output_format", "json", "--output_dir", str(work),
+    # without the text before it as a prompt, the model cannot fall into repeating one phrase over music
+    run(["whisper", str(audio), "--model", whisper_model, "--language", lang, "--word_timestamps", "True",
+         "--condition_on_previous_text", "False", "--output_format", "json", "--output_dir", str(work),
          "--verbose", "False"])
     out = work / "audio.json"
     if out.exists():
@@ -223,7 +278,7 @@ def small_differences(first, last, main, other, diffs):
             continue
         a = " ".join(w["word"] for w in main[max(i1, first):min(i2, last + 1)])
         b = " ".join(w["word"] for w in other[j1:j2])
-        if norm(a) != norm(b):
+        if norm(a) != norm(b) and not harmless(a, b):
             out.append(f"'{a or '(nothing)'}' / '{b or '(nothing)'}'")
     return "; ".join(out)
 
@@ -239,11 +294,17 @@ def agreement(first, last, main, other, partner):
     return len(hit) / len(idx), heard or "(nothing at this time)"
 
 
-def cmd_passages(a):
-    work = Path(a.work)
+def harmless(a, b):
+    """A difference that is a number written as a word, or a spelling variant."""
+    if re.search(r"\d", a + b):
+        return True
+    return difflib.SequenceMatcher(a=norm(a), b=norm(b)).ratio() >= 0.9
+
+
+def step_passages(work, cfg):
     have_w, have_c = (work / "whisper.json").exists(), (work / "captions.vtt").exists()
     if not (have_w or have_c):
-        sys.exit("no transcript in the work folder: run fetch first")
+        sys.exit("no transcript in the work folder: the video has no captions and whisper did not run")
     main = whisper_words(work / "whisper.json") if have_w else vtt_words(work / "captions.vtt")
     other = vtt_words(work / "captions.vtt") if (have_w and have_c) else None
     passages = cut_passages(main)
@@ -251,7 +312,9 @@ def cmd_passages(a):
     flagged = noted = 0
     for i, p in enumerate(passages, 1):
         first, last = p.pop("words")
-        p["id"], p["target"], p["flag"], p["note"] = i, "", "", ""
+        probs = [w["p"] for w in main[first:last + 1] if "p" in w]
+        p.update(id=i, flag="", note="", p=round(sum(probs) / len(probs), 2) if probs else 1.0,
+                 naive="", naive_conf=None, doubt="", kind="", target="", conf=None, target_doubt="")
         if other is None:
             continue
         share, heard = agreement(first, last, main, other, partner)
@@ -265,10 +328,9 @@ def cmd_passages(a):
     save(work / "passages.json", passages)
     basis = "whisper, compared with the captions" if other is not None else (
         "whisper alone: nothing to compare with" if have_w else "the captions alone: nothing to compare with")
-    print(f"passages: {len(passages)} | basis: {basis} | flagged for the ear: {flagged} | "
-          f"with a small difference to read: {noted}")
+    print(f"passages: {len(passages)} | basis: {basis} | flagged: {flagged} | with a word that differs: {noted}")
     if other is None:
-        print("  with one transcript no passage can be flagged; a person who knows the language reads all of it")
+        print("  with one transcript no passage can be flagged by comparison")
 
 
 # ---------------------------------------------------------------- the model steps
@@ -324,26 +386,128 @@ def answer_list(work, name, answer):
                  "run the step again to ask again.")
 
 
-def read_context(paths, limit):
+def context_files(work, cfg):
+    """What the person brought: every text file in work/context/, and the files named with --context."""
+    files = sorted(p for p in (work / "context").glob("*") if p.suffix.lower() in (".md", ".txt", ".srt", ".vtt", ".json"))
+    return files + [Path(p) for p in cfg.get("context", [])]
+
+
+def read_context(work, cfg):
     parts = []
-    for p in paths or []:
-        body = Path(p).read_text(encoding="utf-8", errors="replace")
-        parts.append(f"### {Path(p).name}\n\n{body[:limit]}")
+    for p in context_files(work, cfg):
+        body = p.read_text(encoding="utf-8", errors="replace")
+        parts.append(f"### {p.name}\n\n{body[:int(cfg['context_chars'])]}")
     return "\n\n".join(parts)
 
 
+def confidence(p, key="naive_conf"):
+    """How sure the flow is of a passage, from 0 to 1: the model's own figure, lowered by what the script measured."""
+    c = p.get(key)
+    c = 1.0 if c is None else float(c)
+    if p.get("flag"):
+        c = min(c, 0.2)       # the two transcripts disagree on the line
+    elif p.get("note"):
+        c = min(c, 0.6)       # they disagree on a word
+    if p.get("p", 1.0) < 0.5:
+        c = min(c, 0.4)       # the speech model itself was unsure of the words
+    return max(0.0, min(1.0, c))
+
+
+def graph(passages, key):
+    """Confidence over the length of the video as one line of blocks: a low block is a place to look."""
+    if not passages:
+        return ""
+    end = max(p["end"] for p in passages)
+    n = min(60, max(10, math.ceil(end / 30)))
+    cells = []
+    for i in range(n):
+        a, b = end * i / n, end * (i + 1) / n
+        inside = [confidence(p, key) for p in passages if p["start"] < b and p["end"] > a]
+        cells.append("▁▂▃▄▅▆▇█"[round(min(inside) * 7)] if inside else "·")
+    return "".join(cells) + f"\n0:00{' ' * max(1, n - 4 - len(clock(end)))}{clock(end)}"
+
+
+def label(p, n=7):
+    """A plain name for a passage: its time and its first words."""
+    words = p["source"].replace("\n", " ").split()
+    return f"{clock(p['start'])} \"{' '.join(words[:n])}{'…' if len(words) > n else ''}\""
+
+
+FIRST_PROMPT = """You translate the subtitles of a video from {src} into {dst}, without any knowledge of the project behind it.
+
+This is a first pass. Its purpose is to find what you cannot know. Translate each passage as well as
+the passage and its neighbours allow, and say how sure you are.
+
+For each passage give:
+  "target":     the translation: natural spoken {dst}, as short as the meaning allows
+  "confidence": a number from 0 to 1. 1 means the passage is clear and you know how to render every
+                word. Lower it when a word looks misheard, when a name or a coined term has no form
+                you can be sure of, when a word has two senses and the passage does not decide, when
+                the sentence does not make sense as transcribed, or when it leans on something the
+                viewer is expected to know and you do not
+  "doubt":      below 0.7 only: one plain sentence in English that names the word or phrase and what is unclear
+  "kind":       below 0.7 only, one of: "name", "coined term", "title", "sense of a word",
+                "garbled speech", "reference"
+
+Do not guess silently. A confident wrong line is the failure this pass exists to prevent.
+Keep one passage per id. Answer with one JSON array and nothing else:
+[{{"id": 1, "target": "...", "confidence": 0.9, "doubt": "", "kind": ""}}, ...]
+
+## The passages before these (for continuity only)
+
+{before}
+
+## Passages to translate
+
+{batch}
+"""
+
+GAPS_PROMPT = """A video was transcribed and translated from {src} into {dst} with no knowledge of the project behind it.
+Below is the transcript, then the passages where the translator or the transcripts were unsure.
+
+Say what material would resolve the unsure passages. The person who reads your answer may not know what a
+translator needs, so ask for specific things and say why each helps. Work through these kinds, and leave
+a kind out when nothing in the transcript calls for it:
+
+  "subject"      what the piece is about, in the words its makers use
+  "plot"         the order of events or the argument, where a passage depends on what came before
+  "people"       who speaks and who is named: the spelling of each name, and their role
+  "backgrounds"  what a named person or place is known for, where a passage alludes to it
+  "terms"        names, titles and coined words: their written form, and their form in {dst} if one exists
+  "public"       public material on the piece that is likely to exist: a description, a statement, a press
+                 text, a programme note, a web page, a paper, an earlier translation
+  "unpublished"  documents that are not published and would settle passages: a script, a shot list,
+                 a transcript the makers corrected, notes of the author
+  "question"     a direct question about one passage that a person who knows the piece answers in a line
+
+Answer with one JSON array and nothing else. Each element:
+  "kind":      one of the eight words above
+  "ask":       what to bring or to answer, in one plain sentence
+  "why":       which uncertainty it resolves, in one plain sentence
+  "passages":  the ids of the unsure passages it would settle
+
+## Transcript
+
+{transcript}
+
+## Unsure passages
+
+{unsure}
+"""
+
 GLOSSARY_PROMPT = """You prepare the translation of a video's subtitles from {src} into {dst}.
 
-Below are documents of the project behind the video, then the transcript of the video.
+Below are documents of the project behind the video, then the transcript of the video, then the
+doubts of a first translation made without the documents.
 List the vocabulary that is specific to this video and this project: names of people,
 places and works, titles, terms the project coined, and ordinary words that the project
 uses in a fixed sense. Leave out common words that any translator renders well alone.
 Keep only terms that occur in the transcript, or that a transcription could have misheard.
 
-For each term decide the one form it takes in {dst}. If a context document already gives
-a {dst} form, take that form and name the document as the origin. If none does, choose a
-form and write the origin as "model's choice, to confirm". A name that stays as it is in
-{dst} is still listed, with the same form on both sides.
+For each term decide the one form it takes in {dst}. If a document gives that form in {dst},
+word for word, take it and name the document as the origin. If no document gives a {dst} form,
+choose one and write the origin as "model's choice, to confirm", even when a document uses the
+term in {src}. A name that stays as it is in {dst} is still listed, with the same form on both sides.
 
 Answer with one JSON array and nothing else. Each element:
   "source_pattern": a regular expression (Python) that finds the term in the {src}
@@ -351,15 +515,19 @@ Answer with one JSON array and nothing else. Each element:
   "target":         the form in {dst}, as it reads in a dictionary
   "target_pattern": a regular expression that finds every inflected form of the target
                     in a {dst} sentence (for a language that does not inflect, the form itself)
-  "origin":         the context document's name, or "model's choice, to confirm"
+  "origin":         the document's name, or "model's choice, to confirm"
 
-## Context documents
+## Documents of the project
 
 {context}
 
 ## Transcript
 
 {transcript}
+
+## Doubts of the first pass
+
+{doubts}
 """
 
 TRANSLATE_PROMPT = """You translate the subtitles of a video from {src} into {dst}.
@@ -369,16 +537,20 @@ Rules:
    natural spoken {dst}, as short as the meaning allows, nothing added, nothing explained.
 2. Use the glossary without exception: where a passage has a glossary term, the translation
    has the glossary's target form (inflected as {dst} grammar asks).
-3. The context documents tell you what the video is about. Use them to choose the right
-   sense of a word. Do not copy from them into a passage.
+3. The documents tell you what the video is about. Use them to choose the right sense of a
+   word. Do not copy from them into a passage.
 4. Where the transcript has an obvious mishearing of a glossary term or a name, translate
    what the speaker meant.
 5. A line break inside a passage marks two speakers. Keep the break.
 6. Keep one passage per id. Do not merge, split or skip passages.
+7. Each passage comes with the doubt of a first pass that had no documents. Say how sure you
+   are now: "confidence" from 0 to 1, and below 0.7 a "doubt" in one plain English sentence that names
+   what the documents did not settle.
 
-Answer with one JSON array and nothing else: [{{"id": 1, "target": "..."}}, ...]
+Answer with one JSON array and nothing else:
+[{{"id": 1, "target": "...", "confidence": 0.95, "doubt": ""}}, ...]
 
-## Context documents
+## Documents of the project
 
 {context}
 
@@ -395,16 +567,158 @@ Answer with one JSON array and nothing else: [{{"id": 1, "target": "..."}}, ...]
 {batch}
 """
 
+KINDS = [("subject", "The subject"), ("plot", "The plot, or the order of the argument"),
+         ("people", "The people: who speaks and who is named"), ("backgrounds", "Their backgrounds"),
+         ("terms", "Names, titles and coined words"), ("public", "Public material on the piece"),
+         ("unpublished", "Documents that are not published"), ("question", "Direct questions")]
 
-def cmd_glossary(a):
-    work = Path(a.work)
+
+def number(value, default=None):
+    try:
+        return max(0.0, min(1.0, float(value)))
+    except (TypeError, ValueError):
+        return default
+
+
+def in_batches(work, cfg, passages, name, todo, make_prompt, take):
+    """Send the passages still to do, one batch after the other, and keep each answer as it comes."""
+    waiting = 0
+    for n in range(0, len(todo), BATCH):
+        batch = todo[n:n + BATCH]
+        first = passages.index(batch[0])
+        step = f"{name}-{batch[0]['id']:04d}"
+        answer = ask(work, step, make_prompt(batch, passages[max(0, first - 4):first]), cfg.get("model_cmd"))
+        if answer is None:  # later batches wait: each prompt carries the lines done before it
+            waiting = -(-(len(todo) - n) // BATCH)
+            break
+        got = {}
+        for r in answer_list(work, step, answer):
+            if str(r.get("id", "")).strip().isdigit() and isinstance(r.get("target"), str) and r["target"].strip():
+                got[int(r["id"])] = r
+        for p in batch:
+            if p["id"] in got:
+                take(p, got[p["id"]])
+        save(work / "passages.json", passages)
+    return waiting
+
+
+def step_first(work, cfg):
+    """The first pass: a translation with no knowledge of the project, and how sure the model is of each line."""
+    src, dst = cfg["src"], need(cfg, "to", "--to (the language of the translation)")
     passages = load(work / "passages.json")
-    transcript = "\n".join(p["source"] for p in passages)
-    prompt = GLOSSARY_PROMPT.format(src=a.src, dst=a.to, context=read_context(a.context, a.context_chars)
-                                    or "(none given)", transcript=transcript)
-    answer = ask(work, "glossary", prompt, a.model_cmd)
+
+    def prompt(batch, before):
+        return FIRST_PROMPT.format(
+            src=src, dst=dst, before="\n".join(f"{p['source']} => {p['naive']}" for p in before if p["naive"]) or "(none)",
+            batch=json.dumps([{"id": p["id"], "source": p["source"]} for p in batch], ensure_ascii=False, indent=1))
+
+    def take(p, r):
+        p["naive"] = r["target"].strip()
+        p["naive_conf"] = number(r.get("confidence"), 0.5)
+        p["doubt"], p["kind"] = str(r.get("doubt") or "").strip(), str(r.get("kind") or "").strip()
+
+    waiting = in_batches(work, cfg, passages, "first", [p for p in passages if not p["naive"]], prompt, take)
+    done = sum(1 for p in passages if p["naive"])
+    unsure = sum(1 for p in passages if p["naive"] and confidence(p) < UNSURE)
+    print(f"first pass: {done} of {len(passages)} passages | unsure (under {UNSURE}): {unsure}"
+          + (f" | batches still to answer, one at a time: {waiting}" if waiting else ""))
+    return waiting == 0 and done == len(passages)
+
+
+def unsure_lines(passages, key="naive_conf", doubt="doubt"):
+    out = []
+    for p in passages:
+        if confidence(p, key) < UNSURE:
+            why = p.get(doubt) or p.get("flag") or (p.get("note") and f"the transcripts differ: {p['note']}") or \
+                "the speech model was unsure of the words"
+            out.append(f"- id {p['id']} at {clock(p['start'])} (confidence {confidence(p, key):.2f}): "
+                       f"{p['source']!r}: {why}")
+    return "\n".join(out)
+
+
+def step_gaps(work, cfg):
+    """From the doubts of the first pass: what a person could bring that would settle them."""
+    passages = load(work / "passages.json")
+    unsure = unsure_lines(passages)
+    if not unsure:
+        save(work / "gaps.json", [])
+        write_gaps(work, cfg, passages, [])
+        print("gaps: the first pass was sure of every passage; nothing is asked for")
+        return True
+    prompt = GAPS_PROMPT.format(src=cfg["src"], dst=cfg["to"], unsure=unsure,
+                                transcript="\n".join(f"[{p['id']}] {p['source']}" for p in passages))
+    answer = ask(work, "gaps", prompt, cfg.get("model_cmd"))
     if answer is None:
-        return
+        return False
+    known, gaps = {k for k, _ in KINDS}, []
+    for r in answer_list(work, "gaps", answer):
+        if not str(r.get("ask") or "").strip():
+            continue
+        ids = [int(i) for i in r.get("passages") or [] if str(i).isdigit()]
+        gaps.append({"kind": r.get("kind") if r.get("kind") in known else "question",
+                     "ask": str(r["ask"]).strip(), "why": str(r.get("why") or "").strip(), "passages": ids})
+    order = [k for k, _ in KINDS]
+    gaps.sort(key=lambda g: order.index(g["kind"]))
+    for i, g in enumerate(gaps, 1):
+        g["code"] = f"C{i:02d}"
+    save(work / "gaps.json", gaps)
+    write_gaps(work, cfg, passages, gaps)
+    print(f"gaps: {len(gaps)} things asked for (GAPS.md)")
+    return True
+
+
+def write_gaps(work, cfg, passages, gaps):
+    by_id = {p["id"]: p for p in passages}
+    unsure = [p for p in passages if confidence(p) < UNSURE]
+    out = ["# What the first pass could not know", "",
+           f"The video was transcribed and translated once with no knowledge of the project behind it. "
+           f"{len(unsure)} of {len(passages)} passages came out unsure. This page says what would settle them.", "",
+           "## Confidence over the video", "",
+           "One block for each stretch of the video, at the lowest confidence in it. A low block is a place "
+           "where the first pass did not know.", "", "```", graph(passages, "naive_conf"), "```", ""]
+    if gaps:
+        out += ["## What would help", "",
+                "Each item has a code and says what it is. You do not need all of them: bring what you have."]
+        for kind, title in KINDS:
+            rows = [g for g in gaps if g["kind"] == kind]
+            if not rows:
+                continue
+            out += ["", f"### {title}", ""]
+            for g in rows:
+                where = ", ".join(at(cfg, by_id[i]["start"]) for i in g["passages"] if i in by_id)
+                out.append(f"- **{g['code']} · {g['ask']}** {g['why']}" + (f" Passages: {where}." if where else ""))
+        out.append("")
+    if unsure:
+        out += ["## The unsure passages", "",
+                f"Each time is a link that starts {LEAD} seconds before the line." if link(cfg, 0) else "",
+                "", "| Time | What is said | First translation | Confidence | The doubt |", "|---|---|---|---|---|"]
+        cell = lambda s: str(s).replace("\n", " / ").replace("|", "\\|")
+        for p in unsure:
+            why = p["doubt"] or p["flag"] or (p["note"] and f"the transcripts differ: {p['note']}") or \
+                "the speech model was unsure of the words"
+            out.append(f"| {at(cfg, p['start'])} | {cell(p['source'])} | {cell(p['naive'])} | "
+                       f"{confidence(p):.2f} | {cell(why)} |")
+        out.append("")
+    out += ["## How to answer", "",
+            "1. Put what you have into the folder `context/` beside this page, as text files: a statement, "
+            "a description, a script, a web page saved as text, your own notes.",
+            "2. Or talk. Answer the items by their code and their name, in any order, and save what you "
+            "said as `context/notes.md`. A dictation that switches languages mishears names: spell them.",
+            "3. Run the same command again. With nothing to bring, run it with `--no-context`.", ""]
+    (work / "GAPS.md").write_text("\n".join(out), encoding="utf-8")
+
+
+def step_glossary(work, cfg, force=False):
+    passages = load(work / "passages.json")
+    if (work / "glossary.json").exists() and not force:
+        sys.exit("glossary.json exists and may hold a person's corrections: use --force to replace it")
+    prompt = GLOSSARY_PROMPT.format(src=cfg["src"], dst=need(cfg, "to", "--to"),
+                                    context=read_context(work, cfg) or "(none given)",
+                                    transcript="\n".join(p["source"] for p in passages),
+                                    doubts=unsure_lines(passages) or "(none)")
+    answer = ask(work, "glossary", prompt, cfg.get("model_cmd"))
+    if answer is None:
+        return False
     terms, bad = [], 0
     for t in answer_list(work, "glossary", answer):
         try:
@@ -417,49 +731,43 @@ def cmd_glossary(a):
         t.setdefault("target_pattern", re.escape(t["target"]))
         t.setdefault("origin", "model's choice, to confirm")
         terms.append(t)
-    if (work / "glossary.json").exists() and not a.force:
-        sys.exit("glossary.json exists and may hold a person's corrections: use --force to replace it")
     save(work / "glossary.json", terms)
-    confirm = sum(1 for t in terms if "confirm" in t["origin"])
-    print(f"glossary: {len(terms)} terms | from the context documents: {len(terms) - confirm} | "
+    confirm = sum(1 for t in terms if "to confirm" in t["origin"])
+    print(f"glossary: {len(terms)} terms | origin named as a document: {len(terms) - confirm} | "
           f"the model's choice, to confirm: {confirm} | dropped (empty or broken): {bad}")
-    print("  read glossary.json before translating: a term corrected here is corrected in every subtitle")
+    return True
 
 
-def cmd_translate(a):
-    work = Path(a.work)
+def step_translate(work, cfg, force=False):
+    """The educated pass: the same passages, now with the documents and the glossary."""
+    src, dst = cfg["src"], need(cfg, "to", "--to")
     passages = load(work / "passages.json")
     glossary = load(work / "glossary.json", default=[])
     gloss = "\n".join(f"- /{t['source_pattern']}/ -> {t['target']}" for t in glossary) or "(empty)"
-    context = read_context(a.context, a.context_chars) or "(none given)"
-    todo = [p for p in passages if not p["target"] or a.force]
-    waiting = 0
-    for n in range(0, len(todo), BATCH):
-        batch = todo[n:n + BATCH]
-        first = passages.index(batch[0])
-        before = "\n".join(f"{p['source']} => {p['target']}" for p in passages[max(0, first - 4):first]
-                           if p["target"]) or "(none)"
-        prompt = TRANSLATE_PROMPT.format(
-            src=a.src, dst=a.to, context=context, glossary=gloss, before=before,
-            batch=json.dumps([{"id": p["id"], "source": p["source"]} for p in batch], ensure_ascii=False, indent=1))
-        answer = ask(work, f"translate-{batch[0]['id']:04d}", prompt, a.model_cmd)
-        if answer is None:  # later batches wait: each prompt carries the lines translated before it
-            waiting = -(-(len(todo) - n) // BATCH)
-            break
-        name = f"translate-{batch[0]['id']:04d}"
-        got = {}
-        for r in answer_list(work, name, answer):
-            if str(r.get("id", "")).strip().lstrip("-").isdigit() and isinstance(r.get("target"), str):
-                got[int(r["id"])] = r["target"].strip()
-        for p in batch:
-            if got.get(p["id"]):
-                p["target"] = got[p["id"]]
-        save(work / "passages.json", passages)
+    context = read_context(work, cfg) or "(none given)"
+
+    def prompt(batch, before):
+        rows = [{"id": p["id"], "source": p["source"], **({"first_pass_doubt": p["doubt"]} if p.get("doubt") else {})}
+                for p in batch]
+        return TRANSLATE_PROMPT.format(
+            src=src, dst=dst, context=context, glossary=gloss,
+            before="\n".join(f"{p['source']} => {p['target']}" for p in before if p["target"]) or "(none)",
+            batch=json.dumps(rows, ensure_ascii=False, indent=1))
+
+    def take(p, r):
+        p["target"] = r["target"].strip()
+        p["conf"] = number(r.get("confidence"), 1.0 if "confidence" not in r else 0.5)
+        p["target_doubt"] = str(r.get("doubt") or "").strip()
+
+    todo = [p for p in passages if not p["target"] or force]
+    waiting = in_batches(work, cfg, passages, "translate", todo, prompt, take)
     done = sum(1 for p in passages if p["target"])
-    print(f"translated: {done} of {len(passages)} passages" + (f" | batches still to answer, one at a time: {waiting}" if waiting else ""))
+    print(f"educated pass: {done} of {len(passages)} passages"
+          + (f" | batches still to answer, one at a time: {waiting}" if waiting else ""))
+    return waiting == 0 and done == len(passages)
 
 
-# ---------------------------------------------------------------- step 5: build and check
+# ---------------------------------------------------------------- step 6: build, check, review
 
 def two_lines(text):
     if "\n" in text or len(text) <= MAX_LINE:
@@ -615,34 +923,91 @@ def glossary_check(passages, cards, glossary, lines):
     return len(bad)
 
 
-def ear_sheet(work, title, passages, omitted, glossary):
-    flagged = [p for p in passages if p["flag"]]
-    out = [f"# {title}: lines to check by ear", "",
-           f"{len(flagged)} of {len(passages)} passages are flagged. A flag means the two transcripts "
-           "disagree, so a person who knows the language listens at that time and corrects `source` "
-           "(and `target`) in `passages.json`, then empties `flag`.", "",
-           "| Time | Source | Translation | Why |", "|---|---|---|---|"]
-    for p in flagged:
-        cell = lambda s: s.replace("\n", " / ").replace("|", "\\|")
-        out.append(f"| {clock(p['start'])} | {cell(p['source'])} | {cell(p['target'])} | {cell(p['flag'])} |")
-    noted = [p for p in passages if p.get("note")]
-    if noted:
-        out += ["", "## Small differences between the two transcripts", "",
-                "The passage mostly agrees. Each pair is 'the transcript used / the other one'. "
-                "A number written as a word is harmless; a different word is worth a listen.", "",
-                "| Time | Source | Differences |", "|---|---|---|"]
-        out += [f"| {clock(p['start'])} | {p['source'].replace('|', ' ')} | {p['note'].replace('|', ' ')} |"
-                for p in noted]
+def review_items(work, cfg, passages, glossary):
+    """What a person still has to look at, each with a code that stays the same from one build to the next."""
+    book = load(work / "review.json", default={"codes": {}, "next": {"R": 1, "G": 1}})
+    items = []
+
+    def add(letter, key, **item):
+        if key not in book["codes"]:
+            book["codes"][key] = f"{letter}{book['next'][letter]:02d}"
+            book["next"][letter] += 1
+        items.append(dict(code=book["codes"][key], key=key, **item))
+
+    for p in passages:
+        if p.get("flag"):
+            add("R", f"flag:{p['id']}", p=p, what="a line that one transcript has and the other does not",
+                decide="Listen. Is this said? Correct the words, or remove the passage.", why=p["flag"])
+        elif p.get("note"):
+            add("R", f"note:{p['id']}", p=p, what=f"a word that the two transcripts hear differently: {p['note']}",
+                decide="Listen. Which of the two is said?", why=p["note"])
+        elif p.get("target") and confidence(p, "conf") < UNSURE and not p.get("checked"):
+            add("R", f"unsure:{p['id']}", p=p, what="a line the educated pass is still unsure of",
+                decide=p.get("target_doubt") or "Read the translation against what is said.",
+                why=p.get("target_doubt") or "low confidence")
+    for t in glossary:
+        if "to confirm" in t.get("origin", ""):
+            first = next((p for p in passages if re.search(t["source_pattern"], p["source"], re.I)), None)
+            said = re.search(t["source_pattern"], first["source"], re.I).group(0) if first else ""
+            if norm(said) == norm(t["target"]):
+                continue  # a name that stays as it is: nothing to decide
+            add("G", f"term:{t['source_pattern']}", t=t, p=first, what=f"the form \"{t['target']}\", chosen by the model",
+                decide="Is this the form the project uses? If not, correct it in glossary.json.", why=t["origin"])
+    save(work / "review.json", book)
+    return items
+
+
+def name_of(item):
+    """An item is never called by its code alone: the code, then what it is."""
+    where = f" at {label(item['p'])}" if item.get("p") else ""
+    return f"{item['code']} · {item['what']}{where}"
+
+
+def write_review(work, cfg, title, passages, items, omitted):
+    cell = lambda s: str(s).replace("\n", " / ").replace("|", "\\|")
+    lines = [i for i in items if i["code"].startswith("R")]
+    terms = [i for i in items if i["code"].startswith("G")]
+    out = [f"# Review of {title}", "",
+           f"{len(lines)} lines to listen to and {len(terms)} terms to confirm, out of {len(passages)} passages. "
+           "Everything else passed the checks in `receipt.txt`.", "",
+           "## Confidence, before and after the project's documents", "", "```",
+           "first pass, no documents", graph(passages, "naive_conf"), "",
+           "educated pass", graph(passages, "conf"), "```", ""]
+    if lines:
+        out += ["## Lines to listen to", "",
+                (f"Each time is a link that opens the video {LEAD} seconds before the line." if link(cfg, 0) else
+                 "The video is a local file: go to each time in your player."), "",
+                "| Item | Time | What is said | Translation | What to decide |", "|---|---|---|---|---|"]
+        for i in lines:
+            p = i["p"]
+            out.append(f"| **{i['code']}** · {cell(i['what'])} | {at(cfg, p['start'])} | {cell(p['source'])} | "
+                       f"{cell(p['target'])} | {cell(i['decide'])} |")
+        out.append("")
+    if terms:
+        out += ["## Terms to confirm", "", "| Item | In the video | Form in the translation | First heard |", "|---|---|---|---|"]
+        for i in terms:
+            t, p = i["t"], i.get("p")
+            said = re.search(t["source_pattern"], p["source"], re.I).group(0) if p else "(not in the transcript)"
+            out.append(f"| **{i['code']}** · the term \"{cell(said)}\" | {cell(said)} | {cell(t['target'])} | "
+                       f"{at(cfg, p['start']) if p else ''} |")
+        out.append("")
     if omitted:
-        out += ["", "## Heard but not subtitled", "", "| Time | What is there |", "|---|---|"]
-        out += [f"| {clock(o['start'])} | {o['what']} |" for o in omitted]
-    confirm = [t for t in glossary if "confirm" in t.get("origin", "")]
-    out += ["", "## Glossary", "",
-            f"{len(confirm)} of {len(glossary)} terms are the model's choice and wait for a person "
-            "who knows the project.", "", "| Source pattern | Target | Origin |", "|---|---|---|"]
-    out += [f"| `{t['source_pattern'].replace('|', '¦')}` | {t['target']} | {t['origin']} |" for t in glossary]
-    (work / "CHECK-BY-EAR.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    return len(flagged)
+        out += ["## Heard but not subtitled", "", "| Time | What is there |", "|---|---|"]
+        out += [f"| {at(cfg, o['start'])} | {cell(o['what'])} |" for o in omitted] + [""]
+    out += ["## How to answer", "",
+            "Open the links and talk it through, or write. Name an item by its code and by what it is"
+            + (f", for example \"{lines[0]['code']}, the line at {clock(lines[0]['p']['start'])}\"" if lines else "")
+            + ". A person, or the model you work with, then gives each answer to the script:", "",
+            "| Your answer | Command |", "|---|---|",
+            "| It is correct as it stands. | `python3 subflow.py resolve <work> R01` |",
+            "| These are the words that are said. | `python3 subflow.py resolve <work> R01 --said \"the words\"` |",
+            "| Nothing is said there. | `python3 subflow.py resolve <work> R01 --remove` |",
+            "| The term has this form. | `python3 subflow.py resolve <work> G01 --form \"the form\"` |",
+            "| Everything I did not name is correct. | `python3 subflow.py resolve <work> --rest` |", "",
+            "Then run `run` again. It translates the lines you corrected and builds the files. A resolved item "
+            "leaves this page, and an item keeps its code. If you dictate your answers, say names and foreign "
+            "words slowly: a dictation that switches languages mishears them.", ""]
+    (work / "REVIEW.md").write_text("\n".join(out), encoding="utf-8")
 
 
 def write_srt(subs, path):
@@ -650,14 +1015,16 @@ def write_srt(subs, path):
     Path(path).write_text(body, encoding="utf-8")
 
 
-def cmd_build(a):
-    work = Path(a.work)
+def step_build(work, cfg, name=None):
+    src, dst = cfg["src"], need(cfg, "to", "--to")
     passages = load(work / "passages.json")
     words = load(work / "words.json", default=[])
     glossary = load(work / "glossary.json", default=[])
     cards = load(work / "cards.json", default=[])
     omitted = load(work / "omitted.json", default=[])
-    stem = a.name or work.resolve().name
+    stem = name or cfg.get("name") or work.resolve().name
+    cfg["name"] = stem
+    save(work / "flow.json", cfg)
     lines = []
     order = [1 for x, y in zip(passages, passages[1:]) if x["end"] > y["start"] + 0.01]
     missing = [p for p in passages if not p["target"]]
@@ -665,19 +1032,122 @@ def cmd_build(a):
                  f"without a translation: {len(missing)} | text cards: {len(cards)}")
     src_subs = lay_out(passages, words, "source")
     dst_subs = lay_out(passages, words, "target", cards)
-    write_srt(src_subs, work / f"{stem}.{a.src}.srt")
-    write_srt(dst_subs, work / f"{stem}.{a.to}.srt")
-    hard_s, fast_s = measure(src_subs, a.src, lines)
-    hard_t, fast_t = measure(dst_subs, a.to, lines)
+    write_srt(src_subs, work / f"{stem}.{src}.srt")
+    write_srt(dst_subs, work / f"{stem}.{dst}.srt")
+    hard_s, fast_s = measure(src_subs, src, lines)
+    hard_t, fast_t = measure(dst_subs, dst, lines)
     bad = glossary_check(passages, cards, glossary, lines)
-    flagged = ear_sheet(work, stem, passages, omitted, glossary)
-    lines.append(f"flagged for the ear: {flagged} passages (CHECK-BY-EAR.md)")
+    items = review_items(work, cfg, passages, glossary)
+    write_review(work, cfg, stem, passages, items, omitted)
+    was = sum(1 for p in passages if p.get("naive") and confidence(p, "naive_conf") < UNSURE)
+    now = sum(1 for p in passages if p.get("target") and confidence(p, "conf") < UNSURE)
+    lines.append(f"unsure passages: {was} after the first pass, {now} after the educated pass")
+    r, g = sum(i["code"][0] == "R" for i in items), sum(i["code"][0] == "G" for i in items)
+    lines.append(f"for a person (REVIEW.md): {r} lines to listen to, {g} terms to confirm")
     problems = len(order) + len(missing) + hard_s + hard_t + bad
     lines.append(f"result: {'PASS' if not problems else 'FAIL'} | hard problems: {problems} | "
                  f"fast subtitles (a warning, listed above): {fast_s + fast_t}")
     (work / "receipt.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-    sys.exit(1 if problems else 0)
+    return problems
+
+
+def cmd_resolve(a):
+    """A person answered an item: record the answer and take the item off the review page."""
+    work, cfg = settings(a)
+    passages, glossary = load(work / "passages.json"), load(work / "glossary.json", default=[])
+    items = review_items(work, cfg, passages, glossary)
+    codes = {c.upper() for c in a.codes}
+    chosen = items if a.rest else [i for i in items if i["code"] in codes]
+    if (a.said or a.remove or a.form) and len(chosen) != 1:
+        sys.exit("--said, --remove and --form answer one item: name exactly one open code")
+    gone = []
+    for i in chosen:
+        if i["code"][0] == "G":
+            if a.said or a.remove:
+                sys.exit(f"{name_of(i)} is a term: answer it with --form")
+            if a.form:
+                i["t"]["target"], i["t"]["target_pattern"] = a.form, re.escape(a.form)
+                for p in passages:  # lines with the term are translated again with the new form
+                    if re.search(i["t"]["source_pattern"], p["source"], re.I):
+                        p["target"] = ""
+            i["t"]["origin"] = "confirmed by a person"
+        elif a.form:
+            sys.exit(f"{name_of(i)} is a line: answer it with --said or --remove")
+        elif a.remove:
+            gone.append(i["p"]["id"])
+        else:
+            if a.said:
+                i["p"].update(source=a.said, target="")
+            i["p"].update(flag="", note="", p=1.0, target_doubt="", conf=1.0 if i["p"]["target"] else None,
+                          checked="by a person")
+        print(f"resolved: {name_of(i)}")
+    passages = [p for p in passages if p["id"] not in gone]
+    save(work / "passages.json", passages)
+    save(work / "glossary.json", glossary)
+    unknown = codes - {i["code"] for i in items}
+    if unknown:
+        print("not on the review page (already resolved, or never there):", ", ".join(sorted(unknown)))
+    again = sum(1 for p in passages if not p["target"])
+    print(f"open items left: {len(items) - len(chosen)} | lines to translate again: {again}. "
+          "Run `run` again for the new files.")
+
+
+def cmd_watch(a):
+    """Get the video beside the subtitles, to watch the result in a player before anything is uploaded."""
+    work, cfg = settings(a)
+    video = work / "video.mp4"
+    if not video.exists() and re.match(r"https?://", cfg.get("url", "")):
+        run(["yt-dlp", "-q", "--no-playlist", "-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+             "-o", str(video), cfg["url"]])
+    srt = work / f"{cfg.get('name', work.resolve().name)}.{cfg.get('to', '')}.srt"
+    shown = video if video.exists() else cfg.get("url")
+    if not shown:
+        sys.exit(f"this folder has no link and no video.mp4; the subtitles are in {srt}")
+    print(f"video: {shown}\nsubtitles: {srt}")
+    print(f"in VLC: open the video, then Subtitles > Add Subtitle File. Or:\n  vlc {shlex.quote(str(shown))} "
+          f"--sub-file {shlex.quote(str(srt))}")
+
+
+def cmd_run(a):
+    """Go as far as the files allow, and stop where a person is needed."""
+    work, cfg = settings(a)
+    if not (work / "passages.json").exists():
+        if not ((work / "captions.vtt").exists() or (work / "whisper.json").exists()):
+            step_fetch(work, cfg, a.whisper_model, a.no_whisper)
+        step_passages(work, cfg)
+    if not step_first(work, cfg):
+        return 0
+    if not (work / "gaps.json").exists():
+        if not step_gaps(work, cfg):
+            return 0
+    if a.no_context:
+        cfg["no_context"] = True
+        save(work / "flow.json", cfg)
+    if not context_files(work, cfg) and not cfg.get("no_context"):
+        (work / "context").mkdir(exist_ok=True)
+        gaps = load(work / "gaps.json", default=[])
+        print(f"\nSTOP 1 of 2. Read {work / 'GAPS.md'}: it asks for {len(gaps)} things.")
+        for g in gaps[:5]:
+            print(f"  {g['code']} · {g['ask']}")
+        if len(gaps) > 5:
+            print(f"  and {len(gaps) - 5} more in the file")
+        print(f"Put what you have into {work / 'context'}/ and run this again. "
+              "With nothing to bring, run it with --no-context.")
+        return 0
+    if not (work / "glossary.json").exists():
+        if not step_glossary(work, cfg):
+            return 0
+    if not step_translate(work, cfg):
+        return 0
+    problems = step_build(work, cfg, a.name)
+    left = len(review_items(work, cfg, load(work / "passages.json"), load(work / "glossary.json", default=[])))
+    if left:
+        how = "every line with a link to its second" if link(cfg, 0) else "every line with its time"
+        print(f"\nSTOP 2 of 2. Read {work / 'REVIEW.md'}: {left} items, {how}. Answer them, then run this again.")
+    else:
+        print("\nDone. No item is open. Watch the result once before you upload it: `subflow.py watch`.")
+    return 1 if problems else 0
 
 
 # ---------------------------------------------------------------- command line
@@ -686,45 +1156,48 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    def common(p, model=False):
+    def command(name, fn, text):
+        p = sub.add_parser(name, help=text)
         p.add_argument("work", help="the work folder of this video")
-        p.add_argument("--src", default="en", help="language of the video (code, default en)")
-        if model:
-            p.add_argument("--to", required=True, help="language of the translation (code)")
-            p.add_argument("--context", nargs="*", help="text files of the project behind the video")
-            p.add_argument("--context-chars", type=int, default=20000, help="characters read of each context file")
-            p.add_argument("--model-cmd", help="a command that reads a prompt on standard input and prints "
-                                               "the answer, for example: claude -p")
-            p.add_argument("--force", action="store_true")
+        p.add_argument("--url", help="the video: a YouTube link (or another link yt-dlp reads, or a local file)")
+        p.add_argument("--src", help="language spoken in the video (code, default en)")
+        p.add_argument("--to", help="language of the translation (code)")
+        p.add_argument("--model-cmd", dest="model_cmd", help="a command that reads a prompt on standard input "
+                       "and prints the answer, for example: claude -p")
+        p.add_argument("--context", nargs="*", help="more text files of the project, beside the folder context/")
+        p.add_argument("--context-chars", dest="context_chars", type=int, help="characters read of each file")
+        p.add_argument("--force", action="store_true")
+        p.set_defaults(fn=fn)
+        return p
 
-    p = sub.add_parser("fetch", help="get the captions, the audio and a second transcript")
-    p.add_argument("source", help="a video URL or a local video or audio file")
-    p.add_argument("work")
-    p.add_argument("--lang", default="en", help="language spoken in the video")
+    p = command("run", cmd_run, "the whole flow: go as far as the files allow, stop where a person is needed")
+    p.add_argument("--no-context", action="store_true", help="go on without documents of the project")
+    p.add_argument("--whisper-model", default="turbo")
+    p.add_argument("--no-whisper", action="store_true", help="captions only: nothing is compared")
+    p.add_argument("--name", help="file name stem of the subtitle files (default: the work folder's name)")
+
+    p = command("fetch", lambda a: step_fetch(*settings(a), a.whisper_model, a.no_whisper),
+                "step 1: captions, audio and a second transcript")
     p.add_argument("--whisper-model", default="turbo")
     p.add_argument("--no-whisper", action="store_true")
-    p.set_defaults(fn=cmd_fetch)
-
-    p = sub.add_parser("passages", help="cut the transcript into passages and flag disagreements")
-    common(p)
-    p.set_defaults(fn=cmd_passages)
-
-    p = sub.add_parser("glossary", help="draw the project's vocabulary from the context documents")
-    common(p, model=True)
-    p.set_defaults(fn=cmd_glossary)
-
-    p = sub.add_parser("translate", help="translate the passages with the glossary and the context")
-    common(p, model=True)
-    p.set_defaults(fn=cmd_translate)
-
-    p = sub.add_parser("build", help="cut two subtitle files and check them")
-    common(p)
-    p.add_argument("--to", required=True)
-    p.add_argument("--name", help="file name stem (default: the work folder's name)")
-    p.set_defaults(fn=cmd_build)
+    command("passages", lambda a: step_passages(*settings(a)), "step 2: cut passages, compare the transcripts")
+    command("first", lambda a: step_first(*settings(a)), "step 3: the first pass, with confidence")
+    command("gaps", lambda a: step_gaps(*settings(a)), "step 3: what is missing (GAPS.md)")
+    command("glossary", lambda a: step_glossary(*settings(a), a.force), "step 4: the project's vocabulary")
+    command("translate", lambda a: step_translate(*settings(a), a.force), "step 5: the educated pass")
+    p = command("build", lambda a: step_build(*settings(a), a.name), "step 6: subtitle files, receipt, REVIEW.md")
+    p.add_argument("--name", help="file name stem of the subtitle files")
+    p = command("resolve", cmd_resolve, "take reviewed items off the review page")
+    p.add_argument("codes", nargs="*", help="item codes, for example R03 G01")
+    p.add_argument("--rest", action="store_true", help="every item still open is correct")
+    p.add_argument("--said", help="the words that are said in this line")
+    p.add_argument("--remove", action="store_true", help="nothing is said there: drop the passage")
+    p.add_argument("--form", help="the form this term takes in the translation")
+    command("watch", cmd_watch, "get the video beside the subtitles, to watch the result")
 
     a = ap.parse_args(argv)
-    a.fn(a)
+    result = a.fn(a)
+    sys.exit(result if isinstance(result, int) and not isinstance(result, bool) else 0)
 
 
 if __name__ == "__main__":
