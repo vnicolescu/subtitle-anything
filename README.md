@@ -103,7 +103,8 @@ work/
 - A second run used a local video file and Whisper alone, with no captions to compare: the first 16 passages of a talk, English to German, 9 glossary terms, 15 occurrences checked. In unscripted speech a passage often ends in the middle of a sentence, at a pause. The translation follows that cut.
 - The reader for automatic captions was run on one real file of that kind (2,576 words, no repeated line).
 - In that example the glossary and the Romanian were written by a model through the file route, and 15 of the 17 glossary terms are the model's choice. No Romanian speaker has read the result yet. Treat it as a sample of the files, not as a finished translation.
-- `--model-cmd` was run with the stand-in only, not with a real model.
+- `--model-cmd` was run once with a real model (`claude -p`, a Sonnet model) on the same film: 14 glossary terms, 74 of 74 passages translated in two requests, build PASS. The glossary step took 21 seconds and the translation 45.
+- In that run the model named a project document as the origin of 6 terms. The documents are in English and give no Romanian form, so those origins are wrong: the Romanian forms were the model's choice. Read the origin column as a claim and check it.
 - `fetch` was tried on YouTube only.
 - `tools/find_cards.py` ran on one video and found six stretches. Nobody compared them with the video.
 - A subtitle faster than 20 characters a second is a warning, and the build lists it and passes. Shortening it is the translator's work. A one-word line with no silence around it can stay under one second; the receipt counts those.
@@ -112,6 +113,7 @@ work/
 
 - The comparison finds a line that one transcript has and the other does not. It cannot find a word that both transcripts get wrong.
 - With one transcript only, nothing is flagged. Someone reads all of it.
+- The origin of a glossary term is what the model says it is. The script does not look the form up in the document.
 - The glossary check proves that a term has its form. It does not prove that the sentence around it is right.
 - Two speakers in one subtitle are written by hand: put a line break in the passage, with a dash before each speaker, and the passage is never split. Each of the two lines must then fit 42 characters, or the build fails and says so.
 - An answer of the model that cannot be read is moved aside as `.bad.txt`, and the next run asks again.
