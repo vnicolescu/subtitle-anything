@@ -100,6 +100,7 @@ work/
 
 - 18 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, the comparison, the layout, the glossary check and the whole flow on the bakery sample.
 - The flow ran end to end on one real video, the film in `examples/next-shape-of-science`: fetched from YouTube, transcribed with Whisper's `turbo` model, compared with the captions I had typed for it. The file `CHECK-BY-EAR.before-the-ear.md` there is the sheet as the script first wrote it.
+- A second run used a local video file and Whisper alone, with no captions to compare: the first 16 passages of a talk, English to German, 9 glossary terms, 15 occurrences checked. In unscripted speech a passage often ends in the middle of a sentence, at a pause. The translation follows that cut.
 - The reader for automatic captions was run on one real file of that kind (2,576 words, no repeated line).
 - In that example the glossary and the Romanian were written by a model through the file route, and 15 of the 17 glossary terms are the model's choice. No Romanian speaker has read the result yet. Treat it as a sample of the files, not as a finished translation.
 - `--model-cmd` was run with the stand-in only, not with a real model.
