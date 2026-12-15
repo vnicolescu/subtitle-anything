@@ -1,369 +1,352 @@
 1
-00:00:02,660 --> 00:00:06,581
+00:00:02,660 --> 00:00:06,324
 La Claude Impact Lab din Berlin,
-30 de agenți AI au primit fiecare
+30 de agenți AI au primit fiecare datele
 
 2
-00:00:06,661 --> 00:00:10,240
-datele brute din spatele unei constatări
-publicate, alta pentru fiecare.
+00:00:06,404 --> 00:00:09,840
+brute din spatele unui rezultat
+publicat, câte un rezultat diferit.
 
 3
-00:00:10,320 --> 00:00:12,020
-Rezultatul publicat a fost ascuns.
+00:00:10,320 --> 00:00:11,870
+Rezultatul publicat era ascuns.
 
 4
 00:00:13,160 --> 00:00:15,820
 Toți cei 30 au dat răspunsul consemnat.
 
 5
-00:00:16,460 --> 00:00:19,779
-28 au scris că au recunoscut
-studiul după designul lui,
+00:00:16,460 --> 00:00:21,320
+28 au scris că au recunoscut studiul
+după design, deși numele fuseseră șterse.
 
 6
-00:00:19,859 --> 00:00:21,409
-deși numele fuseseră eliminate.
-
-7
 00:00:21,760 --> 00:00:24,680
 Parcă citiseră răspunsurile
 înainte de examen.
 
+7
+00:00:25,920 --> 00:00:32,139
+Deci putem avea încredere în
+mașini să ne verifice rezultatele?
+
 8
-00:00:25,920 --> 00:00:31,794
-Deci ne putem baza pe mașini
-să ne verifice rezultatele?
+00:00:32,219 --> 00:00:36,348
+Aproape 3 milioane de articole
+științifice au apărut doar în 2022.
 
 9
-00:00:31,874 --> 00:00:36,545
-Aproape 3 milioane de articole
-științifice s-au publicat doar în 2022.
+00:00:36,428 --> 00:00:38,760
+Nimeni nu le poate citi,
+darămite să le înțeleagă.
 
 10
-00:00:36,625 --> 00:00:38,760
-Nimeni nu le poate citi,
-darămite înțelege.
+00:00:38,840 --> 00:00:43,020
+Software-ul poate face acum ambele.
 
 11
-00:00:38,840 --> 00:00:43,233
-Software-ul le poate
-face acum pe amândouă.
-
-12
-00:00:43,313 --> 00:00:46,105
+00:00:43,100 --> 00:00:45,232
 A desenat deja o hartă
 a literaturii medicale.
 
-13
-00:00:46,185 --> 00:00:48,219
+12
+00:00:45,312 --> 00:00:48,150
 Harta conține aproape
 o jumătate de milion de
 
-14
-00:00:48,299 --> 00:00:50,880
+13
+00:00:48,230 --> 00:00:50,880
 perechi de enunțuri care
 se contrazic. Unele sunt
 
-15
-00:00:50,960 --> 00:00:53,762
-greșeli de citire ale
-software-ului. Unele sunt reale.
+14
+00:00:50,960 --> 00:00:53,760
+greșeli de citire ale programului;
+altele sunt reale.
 
-16
-00:00:53,842 --> 00:00:57,587
+15
+00:00:53,840 --> 00:00:57,644
 De ce e atât de greu de
 spus care enunț e valabil?
 
-17
-00:00:57,667 --> 00:01:04,880
-Deschideți un articol. Înăuntru
+16
+00:00:57,724 --> 00:01:04,880
+Deschide un articol: înăuntru
 sunt multe afirmații mai mici care
 
+17
+00:01:04,960 --> 00:01:09,989
+se sprijină una pe alta. Să presupunem că
+o concluzie se bazează pe 10 pași la rând,
+
 18
-00:01:04,960 --> 00:01:08,388
-se sprijină una pe alta.
-Să presupunem că o concluzie se
+00:01:10,069 --> 00:01:16,440
+fiecare sigur în proporție de 95%. Atunci
+concluzia e sigură în proporție de 60%.
 
 19
-00:01:08,468 --> 00:01:12,812
-bazează pe 10 pași la rând și fiecare
-pas e sigur în proporție de 95%.
+00:01:16,520 --> 00:01:23,360
+Și dacă am publica ceva mai mic decât
+un articol? O singură afirmație.
 
 20
-00:01:12,892 --> 00:01:16,440
-Atunci concluzia e sigură
-în proporție de 60%.
+00:01:23,940 --> 00:01:27,060
+Alături de ea, datele, metoda și sursa.
 
 21
-00:01:16,520 --> 00:01:23,360
-Și dacă am publica ceva mai mic
-decât un articol? O afirmație.
-
-22
-00:01:23,940 --> 00:01:27,060
-Lângă ea, datele, metoda și sursa.
-
-23
 00:01:28,240 --> 00:01:31,140
 O afirmație atât de mică poate
 fi verificată de altcineva.
 
-24
+22
 00:01:32,300 --> 00:01:35,380
-Imaginați-vă ce știe un grup
+Să ne imaginăm ce știe un grup
 de cercetători ca pe un copac.
 
-25
+23
 00:01:36,060 --> 00:01:37,510
 Fiecare frunză e o afirmație.
 
-26
-00:01:40,160 --> 00:01:41,960
-Un asemenea copac creștea încet.
+24
+00:01:40,160 --> 00:01:42,110
+Un asemenea copac creștea cândva încet.
 
-27
+25
 00:01:42,205 --> 00:01:44,605
 Acum un agent AI poate
 extrage în câteva secunde
 
-28
+26
 00:01:44,685 --> 00:01:46,785
 o afirmație rezonabilă din date existente.
 
-29
+27
 00:01:46,940 --> 00:01:49,940
 Frunzele noi apar mai repede
 decât le poate verifica cineva.
 
-30
-00:01:50,600 --> 00:01:52,550
-Verificarea e încă evaluarea colegială.
+28
+00:01:50,600 --> 00:01:52,500
+Verificarea e tot evaluarea colegială.
 
-31
+29
 00:01:52,740 --> 00:01:55,880
-Durează luni întregi și nu e infailibilă.
+Durează luni și nu e infailibilă.
 
-32
+30
 00:01:58,680 --> 00:02:01,640
 Și dacă mașinile ar face
 verificările care nu cer judecată?
 
-33
+31
 00:02:02,160 --> 00:02:06,160
 Asta nu înseamnă să întrebăm un model AI
 dacă o afirmație publicată e adevărată.
 
-34
+32
 00:02:06,400 --> 00:02:10,640
 Modelul poate ști răspunsul din antrenare,
-cum sugerează testul din Berlin.
+cum a sugerat testul din Berlin.
 
-35
-00:02:10,820 --> 00:02:13,570
+33
+00:02:11,040 --> 00:02:13,490
 Automatizarea verificărilor
-înseamnă să construim tipul
+înseamnă să construim
 
-36
-00:02:13,650 --> 00:02:16,200
-potrivit de buclă, mai ales
+34
+00:02:13,570 --> 00:02:16,020
+bucla potrivită, mai ales
 pentru afirmațiile noi.
 
-37
+35
 00:02:16,800 --> 00:02:19,540
 O buclă e un mic program
 care rulează singur.
 
-38
+36
 00:02:20,040 --> 00:02:21,280
 Iată un exemplu.
 
+37
+00:02:22,000 --> 00:02:25,050
+Urmărește apariția unei afirmații
+noi și pune trei întrebări.
+
+38
+00:02:25,960 --> 00:02:27,480
+Există referința?
+
 39
-00:02:22,000 --> 00:02:24,820
-Pândește o afirmație nouă
-și pune trei întrebări.
+00:02:27,920 --> 00:02:29,620
+Numărul corespunde sursei?
 
 40
-00:02:25,960 --> 00:02:27,480
-Referința există?
-
-41
-00:02:27,920 --> 00:02:29,620
-Numărul se potrivește cu sursa?
-
-42
 00:02:30,120 --> 00:02:32,900
-Analiza dă același număr
+Analiza dă acel număr
 când e rulată din nou?
 
-43
+41
 00:02:34,000 --> 00:02:36,480
-O afirmație care pică e respinsă.
+O afirmație care nu trece
+verificarea e respinsă.
 
-44
+42
 00:02:39,580 --> 00:02:41,100
 Acesta e un tip de buclă.
 
+43
+00:02:41,920 --> 00:02:45,119
+Să ne imaginăm mii de bucle de
+multe feluri lucrând pe copac,
+
+44
+00:02:45,199 --> 00:02:47,260
+cum lucrează insectele într-o grădină.
+
 45
-00:02:41,920 --> 00:02:44,365
-Imaginați-vă mii de bucle,
-de multe feluri,
+00:02:48,180 --> 00:02:50,230
+Fiecare are o singură sarcină, restrânsă.
 
 46
-00:02:44,445 --> 00:02:47,260
-lucrând pe copac, cum lucrează
-insectele într-o grădină.
-
-47
-00:02:48,180 --> 00:02:50,130
-Fiecare are o singură sarcină, îngustă.
-
-48
 00:02:51,220 --> 00:02:53,370
 Deci poate fi știința
 automatizată complet?
 
-49
+47
 00:02:55,760 --> 00:02:57,040
 Nu, nu complet.
 
-50
-00:02:57,560 --> 00:03:00,910
-O afirmație verificată doar de
-mașini rămâne sub semnul întrebării.
+48
+00:02:57,560 --> 00:03:00,600
+O afirmație verificată doar
+de mașini rămâne suspectă.
 
-51
+49
 00:03:01,240 --> 00:03:04,090
 Abia după ce oamenii au
 cântărit-o intră în ceea ce știm.
 
-52
+50
 00:03:04,880 --> 00:03:06,080
 Care oameni?
 
-53
+51
 00:03:07,180 --> 00:03:11,720
-Experți în domeniu, dar și oricine
-are pregătirea și fler pentru adevăr.
+Experți în domeniu, dar și oricine are
+pregătirea și un fler pentru adevăr.
+
+52
+00:03:12,960 --> 00:03:15,840
+Azi, reputația ține locul credibilității.
+
+53
+00:03:19,360 --> 00:03:23,220
+Aici, fiecare om își construiește
+un palmares al judecăților corecte.
 
 54
-00:03:12,960 --> 00:03:15,840
-Astăzi, reputația ține
-locul credibilității.
-
-55
-00:03:19,360 --> 00:03:23,220
-Aici, fiecare își construiește un
-palmares al judecăților corecte.
-
-56
 00:03:24,200 --> 00:03:25,700
 Numele poate rămâne ascuns.
 
-57
+55
 00:03:26,160 --> 00:03:28,700
 Cu destui oameni,
-numerele încep să conteze.
+cifrele încep să conteze.
 
-58
+56
 00:03:31,160 --> 00:03:34,200
-Ultimul cuvânt le revine
-experților din domeniu.
+Ultimul cuvânt îl au experții din domeniu.
 
-59
+57
 00:03:34,600 --> 00:03:36,140
 Ei decid ce se păstrează.
 
-60
+58
 00:03:38,900 --> 00:03:41,380
 Ce decid oamenii să
 păstreze se cristalizează.
 
-61
+59
 00:03:41,960 --> 00:03:45,300
 Devine cunoașterea consolidată
 din care cresc afirmații noi.
 
-62
-00:03:48,060 --> 00:03:51,260
-Și ce facem cu o afirmație pe
-care nimeni n-o poate tranșa încă?
+60
+00:03:48,060 --> 00:03:50,700
+Și o afirmație pe care încă
+nimeni n-o poate tranșa?
 
-63
+61
 00:03:54,660 --> 00:03:57,380
-O astfel de afirmație cere
+O asemenea afirmație cere
 dovezi care încă nu există.
 
-64
+62
 00:03:57,740 --> 00:04:00,290
 Devine un semnal pe care
 alte grupuri îl pot vedea.
 
-65
+63
 00:04:00,500 --> 00:04:02,040
 Cere un experiment.
 
-66
+64
 00:04:03,520 --> 00:04:06,240
 Undeva, un laborator are
 exact echipamentul potrivit.
 
+65
+00:04:06,740 --> 00:04:09,772
+Cum ar fi ca experimentul
+altcuiva să conteze în carieră,
+
+66
+00:04:09,852 --> 00:04:11,480
+așa cum contează publicarea?
+
 67
-00:04:06,663 --> 00:04:09,013
-Și dacă experimentul
-altcuiva, refăcut de tine,
-
-68
-00:04:09,093 --> 00:04:11,480
-ar conta în carieră,
-cum contează publicarea?
-
-69
 00:04:14,300 --> 00:04:16,250
 Fiecare grup își crește propriul copac.
 
-70
+68
 00:04:16,440 --> 00:04:19,120
 Sub pământ, copacii sunt
 legați prin miceliu.
 
-71
+69
 00:04:20,300 --> 00:04:22,700
-În final, e o pădure.
+Până la urmă, e o pădure.
+
+70
+00:04:25,360 --> 00:04:27,280
+Cele mai multe piese există deja.
+
+71
+00:04:27,580 --> 00:04:31,604
+Există o revistă pentru rezultate
+individuale, o platformă numită Octopus,
 
 72
-00:04:25,360 --> 00:04:27,280
-Majoritatea pieselor există deja.
+00:04:31,684 --> 00:04:35,174
+servere de preprinturi
+precum arXiv, blockchainuri,
 
 73
-00:04:27,580 --> 00:04:30,587
-Există o revistă pentru
-constatări individuale,
+00:04:35,254 --> 00:04:39,220
+care țin registre pe care nu le
+deține nimeni, și Wikipedia, cu tot ce
 
 74
-00:04:30,667 --> 00:04:34,852
-o platformă numită Octopus,
-servere de preprinturi ca arXiv,
-
-75
-00:04:34,932 --> 00:04:39,220
-blockchain-uri, care țin registre
-ale nimănui, și Wikipedia, cu tot ce
-
-76
 00:04:39,300 --> 00:04:40,500
 ne-a învățat.
 
-77
+75
 00:04:41,920 --> 00:04:44,160
-Ce ar trebui ca să le conectăm?
+De ce ar fi nevoie ca să le legăm?
 
-78
+76
 00:04:46,700 --> 00:04:50,780
-Și ce ar putea deveni știința
-dacă am face-o din nou socială?
-
-79
-00:04:53,820 --> 00:04:55,020
-Mulțumesc.
+Și cum ar arăta știința dacă am
+reda-o celor pe care îi privește?
 

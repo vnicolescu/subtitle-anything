@@ -1,35 +1,36 @@
 What it is
-A five-minute essay film by Vlad Nicolescu, "The Next Shape of Science". It argues that science should publish single checkable claims, verified by small programs and weighed by people. The audience is, I infer, science-curious non-specialists.
+A five-minute essay film by Vlad Nicolescu, "The Next Shape of Science", for a general audience curious about science. It proposes publishing single claims with data, method and source, checked by small programs, weighed by people, and connected across groups.
 
 Who speaks
-One narrator, a clone of the author's voice. Calm and plain: short declarative sentences, rhetorical questions, an inclusive "we". One dry joke (answers before the exam). No slang.
+One narrator (a clone of the author's voice). Calm, plain, short sentences that speak as "we", with rhetorical questions and one running nature metaphor. Light irony once (0:21); otherwise no jokes.
 
 The line of the piece
-0:02 Berlin test: 30 agents match the record; 28 recognised the study.
-0:25 Three million papers a year; software maps half a million contradictions.
-1:01 A paper is many claims; ten steps at 95% give 60%.
-1:16 Publish one claim with data, method and source; a tree, each leaf a claim.
-1:40 Claims arrive faster than peer review can check.
-1:58 Loops: small programs doing checks that need no judgement.
+0:02 In Berlin, 30 AI agents all matched the record, but 28 recognised the study.
+0:25 Three million papers a year; nobody can read them.
+0:38 A software map holds half a million contradicting statements.
+1:01 A paper is a chain of claims; uncertainty compounds.
+1:16 Publish one claim; knowledge is a tree, each leaf a claim.
+1:40 Claims arrive faster than peer review checks them.
+1:58 Loops do the checks needing no judgement.
 2:39 Thousands of loops, like insects in a garden.
-2:51 Not fully automatic: people weigh, build track records; experts decide.
+2:51 People weigh what machines checked; track records, experts decide.
 3:38 What is kept crystallizes.
 3:48 An unsettled claim becomes a signal to other labs.
-4:14 Trees joined by mycelium: a forest.
+4:14 The trees join into a forest.
 4:25 The parts exist; what would connect them?
 
 For the work
-- Narrate as "noi", present tense; past only for Berlin. Imperatives ("open", "picture", "imagine") take one form throughout: second person plural.
-- One Romanian word each, everywhere: claim (suggest "afirmație"), loop ("buclă"), signal ("semnal"), track record, tree/leaf/garden/forest/"miceliu".
-- Peer review is "evaluare colegială".
-- Names stay unchanged: Claude Impact Lab, Octopus, Wikipedia. Write arXiv, not "Archive". Do not name the journal.
-- Read 1:16 as "published", 1:42 as "in seconds", 3:01 as "weighed it" (a cântări), 3:26 probably as "count".
-- 3:12 is critical, I infer: reputation stands in for credibility.
-- "Re-socialized" means making science social again; avoid the offender-rehabilitation sense of "resocializare".
-- 0:25–1:16 is unpunctuated: segment by sense. 4:27–4:39 is one sentence.
+- Fixed terms: claim = "afirmație" everywhere; statements = "enunțuri"; findings = "rezultate"; loop = "buclă"; track record = "palmares".
+- Title: "Știința, resocializată". The spoken line at 4:47 does not use the word: it says "dacă am reda-o celor pe care îi privește".
+- Peer review: "evaluare colegială" (found on the web, unchecked).
+- Narration: "noi", Berlin in the past, the rest in the present. For imperatives ("Picture", "Imagine") I suggest one form throughout.
+- Keep the names Claude Impact Lab, Octopus, Wikipedia, arXiv (misheard "Archive"). Leave the journal unnamed.
+- Keep tree, leaf, garden, mycelium and forest consistent.
+- Mishearings: 3:01 is "weighed it"; 3:26 is "count" (each tally carries weight).
+- 3:12 is a criticism: a famous name stands in for earned credibility.
 
 Not known
-- The Romanian title and the form of "resocialized".
-- The makers' final choice for claim, loop and track record.
-- What exactly is said at 3:26.
-- Whether "Thank you" (4:53) is spoken; drop it if not.
+- Whether the title gets a Romanian form.
+- 1:42 "in seconds" is assumed.
+- Whether "Thank you" (4:53) is spoken; if not, drop it.
+- The 30/30/28 counts come from the transcript only.

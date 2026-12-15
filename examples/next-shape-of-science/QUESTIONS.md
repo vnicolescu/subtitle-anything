@@ -1,6 +1,6 @@
 # Questions about next-shape-of-science
 
-Before it asks, the flow read 2 documents of yours, read the video's own page, searched the web (9 searches, 12 findings). It knows 25 things about the piece. 6 questions are left for you.
+Before it asks, the flow read 2 documents of yours, read the video's own page, searched the web (9 searches, 12 findings). It knows 25 things about the piece. No question is left for you.
 
 ## Questions for you
 
@@ -8,27 +8,27 @@ Answer what you know, in a line. Skip what you do not know. Each time is a link 
 
 **Q01 · For "claim" (first at 1:16, "one claim", and in the subtitle "One Claim at a Time"), should the Romanian word be "afirmație" throughout, with "statements" and "findings" kept as different words ("enunțuri", "rezultate")?** It fixes the film's central word in every line that uses it, and whether the nearby words stay distinct. Line: [0:02](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=0s), [0:38](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=33s), [0:50](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=45s), [1:16](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=71s).
 
-`python3 subflow.py answer work Q01 "your answer"`
+Answered: afirmație, in every line. Statements and findings stay different words.
 
 **Q02 · For the closing words "Science, resocialized" (the last line, about 4:50), which Romanian form do you want, given that "resocializare" usually means rehabilitating offenders: is "Știința, din nou socială" right, or do you have your own form?** It sets the project's name in the last line and keeps it the same as the title.
 
-`python3 subflow.py answer work Q02 "your answer"`
+Answered: Știința, resocializată. The literal form, as in the English title.
 
 **Q03 · For "loop" (the small checking programs, from about 2:00 onward), do you want the Romanian "buclă" or the English word "loop" kept?** It fixes the film's own term in every line of the loops chapter and the garden image.
 
-`python3 subflow.py answer work Q03 "your answer"`
+Answered: buclă
 
 **Q04 · At 3:12, is "Today, reputation takes the place of credibility" meant as a criticism, that a famous name stands in for real, earned credibility?** It decides the Romanian verb: "ține loc de" (criticism) or a neutral wording. Line: [3:12](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=187s).
 
-`python3 subflow.py answer work Q04 "your answer"`
+Answered: Yes, a criticism: a famous name stands in for credibility that was earned.
 
 **Q05 · At 3:26, does "With enough people, the numbers start to count" mean that with many people judging, the tallies of right judgments begin to carry real weight?** It settles the meaning of a line whose wording alone can be read more than one way. Line: [3:26](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=201s).
 
-`python3 subflow.py answer work Q05 "your answer"`
+Answered: Yes: with many people judging, each count of right judgments begins to carry real weight.
 
 **Q06 · For "track record" (about 3:15, each person's record of judgments they got right), is "istoric" the word you want, or would you prefer "palmares"?** It fixes the term in the lines about how a person's word gains weight.
 
-`python3 subflow.py answer work Q06 "your answer"`
+Answered: palmares
 
 ## What the flow knows already
 
@@ -67,8 +67,8 @@ From your documents, the video's page and the public web. If an entry is wrong, 
 One block for each stretch of the video, at the lowest confidence in it. A low block is a place where a pass with no knowledge of the piece did not know.
 
 ```
-▆▇▅▅▆▆▅▄▇▂
-0:00  4:53
+▆▇▅▅▆▆▅▄▇▅
+0:00  4:50
 ```
 
 ## The unsure passages
@@ -81,7 +81,6 @@ One block for each stretch of the video, at the lowest confidence in it. A low b
 | [3:12](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=187s) | Today, reputation takes the place of credibility. | Azi, reputația ține loc de credibilitate. | 0.60 | "reputation takes the place of credibility" could be a criticism (reputation substitutes for real credibility) or a neutral statement, and the passage doesn't decide. |
 | [3:26](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=201s) | With enough people, the numbers start to account. | Cu destui oameni, cifrele încep să conteze. | 0.40 | "the numbers start to account" is incomplete or garbled; it may be "account for", "count" or "add up", so the meaning is unclear. |
 | [4:27](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=262s) | There is a journal for single findings, a platform called Octopus, preprint servers like Archive, blockchains, which keep records that nobody owns, and Wikipedia with all | Există o revistă pentru rezultate singulare, o platformă numită Octopus, servere de preprinturi precum Archive, blockchain-uri, care țin evidențe fără proprietar, și Wikipedia, cu tot | 0.55 | "Archive" is probably the preprint server arXiv, misheard; "Octopus" is presumably the real platform name, and the journal for single findings is unnamed. |
-| [4:53](https://www.youtube.com/watch?v=IQMZWq-zUzs&t=288s) | Thank you. | Mulțumesc. | 0.20 | the two transcripts agree on 0% of the words; the other one has: (nothing at this time) |
 
 ## How to go on
 

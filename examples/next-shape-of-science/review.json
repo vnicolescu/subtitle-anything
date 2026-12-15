@@ -19,10 +19,19 @@
   "term:(?i)\\barXiv\\b|\\bArchive\\b|\\bar\\s?chive\\b": "G14",
   "term:(?i)\\bpre[\\s-]?print\\s+servers?\\b": "G15",
   "term:(?i)\\bblock[\\s-]?chains?\\b": "G16",
-  "term:(?i)\\bre[\\s-]*sociali[sz](?:ed|es|e|ing|ation)\\b": "G17"
+  "term:(?i)\\bre[\\s-]*sociali[sz](?:ed|es|e|ing|ation)\\b": "G17",
+  "term:(?i)\\bAI\\s+agents?\\b": "G18",
+  "term:(?i)\\b(?:leaf|leaves)\\b": "G19",
+  "term:(?i)\\b(?:weigh(?:ed|s|ing)?|waited)\\b": "G20",
+  "term:(?i)\\bcrystalli[sz](?:es|ed|e|ing)\\b": "G21",
+  "term:(?i)\\bmyceli(?:um|a)\\b": "G22",
+  "term:(?i:\\barxiv\\b)|\\bArchive\\b": "G23",
+  "term:(?i)\\bpre-?\\s?print\\s+servers?\\b": "G24",
+  "term:(?i)\\bblock\\s?chains?\\b": "G25",
+  "note:10": "R04"
  },
  "next": {
-  "R": 4,
-  "G": 18
+  "R": 5,
+  "G": 26
  }
 }

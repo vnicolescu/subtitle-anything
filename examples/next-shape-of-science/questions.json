@@ -12,7 +12,8 @@
    16,
    58
   ],
-  "code": "Q01"
+  "code": "Q01",
+  "answer": "afirmație, in every line. Statements and findings stay different words."
  },
  {
   "type": "question",
@@ -20,7 +21,8 @@
   "why": "It sets the project's name in the last line and keeps it the same as the title.",
   "entry": "E03",
   "passages": [],
-  "code": "Q02"
+  "code": "Q02",
+  "answer": "Știința, resocializată. The literal form, as in the English title."
  },
  {
   "type": "question",
@@ -28,7 +30,8 @@
   "why": "It fixes the film's own term in every line of the loops chapter and the garden image.",
   "entry": "E05",
   "passages": [],
-  "code": "Q03"
+  "code": "Q03",
+  "answer": "buclă"
  },
  {
   "type": "question",
@@ -38,7 +41,8 @@
   "passages": [
    40
   ],
-  "code": "Q04"
+  "code": "Q04",
+  "answer": "Yes, a criticism: a famous name stands in for credibility that was earned."
  },
  {
   "type": "question",
@@ -48,7 +52,8 @@
   "passages": [
    43
   ],
-  "code": "Q05"
+  "code": "Q05",
+  "answer": "Yes: with many people judging, each count of right judgments begins to carry real weight."
  },
  {
   "type": "question",
@@ -56,6 +61,7 @@
   "why": "It fixes the term in the lines about how a person's word gains weight.",
   "entry": "E13",
   "passages": [],
-  "code": "Q06"
+  "code": "Q06",
+  "answer": "palmares"
  }
 ]

@@ -81,6 +81,8 @@ searched the web (9 searches, 12 findings). It knows 25 things about the piece.
 6 questions are left for you.
 ```
 
+This is the page of the example before I answered it, kept as `QUESTIONS.at-the-stop.md`. The `QUESTIONS.md` beside it is the same page afterwards, with each answer under its question.
+
 A question is about one thing, offers the likely answer, and gives the time of its line as a link:
 
 > **Q03 · For "loop" (the small checking programs, from about 2:00 onward), do you want the Romanian "buclă" or the English word "loop" kept?**
@@ -137,18 +139,17 @@ Run `run` again. It writes the lines you corrected anew and builds the files. An
 `build` cuts each passage into subtitles of at most two lines of 42 characters, timed by the words, and measures them: line length, reading speed, overlaps. Then it goes through every passage where the source has a glossary term and looks for the term's form in the result. For a language that inflects, the glossary holds a pattern for the forms. A line that uses another word for a term fails the build, with the time and the line.
 
 ```
-passages: 62 | out of order or overlapping: 0 | without a translation: 0 | text cards: 0
-en: 75 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
-ro: 79 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 3 | under 1 s: 0 | overlaps: 0
-    00:00:06,661  20.1 c/s  'datele brute din spatele unei constatări\npublicate, alta pentru fiecare.'
-    00:00:36,625  20.1 c/s  'Nimeni nu le poate citi,\ndarămite înțelege.'
-    00:00:46,185  22.1 c/s  'Harta conține aproape\no jumătate de milion de'
-glossary: 23 terms, 23 occur in the video, 49 occurrences checked, 0 mismatches
-unsure passages: 7 after the first pass, 6 after the educated pass
-supervising read: done | lines it questions, still open: 2
+passages: 61 | out of order or overlapping: 0 | without a translation: 0 | text cards: 0
+en: 74 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
+ro: 76 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 2 | under 1 s: 0 | overlaps: 0
+    00:00:36,428  21.4 c/s  'Nimeni nu le poate citi,\ndarămite să le înțeleagă.'
+    00:00:43,100  21.6 c/s  'A desenat deja o hartă\na literaturii medicale.'
+glossary: 24 terms, 24 occur in the video, 49 occurrences checked, 0 mismatches
+unsure passages: 6 after the first pass, 5 after the educated pass
+supervising read: done | lines it questions, still open: 0
 word differences settled by the captions a person typed: 5
-for a person (REVIEW.md): 3 lines to listen to, 17 terms to confirm
-checks: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 3
+for a person (REVIEW.md): 0 lines to listen to, 0 terms to confirm
+checks: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 2
 ```
 
 "checks: PASS" means that the files are well formed and every glossary term has its form. The items for a person are counted on the line above it and are still open.
@@ -275,7 +276,9 @@ The claim is the method: learn the piece before writing a line, ask a person onl
 - 41 tests pass (`python3 -m unittest discover -s tests`). They cover both caption formats, captions from an `.srt` file, the comparison, the confidence, the links, the three roles, documents as `.docx` and `.html`, the research with a search, without one and with an answer that cannot be read, the questions and their answers, answers that outlive new documents, the check of every origin, the layout, the glossary check, commands given out of order, and both routes end to end on the bakery sample with every kind of answer.
 - A second reader, a model that had not seen the work, tried to break the flow with the stand-in model: wrong codes, commands out of order, documents given twice or late, a research command that fails or prints nonsense. It found seven faults. Each is fixed and has a test. It did not use real models or the network.
 - **A YouTube link, translated, three models, two documents.** The film in `examples/next-shape-of-science` is mine, five minutes, English to Romanian. The run got the link, the language and two of my documents. The speech model heard English, and the captions I had typed came from YouTube. The sheet has 25 entries, 14 of them with something open, 4 of those marked for a search. The research made 9 searches and kept 12 findings. Every finding names its page. Two entries were settled by it: one reference, and "peer review", which got the form "evaluare colegială" with the Romanian Wikipedia page as its origin. Six questions were left for me, all about my own choice of a Romanian word or about what I meant by a line. The first stop took 8 minutes: about 3 for the speech model on a processor, 3 for the search, and the rest for the first pass, the sheet and the questions. The second took 3.
-- **Those six questions are not answered in the example.** The run went on with `--no-questions`. So the four Romanian forms they ask about are the model's choice, and they wait among the 17 terms to confirm. The supervising read questioned 2 of 62 lines, with a reason and a suggested line for both. One line that only the speech model heard, a "Thank you" after the last sentence, waits for an ear. Treat the example as a sample of the files and pages. It is not a finished translation.
+- **The example holds my answers.** The first run went on with `--no-questions`. It ended with 3 lines to listen to and 17 terms to confirm, and the four Romanian forms that the questions ask about were the model's choice. A day later I answered the six questions. The models wrote the brief, the glossary and every line again. In the review I wrote one line myself, removed a "Thank you" that only the speech model had heard, and asked for the word that academics use for "papers". When I saw my answers in their lines, I changed two more. The example is that state: 61 passages, 76 Romanian subtitles, nothing open, checks PASS. Of the 61 lines, 36 differ from the first run.
+- **Two of those lines were written by hand.** After the flow says that nothing is open, it has no command that changes a line. I wrote my last two lines into `passages.json` and `glossary.json` myself and ran `build` again.
+- **I have not read the whole Romanian file yet.** I read the lines that the review showed me and the lines I changed. Two subtitles are faster than 20 characters a second.
 - **Typed captions did what a person would have done.** In five places the speech model and my typed captions differ ("waited" and "weighed it", "Archive" and "arXiv"). The educated pass took the captions' word in all five, and the review lists them without asking. Before the questions step was told that a person typed the captions, it asked three things that those captions answer.
 - **The plugin, on a local audio file, no documents.** With the plugin loaded from this folder, I asked Claude Code in one sentence to subtitle a 39-second clip in German. It ran the flow and showed four questions in the chat, each with its code and what it is about, in under two minutes. The research did not run: nothing on that sheet was marked for a search. I then skipped the questions by hand and ran the second half: 5 passages, 8 subtitles, checks PASS, one line to listen to. In that run the lead model named its own brief as the origin of four forms. The script now checks every origin against the documents, the answers and the opened pages, and a form with no real source is listed for you to confirm.
 - **The plugin files.** `claude plugin validate` passes, with one note that no icon is set. The install from a marketplace was run from a local copy of this folder, in a separate configuration folder. The install line with the GitHub address was not run. Nobody has used the plugin through a whole review in a conversation yet.
@@ -284,7 +287,7 @@ The claim is the method: learn the piece before writing a line, ask a person onl
 - Nobody compared the web findings of the example with their pages by hand. The script only checks that each has a page.
 - The confidence is the model's own figure, lowered by what the script measured. I did not measure how well the model's figure predicts its errors.
 - Not tried: a link from a platform other than YouTube, automatic captions through `run` from a link, and a research command other than Claude. A `.pdf` was read once, a one-page file I made for the test. The reader for automatic captions was run on one real file of that kind (2,576 words, no repeated line). The link to a second on Vimeo follows Vimeo's own form and was not opened.
-- In translation mode the captions in the language spoken are written by the model in the same request as the translation. In the example they differ from the speech model's transcript in 11 of 62 passages: 5 are the word differences above, 1 is a hyphen, and 5 are punctuation or capitals. The glossary check covers the translation only.
+- In translation mode the captions in the language spoken are written by the model in the same request as the translation. In the example they differ from the speech model's transcript in 11 of 61 passages: 5 are the word differences above, 1 is a hyphen, and 5 are punctuation or capitals. The glossary check covers the translation only.
 - `tools/find_cards.py` ran on one video and found six stretches. Nobody compared them with the video.
 - A subtitle faster than 20 characters a second is a warning. The build lists it and passes. Shortening it is the translator's work.
 

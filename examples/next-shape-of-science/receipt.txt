@@ -1,12 +1,11 @@
-passages: 62 | out of order or overlapping: 0 | without a translation: 0 | text cards: 0
-en: 75 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
-ro: 79 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 3 | under 1 s: 0 | overlaps: 0
-    00:00:06,661  20.1 c/s  'datele brute din spatele unei constatări\npublicate, alta pentru fiecare.'
-    00:00:36,625  20.1 c/s  'Nimeni nu le poate citi,\ndarămite înțelege.'
-    00:00:46,185  22.1 c/s  'Harta conține aproape\no jumătate de milion de'
-glossary: 23 terms, 23 occur in the video, 49 occurrences checked, 0 mismatches
-unsure passages: 7 after the first pass, 6 after the educated pass
-supervising read: done | lines it questions, still open: 2
+passages: 61 | out of order or overlapping: 0 | without a translation: 0 | text cards: 0
+en: 74 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 0 | under 1 s: 0 | overlaps: 0
+ro: 76 subtitles | lines over 42 chars: 0 | over two lines: 0 | faster than 20 chars/s: 2 | under 1 s: 0 | overlaps: 0
+    00:00:36,428  21.4 c/s  'Nimeni nu le poate citi,\ndarămite să le înțeleagă.'
+    00:00:43,100  21.6 c/s  'A desenat deja o hartă\na literaturii medicale.'
+glossary: 24 terms, 24 occur in the video, 49 occurrences checked, 0 mismatches
+unsure passages: 6 after the first pass, 5 after the educated pass
+supervising read: done | lines it questions, still open: 0
 word differences settled by the captions a person typed: 5
-for a person (REVIEW.md): 3 lines to listen to, 17 terms to confirm
-checks: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 3
+for a person (REVIEW.md): 0 lines to listen to, 0 terms to confirm
+checks: PASS | hard problems: 0 | fast subtitles (a warning, listed above): 2

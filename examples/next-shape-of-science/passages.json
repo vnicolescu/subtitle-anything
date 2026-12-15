@@ -11,7 +11,7 @@
   "naive_conf": 0.75,
   "doubt": "\"Claude Impact Lab\" looks like an event or program name, and I don't know if it has a fixed Romanian form or should stay in English.",
   "kind": "name",
-  "target": "La Claude Impact Lab din Berlin, 30 de agenți AI au primit fiecare datele brute din spatele unei constatări publicate, alta pentru fiecare.",
+  "target": "La Claude Impact Lab din Berlin, 30 de agenți AI au primit fiecare datele brute din spatele unui rezultat publicat, câte un rezultat diferit.",
   "conf": 0.93,
   "target_doubt": "",
   "caption": "At the Claude Impact Lab in Berlin, 30 AI agents each got the raw data behind one published finding, a different finding for each."
@@ -28,8 +28,8 @@
   "naive_conf": 0.95,
   "doubt": "",
   "kind": "",
-  "target": "Rezultatul publicat a fost ascuns.",
-  "conf": 0.95,
+  "target": "Rezultatul publicat era ascuns.",
+  "conf": 0.93,
   "target_doubt": "",
   "caption": "The published result was hidden."
  },
@@ -46,7 +46,7 @@
   "doubt": "",
   "kind": "",
   "target": "Toți cei 30 au dat răspunsul consemnat.",
-  "conf": 0.9,
+  "conf": 0.88,
   "target_doubt": "",
   "caption": "All 30 gave the answer that is on record."
  },
@@ -62,8 +62,8 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "28 au scris că au recunoscut studiul după designul lui, deși numele fuseseră eliminate.",
-  "conf": 0.9,
+  "target": "28 au scris că au recunoscut studiul după design, deși numele fuseseră șterse.",
+  "conf": 0.87,
   "target_doubt": "",
   "caption": "28 wrote that they recognized the study from its design, although the names had been removed."
  },
@@ -80,7 +80,7 @@
   "doubt": "",
   "kind": "",
   "target": "Parcă citiseră răspunsurile înainte de examen.",
-  "conf": 0.93,
+  "conf": 0.94,
   "target_doubt": "",
   "caption": "It was as if they had read the answers before the exam."
  },
@@ -96,8 +96,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Deci ne putem baza pe mașini să ne verifice rezultatele? Aproape 3 milioane de articole științifice s-au publicat doar în 2022. Nimeni nu le poate citi, darămite înțelege.",
-  "conf": 0.88,
+  "target": "Deci putem avea încredere în mașini să ne verifice rezultatele? Aproape 3 milioane de articole științifice au apărut doar în 2022. Nimeni nu le poate citi, darămite să le înțeleagă.",
+  "conf": 0.9,
   "target_doubt": "",
   "caption": "So can we trust machines to check our results? Close to 3 million scientific papers were published in 2022 alone. No person can read that, let alone make sense of it."
  },
@@ -113,8 +113,8 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "Software-ul le poate face acum pe amândouă. A desenat deja o hartă a literaturii medicale. Harta conține aproape o jumătate de milion de perechi de enunțuri care se contrazic. Unele sunt",
-  "conf": 0.88,
+  "target": "Software-ul poate face acum ambele. A desenat deja o hartă a literaturii medicale. Harta conține aproape o jumătate de milion de perechi de enunțuri care se contrazic. Unele sunt",
+  "conf": 0.9,
   "target_doubt": "",
   "caption": "Software can now do both. It has already drawn a map of the medical literature. That map holds nearly half a million pairs of statements that contradict each other. Some are"
  },
@@ -130,10 +130,10 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "greșeli de citire ale software-ului. Unele sunt reale. De ce e atât de greu de spus care enunț e valabil? Deschideți un articol. Înăuntru sunt multe afirmații mai mici care",
-  "conf": 0.88,
+  "target": "greșeli de citire ale programului; altele sunt reale. De ce e atât de greu de spus care enunț e valabil? Deschide un articol: înăuntru sunt multe afirmații mai mici care",
+  "conf": 0.8,
   "target_doubt": "",
-  "caption": "mistakes the software made in reading. Some are real. Why is it so hard to tell which statement holds? Open one paper. Inside are many smaller claims that"
+  "caption": "mistakes the software made in reading; some are real. Why is it so hard to tell which statement holds? Open one paper: inside are many smaller claims that"
  },
  {
   "start": 64.96,
@@ -147,8 +147,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "se sprijină una pe alta. Să presupunem că o concluzie se bazează pe 10 pași la rând și fiecare pas e sigur în proporție de 95%. Atunci concluzia e sigură în proporție de 60%.",
-  "conf": 0.9,
+  "target": "se sprijină una pe alta. Să presupunem că o concluzie se bazează pe 10 pași la rând, fiecare sigur în proporție de 95%. Atunci concluzia e sigură în proporție de 60%.",
+  "conf": 0.92,
   "target_doubt": "",
   "caption": "lean on each other. Suppose a conclusion rests on 10 steps in a row, and each step is 95% sure. Then the conclusion is 60% sure."
  },
@@ -164,8 +164,8 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "Și dacă am publica ceva mai mic decât un articol? O afirmație.",
-  "conf": 0.92,
+  "target": "Și dacă am publica ceva mai mic decât un articol? O singură afirmație.",
+  "conf": 0.9,
   "target_doubt": "",
   "caption": "What if we published something smaller than a paper? One claim."
  },
@@ -181,7 +181,7 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Lângă ea, datele, metoda și sursa.",
+  "target": "Alături de ea, datele, metoda și sursa.",
   "conf": 0.95,
   "target_doubt": "",
   "caption": "Beside it, the data, the method, and the source."
@@ -215,8 +215,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Imaginați-vă ce știe un grup de cercetători ca pe un copac.",
-  "conf": 0.93,
+  "target": "Să ne imaginăm ce știe un grup de cercetători ca pe un copac.",
+  "conf": 0.9,
   "target_doubt": "",
   "caption": "Picture what one group of researchers knows as a tree."
  },
@@ -233,7 +233,7 @@
   "doubt": "",
   "kind": "",
   "target": "Fiecare frunză e o afirmație.",
-  "conf": 0.95,
+  "conf": 0.96,
   "target_doubt": "",
   "caption": "Every leaf is one claim."
  },
@@ -249,7 +249,7 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Un asemenea copac creștea încet.",
+  "target": "Un asemenea copac creștea cândva încet.",
   "conf": 0.92,
   "target_doubt": "",
   "caption": "Such a tree used to grow slowly."
@@ -267,7 +267,7 @@
   "doubt": "\"from existing data and seconds\" looks garbled, probably \"in seconds\"; I assumed that.",
   "kind": "garbled speech",
   "target": "Acum un agent AI poate extrage în câteva secunde o afirmație rezonabilă din date existente.",
-  "conf": 0.85,
+  "conf": 0.78,
   "target_doubt": "",
   "caption": "Now an AI agent can draw a reasonable claim from existing data in seconds."
  },
@@ -300,8 +300,8 @@
   "naive_conf": 0.8,
   "doubt": "",
   "kind": "",
-  "target": "Verificarea e încă evaluarea colegială.",
-  "conf": 0.93,
+  "target": "Verificarea e tot evaluarea colegială.",
+  "conf": 0.9,
   "target_doubt": "",
   "caption": "The check is still peer review."
  },
@@ -317,8 +317,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Durează luni întregi și nu e infailibilă.",
-  "conf": 0.93,
+  "target": "Durează luni și nu e infailibilă.",
+  "conf": 0.94,
   "target_doubt": "",
   "caption": "That takes months and it is not infallible."
  },
@@ -335,7 +335,7 @@
   "doubt": "",
   "kind": "",
   "target": "Și dacă mașinile ar face verificările care nu cer judecată?",
-  "conf": 0.93,
+  "conf": 0.92,
   "target_doubt": "",
   "caption": "What if machines did the checks that need no judgment?"
  },
@@ -352,7 +352,7 @@
   "doubt": "",
   "kind": "",
   "target": "Asta nu înseamnă să întrebăm un model AI dacă o afirmație publicată e adevărată.",
-  "conf": 0.95,
+  "conf": 0.94,
   "target_doubt": "",
   "caption": "That does not mean asking one AI model whether a published claim is true."
  },
@@ -368,8 +368,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Modelul poate ști răspunsul din antrenare, cum sugerează testul din Berlin.",
-  "conf": 0.93,
+  "target": "Modelul poate ști răspunsul din antrenare, cum a sugerat testul din Berlin.",
+  "conf": 0.9,
   "target_doubt": "",
   "caption": "The model may know the answer from its training, as the test in Berlin suggests."
  },
@@ -385,8 +385,8 @@
   "naive_conf": 0.7,
   "doubt": "\"loop\" is used as a coined technical term; I rendered it as \"buclă\" and the project may use another term or keep \"loop\".",
   "kind": "coined term",
-  "target": "Automatizarea verificărilor înseamnă să construim tipul potrivit de buclă, mai ales pentru afirmațiile noi.",
-  "conf": 0.9,
+  "target": "Automatizarea verificărilor înseamnă să construim bucla potrivită, mai ales pentru afirmațiile noi.",
+  "conf": 0.93,
   "target_doubt": "",
   "caption": "Automating the checks means building the right kind of loop, mostly for new claims."
  },
@@ -403,7 +403,7 @@
   "doubt": "\"loop\" as a defined term; \"buclă\" is a literal rendering.",
   "kind": "coined term",
   "target": "O buclă e un mic program care rulează singur.",
-  "conf": 0.92,
+  "conf": 0.95,
   "target_doubt": "",
   "caption": "A loop is a small program that runs by itself."
  },
@@ -436,8 +436,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Pândește o afirmație nouă și pune trei întrebări.",
-  "conf": 0.9,
+  "target": "Urmărește apariția unei afirmații noi și pune trei întrebări.",
+  "conf": 0.92,
   "target_doubt": "",
   "caption": "It watches for a new claim and asks three things."
  },
@@ -453,8 +453,8 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "Referința există?",
-  "conf": 0.97,
+  "target": "Există referința?",
+  "conf": 0.96,
   "target_doubt": "",
   "caption": "Does the reference exist?"
  },
@@ -470,8 +470,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Numărul se potrivește cu sursa?",
-  "conf": 0.97,
+  "target": "Numărul corespunde sursei?",
+  "conf": 0.96,
   "target_doubt": "",
   "caption": "Does the number match the source?"
  },
@@ -487,8 +487,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Analiza dă același număr când e rulată din nou?",
-  "conf": 0.95,
+  "target": "Analiza dă acel număr când e rulată din nou?",
+  "conf": 0.94,
   "target_doubt": "",
   "caption": "Does the analysis give that number when it is run again?"
  },
@@ -498,18 +498,17 @@
   "source": "A claim that fails is refused.",
   "id": 30,
   "flag": "",
-  "note": "",
   "p": 0.99,
   "naive": "O afirmație care pică e respinsă.",
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "O afirmație care pică e respinsă.",
-  "conf": 0.95,
+  "target": "O afirmație care nu trece verificarea e respinsă.",
+  "conf": 1.0,
   "target_doubt": "",
   "caption": "A claim that fails is refused.",
-  "concern": "\"pică\" is exam slang and breaks the plain, slang-free register of the narration.",
-  "suggestion": "O afirmație care nu trece e respinsă."
+  "concern": "",
+  "checked": "by a person"
  },
  {
   "start": 159.58,
@@ -540,7 +539,7 @@
   "naive_conf": 0.75,
   "doubt": "\"thousands of many kinds\" is slightly garbled; I read it as thousands of loops of many kinds.",
   "kind": "garbled speech",
-  "target": "Imaginați-vă mii de bucle, de multe feluri, lucrând pe copac, cum lucrează insectele într-o grădină.",
+  "target": "Să ne imaginăm mii de bucle de multe feluri lucrând pe copac, cum lucrează insectele într-o grădină.",
   "conf": 0.8,
   "target_doubt": "",
   "caption": "Imagine thousands of many kinds at work over the tree, the way insects work in a garden."
@@ -557,8 +556,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Fiecare are o singură sarcină, îngustă.",
-  "conf": 0.9,
+  "target": "Fiecare are o singură sarcină, restrânsă.",
+  "conf": 0.88,
   "target_doubt": "",
   "caption": "Each has one narrow job."
  },
@@ -608,8 +607,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "O afirmație verificată doar de mașini rămâne sub semnul întrebării.",
-  "conf": 0.9,
+  "target": "O afirmație verificată doar de mașini rămâne suspectă.",
+  "conf": 0.93,
   "target_doubt": "",
   "caption": "A claim that only machines have checked is still under suspicion."
  },
@@ -626,7 +625,7 @@
   "doubt": "",
   "kind": "",
   "target": "Abia după ce oamenii au cântărit-o intră în ceea ce știm.",
-  "conf": 0.88,
+  "conf": 0.92,
   "target_doubt": "",
   "caption": "Only when people have weighed it does it join what we know."
  },
@@ -659,7 +658,7 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "Experți în domeniu, dar și oricine are pregătirea și fler pentru adevăr.",
+  "target": "Experți în domeniu, dar și oricine are pregătirea și un fler pentru adevăr.",
   "conf": 0.9,
   "target_doubt": "",
   "caption": "Experts in the field, and also anyone with the training and a knack for truth."
@@ -676,8 +675,8 @@
   "naive_conf": 0.6,
   "doubt": "\"reputation takes the place of credibility\" could be a criticism (reputation substitutes for real credibility) or a neutral statement, and the passage doesn't decide.",
   "kind": "sense of a word",
-  "target": "Astăzi, reputația ține locul credibilității.",
-  "conf": 0.78,
+  "target": "Azi, reputația ține locul credibilității.",
+  "conf": 0.93,
   "target_doubt": "",
   "caption": "Today, reputation takes the place of credibility."
  },
@@ -693,7 +692,7 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "Aici, fiecare își construiește un palmares al judecăților corecte.",
+  "target": "Aici, fiecare om își construiește un palmares al judecăților corecte.",
   "conf": 0.9,
   "target_doubt": "",
   "caption": "Here, each person builds a track record of the judgments they got right."
@@ -727,9 +726,9 @@
   "naive_conf": 0.4,
   "doubt": "\"the numbers start to account\" is incomplete or garbled; it may be \"account for\", \"count\" or \"add up\", so the meaning is unclear.",
   "kind": "garbled speech",
-  "target": "Cu destui oameni, numerele încep să conteze.",
-  "conf": 0.6,
-  "target_doubt": "The material does not confirm whether the garbled ending is \"count\", \"add up\" or \"account for\" something, so the exact sense of the line is still a guess.",
+  "target": "Cu destui oameni, cifrele încep să conteze.",
+  "conf": 0.88,
+  "target_doubt": "",
   "caption": "With enough people, the numbers start to count."
  },
  {
@@ -744,7 +743,7 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "Ultimul cuvânt le revine experților din domeniu.",
+  "target": "Ultimul cuvânt îl au experții din domeniu.",
   "conf": 0.95,
   "target_doubt": "",
   "caption": "The final word goes to the experts in the field."
@@ -779,7 +778,7 @@
   "doubt": "",
   "kind": "",
   "target": "Ce decid oamenii să păstreze se cristalizează.",
-  "conf": 0.92,
+  "conf": 0.93,
   "target_doubt": "",
   "caption": "What people decide to keep crystallizes."
  },
@@ -796,7 +795,7 @@
   "doubt": "",
   "kind": "",
   "target": "Devine cunoașterea consolidată din care cresc afirmații noi.",
-  "conf": 0.9,
+  "conf": 0.88,
   "target_doubt": "",
   "caption": "It becomes the settled knowledge that new claims grow from."
  },
@@ -812,8 +811,8 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "Și ce facem cu o afirmație pe care nimeni n-o poate tranșa încă?",
-  "conf": 0.9,
+  "target": "Și o afirmație pe care încă nimeni n-o poate tranșa?",
+  "conf": 0.88,
   "target_doubt": "",
   "caption": "And what about a claim that nobody can settle yet?"
  },
@@ -829,8 +828,8 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "O astfel de afirmație cere dovezi care încă nu există.",
-  "conf": 0.93,
+  "target": "O asemenea afirmație cere dovezi care încă nu există.",
+  "conf": 0.94,
   "target_doubt": "",
   "caption": "Such a claim needs evidence that does not exist yet."
  },
@@ -897,12 +896,13 @@
   "naive_conf": 0.85,
   "doubt": "",
   "kind": "",
-  "target": "Și dacă experimentul altcuiva, refăcut de tine, ar conta în carieră, cum contează publicarea?",
-  "conf": 0.85,
+  "target": "Cum ar fi ca experimentul altcuiva să conteze în carieră, așa cum contează publicarea?",
+  "conf": 1.0,
   "target_doubt": "",
   "caption": "What if running someone else's experiment counted toward a career, the way publishing does?",
-  "concern": "\"refăcut de tine\" switches to the second person singular (the piece addresses viewers in the plural) and turns running an experiment another group asks for into redoing one already done.",
-  "suggestion": "Și dacă a face experimentul altcuiva ar conta în carieră, așa cum contează publicarea?"
+  "concern": "",
+  "suggestion": "",
+  "checked": "by a person"
  },
  {
   "start": 254.3,
@@ -917,7 +917,7 @@
   "doubt": "",
   "kind": "",
   "target": "Fiecare grup își crește propriul copac.",
-  "conf": 0.95,
+  "conf": 0.93,
   "target_doubt": "",
   "caption": "Every group grows its own tree."
  },
@@ -950,7 +950,7 @@
   "naive_conf": 0.9,
   "doubt": "",
   "kind": "",
-  "target": "În final, e o pădure.",
+  "target": "Până la urmă, e o pădure.",
   "conf": 0.95,
   "target_doubt": "",
   "caption": "In the end, it is a forest."
@@ -967,7 +967,7 @@
   "naive_conf": 0.88,
   "doubt": "",
   "kind": "",
-  "target": "Majoritatea pieselor există deja.",
+  "target": "Cele mai multe piese există deja.",
   "conf": 0.92,
   "target_doubt": "",
   "caption": "Most parts already exist."
@@ -984,8 +984,8 @@
   "naive_conf": 0.55,
   "doubt": "\"Archive\" is probably the preprint server arXiv, misheard; \"Octopus\" is presumably the real platform name, and the journal for single findings is unnamed.",
   "kind": "name",
-  "target": "Există o revistă pentru constatări individuale, o platformă numită Octopus, servere de preprinturi ca arXiv, blockchain-uri, care țin registre ale nimănui, și Wikipedia, cu tot ce",
-  "conf": 0.88,
+  "target": "Există o revistă pentru rezultate individuale, o platformă numită Octopus, servere de preprinturi precum arXiv, blockchainuri, care țin registre pe care nu le deține nimeni, și Wikipedia, cu tot ce",
+  "conf": 0.86,
   "target_doubt": "",
   "caption": "There is a journal for single findings, a platform called Octopus, preprint servers like arXiv, blockchains, which keep records that nobody owns, and Wikipedia with all"
  },
@@ -1018,7 +1018,7 @@
   "naive_conf": 0.88,
   "doubt": "",
   "kind": "",
-  "target": "Ce ar trebui ca să le conectăm?",
+  "target": "De ce ar fi nevoie ca să le legăm?",
   "conf": 0.92,
   "target_doubt": "",
   "caption": "What would it take to connect them?"
@@ -1035,26 +1035,9 @@
   "naive_conf": 0.7,
   "doubt": "",
   "kind": "",
-  "target": "Și ce ar putea deveni știința dacă am face-o din nou socială?",
-  "conf": 0.8,
+  "target": "Și cum ar arăta știința dacă am reda-o celor pe care îi privește?",
+  "conf": 0.92,
   "target_doubt": "",
   "caption": "And what could science become if we resocialized it?"
- },
- {
-  "start": 293.82,
-  "end": 293.88,
-  "source": "Thank you.",
-  "id": 62,
-  "flag": "the two transcripts agree on 0% of the words; the other one has: (nothing at this time)",
-  "note": "",
-  "p": 0.53,
-  "naive": "Mulțumesc.",
-  "naive_conf": 0.98,
-  "doubt": "",
-  "kind": "",
-  "target": "Mulțumesc.",
-  "conf": 0.5,
-  "target_doubt": "Only one of the two transcripts has this line, so it is not settled whether anything is spoken here at all.",
-  "caption": "Thank you."
  }
 ]

@@ -63,7 +63,7 @@ each other. Some are
 14
 00:00:50,960 --> 00:00:54,033
 mistakes the software made
-in reading. Some are real.
+in reading; some are real.
 
 15
 00:00:54,113 --> 00:00:59,945
@@ -72,7 +72,7 @@ which statement holds?
 
 16
 00:01:00,025 --> 00:01:04,880
-Open one paper. Inside are
+Open one paper: inside are
 many smaller claims that
 
 17
@@ -340,8 +340,4 @@ What would it take to connect them?
 00:04:46,700 --> 00:04:50,780
 And what could science
 become if we resocialized it?
-
-75
-00:04:53,820 --> 00:04:55,020
-Thank you.
 

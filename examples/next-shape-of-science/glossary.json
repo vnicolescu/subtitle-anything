@@ -1,163 +1,170 @@
 [
  {
-  "source_pattern": "(?i)\\bCl(?:aude|oud|aud|awed)\\s+Impact\\s+Lab\\b",
+  "source_pattern": "(?i)\\bClaude\\s+Impact\\s+Lab\\b|\\bCloud\\s+Impact\\s+Lab\\b",
   "target": "Claude Impact Lab",
-  "target_pattern": "Claude\\s+Impact\\s+Lab",
+  "target_pattern": "Claude Impact Lab",
   "origin": "model's choice, to confirm",
   "kind": "name"
  },
  {
-  "source_pattern": "(?i)\\bBerlin\\b",
+  "source_pattern": "\\bBerlin\\b",
   "target": "Berlin",
   "target_pattern": "Berlin(?:ului)?",
   "origin": "model's choice, to confirm",
   "kind": "name"
  },
  {
-  "source_pattern": "(?i)\\bOctopus\\b",
+  "source_pattern": "\\bOctopus\\b",
   "target": "Octopus",
   "target_pattern": "Octopus",
   "origin": "model's choice, to confirm",
   "kind": "name"
  },
  {
-  "source_pattern": "(?i)\\barXiv\\b|\\bArchive\\b|\\bar\\s?chive\\b",
+  "source_pattern": "(?i:\\barxiv\\b)|\\bArchive\\b",
   "target": "arXiv",
   "target_pattern": "arXiv",
-  "origin": "model's choice, to confirm",
+  "origin": "confirmed by a person",
   "kind": "name"
  },
  {
-  "source_pattern": "(?i)\\bWikipedia\\b",
+  "source_pattern": "\\bWikipedia\\b",
   "target": "Wikipedia",
-  "target_pattern": "Wikipedi[ae]i?",
+  "target_pattern": "Wikipedi(?:a|ei)",
   "origin": "model's choice, to confirm",
   "kind": "name"
- },
- {
-  "source_pattern": "(?i)\\bre[\\s-]*sociali[sz](?:ed|es|e|ing|ation)\\b",
-  "target": "din nou socială",
-  "target_pattern": "(?i)din\\s+nou\\s+social[ăe]",
-  "origin": "model's choice, to confirm",
-  "kind": "coined"
  },
  {
   "source_pattern": "(?i)\\bclaims?\\b",
   "target": "afirmație",
-  "target_pattern": "(?i)afirma[țţ]i(?:ilor|ile|ei|e|a|i)\\b",
-  "origin": "model's choice, to confirm",
+  "target_pattern": "(?i)afirma[țţ]i(?:ilor|ile|ei|e|a|i)",
+  "origin": "the person's answer",
   "kind": "coined"
- },
- {
-  "source_pattern": "(?i)\\bloops?\\b",
-  "target": "buclă",
-  "target_pattern": "(?i)\\bbucl(?:elor|ele|ei|ă|a|e)\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "coined"
- },
- {
-  "source_pattern": "(?i)\\bsignals?\\b",
-  "target": "semnal",
-  "target_pattern": "(?i)\\bsemnal(?:ului|ul|elor|ele|e)?\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "coined"
- },
- {
-  "source_pattern": "(?i)\\btrack[\\s-]*records?\\b",
-  "target": "palmares",
-  "target_pattern": "(?i)\\bpalmares(?:ului|ul|elor|ele|e)?\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "coined"
- },
- {
-  "source_pattern": "(?i)\\bpeer[\\s-]*review(?:s|ed|ing)?\\b",
-  "target": "evaluare colegială",
-  "target_pattern": "(?i)evalu[aă]r(?:ilor|ile|ii|ea|e|i)\\s+colegial[ăe]",
-  "origin": "https://ro.wikipedia.org/wiki/Peer_review",
-  "kind": "common"
- },
- {
-  "source_pattern": "(?i)\\bweigh(?:ed|s|ing)?\\b|\\bwaited\\b",
-  "target": "a cântări",
-  "target_pattern": "(?i)\\bc[âî]nt[ăa]r\\w*",
-  "origin": "model's choice, to confirm",
-  "kind": "common"
- },
- {
-  "source_pattern": "(?i)\\btrees?\\b",
-  "target": "copac",
-  "target_pattern": "(?i)\\bcopac(?:ului|ul|ilor|ii|i)?\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "common"
- },
- {
-  "source_pattern": "(?i)\\blea(?:f|ves)\\b",
-  "target": "frunză",
-  "target_pattern": "(?i)\\bfrunz(?:elor|ele|ei|ă|a|e)\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "common"
- },
- {
-  "source_pattern": "(?i)\\bgardens?\\b",
-  "target": "grădină",
-  "target_pattern": "(?i)\\bgrădin(?:ilor|ile|ii|ă|a|i)\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "common"
- },
- {
-  "source_pattern": "(?i)\\bforests?\\b",
-  "target": "pădure",
-  "target_pattern": "(?i)\\bpădur(?:ilor|ile|ii|ea|e|i)\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "common"
- },
- {
-  "source_pattern": "(?i)\\bmy[\\s-]?celi(?:um|a)\\b",
-  "target": "miceliu",
-  "target_pattern": "(?i)\\bmiceli(?:ului|ul|ilor|ile|u|i)\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "common"
- },
- {
-  "source_pattern": "(?i)\\bfindings?\\b",
-  "target": "constatare",
-  "target_pattern": "(?i)\\bconstat[aă]r(?:ilor|ile|ii|ea|e|i)\\b",
-  "origin": "model's choice, to confirm",
-  "kind": "common"
  },
  {
   "source_pattern": "(?i)\\bstatements?\\b",
   "target": "enunț",
-  "target_pattern": "(?i)\\benun[țţ](?:urilor|urile|uri|ului|ul)?\\b",
-  "origin": "model's choice, to confirm",
+  "target_pattern": "(?i)enun[țţ](?:urilor|urile|uri|ului|ul)?",
+  "origin": "the person's answer",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bfindings?\\b",
+  "target": "rezultat",
+  "target_pattern": "(?i)rezultat(?:elor|ele|ului|ul|e)?",
+  "origin": "the person's answer",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bloops?\\b",
+  "target": "buclă",
+  "target_pattern": "(?i)bucl(?:elor|ele|ei|ă|a|e)",
+  "origin": "the person's answer",
+  "kind": "coined"
+ },
+ {
+  "source_pattern": "(?i)\\btrack[\\s-]+records?\\b",
+  "target": "palmares",
+  "target_pattern": "(?i)palmares(?:elor|ele|ului|ul|e)?",
+  "origin": "the person's answer",
+  "kind": "coined"
+ },
+ {
+  "source_pattern": "(?i)\\bre\\s*-?\\s*sociali[sz](?:ed|e|ing)\\b",
+  "target": "redat celor pe care îi privește",
+  "target_pattern": "(?i)red\\w+(-o)? celor pe care îi privește",
+  "origin": "the person's answer",
+  "kind": "coined"
+ },
+ {
+  "source_pattern": "(?i)\\bpeer[\\s-]+review(?:ed|s)?\\b",
+  "target": "evaluare colegială",
+  "target_pattern": "(?i)evalu[aă]r(?:ilor|ile|ii|ea|e|i)\\s+colegial(?:ă|e)",
+  "origin": "https://ro.wikipedia.org/wiki/Peer_review",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bAI\\s+agents?\\b",
+  "target": "agent AI",
+  "target_pattern": "(?i:agen[țţt](?:ilor|ului|ii|ul|i)?)\\s+AI",
+  "origin": "confirmed by a person",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bsignals?\\b",
+  "target": "semnal",
+  "target_pattern": "(?i)semnal(?:elor|ele|ului|ul|e)?",
+  "origin": "confirmed by a person",
+  "kind": "coined"
+ },
+ {
+  "source_pattern": "(?i)\\b(?:weigh(?:ed|s|ing)?|waited)\\b",
+  "target": "a cântări",
+  "target_pattern": "(?i)c[âa]nt[ăa]r\\w*",
+  "origin": "confirmed by a person",
   "kind": "common"
  },
  {
   "source_pattern": "(?i)\\bpapers?\\b",
   "target": "articol",
-  "target_pattern": "(?i)\\barticol(?:ului|ul|elor|ele|e)?\\b",
-  "origin": "model's choice, to confirm",
+  "target_pattern": "articol",
+  "origin": "confirmed by a person",
   "kind": "common"
  },
  {
-  "source_pattern": "\\bA\\.?I\\.?(?=\\s+(?:agents?|models?)\\b)",
-  "target": "AI",
-  "target_pattern": "\\bAI\\b",
-  "origin": "model's choice, to confirm",
+  "source_pattern": "(?i)\\btrees?\\b",
+  "target": "copac",
+  "target_pattern": "(?i)copac(?:ilor|ului|ii|ul|i)?",
+  "origin": "confirmed by a person",
   "kind": "common"
  },
  {
-  "source_pattern": "(?i)\\bpre[\\s-]?print\\s+servers?\\b",
+  "source_pattern": "(?i)\\b(?:leaf|leaves)\\b",
+  "target": "frunză",
+  "target_pattern": "(?i)frunz(?:elor|ele|ei|ă|a|e)",
+  "origin": "confirmed by a person",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bgardens?\\b",
+  "target": "grădină",
+  "target_pattern": "(?i)grădin(?:ilor|ile|ii|ă|a|i)",
+  "origin": "confirmed by a person",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bmyceli(?:um|a)\\b",
+  "target": "miceliu",
+  "target_pattern": "(?i)miceli(?:ilor|ile|ului|ul|u|i)",
+  "origin": "confirmed by a person",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bforests?\\b",
+  "target": "pădure",
+  "target_pattern": "(?i)pădur(?:ilor|ile|ii|ea|e|i)",
+  "origin": "confirmed by a person",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bcrystalli[sz](?:es|ed|e|ing)\\b",
+  "target": "a se cristaliza",
+  "target_pattern": "(?i)cristaliz\\w*",
+  "origin": "confirmed by a person",
+  "kind": "common"
+ },
+ {
+  "source_pattern": "(?i)\\bpre-?\\s?print\\s+servers?\\b",
   "target": "server de preprinturi",
-  "target_pattern": "(?i)\\bserver(?:elor|ele|ului|ul|e)?\\s+de\\s+preprint(?:-?uri)?\\b",
-  "origin": "model's choice, to confirm",
+  "target_pattern": "(?i)server(?:elor|ele|ului|ul|e)?\\s+de\\s+preprint(?:-?uri)?",
+  "origin": "confirmed by a person",
   "kind": "common"
  },
  {
-  "source_pattern": "(?i)\\bblock[\\s-]?chains?\\b",
+  "source_pattern": "(?i)\\bblock\\s?chains?\\b",
   "target": "blockchain",
-  "target_pattern": "(?i)\\bblockchain(?:-?uri(?:lor|le)?|-?ul(?:ui)?)?\\b",
-  "origin": "model's choice, to confirm",
+  "target_pattern": "(?i)blockchain(?:-?(?:urilor|urile|uri|ului|ul))?",
+  "origin": "confirmed by a person",
   "kind": "common"
  }
 ]
